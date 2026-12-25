@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince Gupta | Profile</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .hidden,
+    .bn,
+    .moon,
+    .profile-menu,
+    .tab-panel {
+      display: none;
+    }
+
+    #lang-bn:checked ~ .wrapper .en {
+      display: none;
+    }
+
+    #lang-bn:checked ~ .wrapper .bn {
+      display: inline;
+    }
+
+    .wrapper {
+      --bg: linear-gradient(135deg, #0f172a, #1e1b4b, #0f172a);
+      --card: rgba(30, 41, 59, 0.93);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --box: rgba(15, 23, 42, 0.74);
+      --btn: rgba(255, 255, 255, 0.08);
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px 14px 36px;
+      transition: 0.3s;
+    }
+
+    #theme-toggle:checked ~ .wrapper {
+      --bg: linear-gradient(135deg, #e0f2fe, #ede9fe, #f8fafc);
+      --card: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent2: #4f46e5;
+      --box: #f1f5f9;
+      --btn: #e2e8f0;
+    }
+
+    #theme-toggle:checked ~ .wrapper .sun {
+      display: none;
+    }
+
+    #theme-toggle:checked ~ .wrapper .moon {
+      display: inline;
+    }
+
+    #theme-toggle:checked ~ .wrapper .online-dot {
+      border-color: #ffffff;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .greeting {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 20px;
+      background: var(--btn);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-switch {
+      display: flex;
+      background: var(--btn);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    #lang-en:checked ~ .wrapper label[for="lang-en"],
+    #lang-bn:checked ~ .wrapper label[for="lang-bn"] {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff;
+    }
+
+    .theme-btn {
+      background: var(--btn);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .avatar-box {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), #f43f5e);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    .name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .tagline {
+      font-size: 13.5px;
+      color: var(--muted);
+      min-height: 22px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .action-btn {
+      padding: 9px 14px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--btn);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-btn:active {
+      transform: scale(0.94);
+    }
+
+    .action-btn.liked {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: #f43f5e;
+      color: #fb7185;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 5px 15px rgba(56, 189, 248, 0.35);
+    }
+
+    .like-info {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .like-info strong {
+      color: #fb7185;
+    }
+
+    .welcome-card,
+    .content-area {
+      background: var(--box);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+    }
+
+    .welcome-card {
+      text-align: center;
+    }
+
+    .welcome-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .welcome-text,
+    .bio-text {
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .welcome-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--btn);
+      padding: 8px 12px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    .fact-box {
+      background: var(--box);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-bottom: 15px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .nav-btn {
+      display: block;
+      text-align: center;
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--btn);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #tab-about:checked ~ .nav-grid label[for="tab-about"],
+    #tab-skills:checked ~ .nav-grid label[for="tab-skills"],
+    #tab-goals:checked ~ .nav-grid label[for="tab-goals"],
+    #tab-courses:checked ~ .nav-grid label[for="tab-courses"],
+    #tab-hobbies:checked ~ .nav-grid label[for="tab-hobbies"],
+    #tab-contact:checked ~ .nav-grid label[for="tab-contact"] {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    #tab-about:checked ~ .content-area #panel-about,
+    #tab-skills:checked ~ .content-area #panel-skills,
+    #tab-goals:checked ~ .content-area #panel-goals,
+    #tab-courses:checked ~ .content-area #panel-courses,
+    #tab-hobbies:checked ~ .content-area #panel-hobbies,
+    #tab-contact:checked ~ .content-area #panel-contact {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .info-list li {
+      background: var(--btn);
+      padding: 9px 12px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+
+    .skill-row {
+      margin-bottom: 11px;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: var(--btn);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hobby-card {
+      background: var(--btn);
+      padding: 12px 8px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .hobby-icon {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .ig-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      margin-bottom: 12px;
+    }
+
+    .inquiry-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 14px 0 10px;
+      line-height: 1.45;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .contact-form button {
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .contact-form button:disabled {
+      opacity: 0.6;
+    }
+
+    .back-wrap {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #38bdf8;
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 999;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="checkbox" id="theme-toggle" class="hidden">
+  <input type="radio" name="siteLang" id="lang-en" class="hidden" checked onchange="updateLanguage()">
+  <input type="radio" name="siteLang" id="lang-bn" class="hidden" onchange="updateLanguage()">
+
+  <div class="wrapper">
+    <div class="profile-card">
+      <div class="top-bar">
+        <div class="greeting" id="greeting">Welcome!</div>
+        <div class="top-controls">
+          <div class="lang-switch">
+            <label for="lang-en" class="lang-btn">EN</label>
+            <label for="lang-bn" class="lang-btn">বাংলা</label>
+          </div>
+          <label for="theme-toggle" class="theme-btn">
+            <span class="sun">☀️</span>
+            <span class="moon">🌙</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="header">
+        <div class="avatar-box">
+          <img src="photo.jpg" alt="Prince Gupta">
+          <span class="online-dot" title="Active"></span>
+        </div>
+        <h1 class="name">Prince Gupta</h1>
+        <p class="tagline">
+          <span id="typing-text">Electrical Engineering Student ⚡</span>
+          <span class="cursor"></span>
+        </p>
+
+        <div class="action-row">
+          <button type="button" class="action-btn" id="like-btn" onclick="addLike()">
+            ❤️ <span class="en">Like</span><span class="bn">লাইক</span> (<span id="like-count">0</span>)
+          </button>
+          <button type="button" class="action-btn primary" onclick="openProfile()">
+            ✨ <span class="en">Facts About Me</span><span class="bn">আমার সম্পর্কে ফ্যাক্ট</span>
+          </button>
+          <button type="button" class="action-btn" onclick="shareProfile()">
+            🔗 <span class="en">Share</span><span class="bn">শেয়ার</span>
+          </button>
+        </div>
+
+        <div class="like-info">
+          <span class="en">Total Likes:</span>
+          <span class="bn">মোট লাইক পড়েছে:</span>
+          <strong id="total-likes">0</strong>
+        </div>
+      </div>
+
+      <div class="welcome-card" id="welcome-card">
+        <div class="welcome-title">
+          <span class="en">👋 Welcome to My Profile!</span>
+          <span class="bn">👋 আমার প্রোফাইলে স্বাগতম!</span>
+        </div>
+        <p class="welcome-text">
+          <span class="en">Hey there! Glad to have you here. I am <strong>Prince Gupta</strong> — an Electrical Engineering student who loves circuits, AI/ML, mathematics, coding, and building creative projects right from a smartphone.</span>
+          <span class="bn">নমস্কার! আমার প্রোফাইলে আসার জন্য ধন্যবাদ। আমি <strong>প্রিন্স গুপ্তা</strong> — একজন ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং স্টুডেন্ট। সার্কিট, AI/ML, অঙ্ক, কোডিং আর স্মার্টফোন দিয়ে নতুন কিছু তৈরি করতে আমার দারুণ ভালো লাগে।</span>
+        </p>
+        <div class="welcome-hint">
+          <span class="en">👇 Tap <strong>"✨ Facts About Me"</strong> above to unlock my full profile!</span>
+          <span class="bn">👇 বাকি সব অপশন দেখতে ওপরের <strong>"✨ আমার সম্পর্কে ফ্যাক্ট"</strong> বাটনে ক্লিক করো!</span>
+        </div>
+      </div>
+
+      <div class="profile-menu" id="profile-menu">
+        <div class="fact-box" id="fact-box"></div>
+
+        <input type="radio" name="tab" id="tab-about" class="hidden" checked>
+        <input type="radio" name="tab" id="tab-skills" class="hidden">
+        <input type="radio" name="tab" id="tab-goals" class="hidden">
+        <input type="radio" name="tab" id="tab-courses" class="hidden">
+        <input type="radio" name="tab" id="tab-hobbies" class="hidden">
+        <input type="radio" name="tab" id="tab-contact" class="hidden">
+
+        <div class="nav-grid">
+          <label for="tab-about" class="nav-btn">
+            👤 <span class="en">About Me</span><span class="bn">আমার সম্পর্কে</span>
+          </label>
+          <label for="tab-skills" class="nav-btn">
+            ⚡ <span class="en">Skills &amp; Study</span><span class="bn">স্কিল ও পড়াশোনা</span>
+          </label>
+          <label for="tab-goals" class="nav-btn">
+            🎯 <span class="en">My Goals</span><span class="bn">আমার লক্ষ্য</span>
+          </label>
+          <label for="tab-courses" class="nav-btn">
+            🏅 <span class="en">Courses &amp; Work</span><span class="bn">কোর্স ও প্রজেক্ট</span>
+          </label>
+          <label for="tab-hobbies" class="nav-btn">
+            🏏 <span class="en">Hobbies</span><span class="bn">শখ ও পছন্দ</span>
+          </label>
+          <label for="tab-contact" class="nav-btn">
+            📱 <span class="en">Contact</span><span class="bn">যোগাযোগ</span>
+          </label>
+        </div>
+
+        <div class="content-area">
+          <div class="tab-panel" id="panel-about">
+            <div class="panel-title">
+              <span class="en">👋 About Me</span>
+              <span class="bn">👋 আমার পরিচয়</span>
+            </div>
+            <p class="bio-text">
+              <span class="en">Hello! I am <strong>Prince Gupta</strong>, pursuing a Diploma in Electrical Engineering. I enjoy understanding circuits, machines, AI/ML, mathematics, and web design from the ground up.</span>
+              <span class="bn">নমস্কার! আমি <strong>প্রিন্স গুপ্তা</strong>, ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং নিয়ে ডিপ্লোমা করছি। সার্কিট, মেশিন, AI/ML, অঙ্ক আর ওয়েব ডিজাইন গোড়া থেকে বুঝতে আমার খুব ভালো লাগে।</span>
+            </p>
+            <ul class="info-list">
+              <li>
+                📍 <span class="en"><strong>Location:</strong> South 24 Parganas, West Bengal</span>
+                <span class="bn"><strong>ঠিকানা:</strong> দক্ষিণ ২৪ পরগনা, পশ্চিমবঙ্গ</span>
+              </li>
+              <li>
+                🎓 <span class="en"><strong>College:</strong> Behala Government Polytechnic</span>
+                <span class="bn"><strong>কলেজ:</strong> বেহালা গভর্নমেন্ট পলিটেকনিক</span>
+              </li>
+              <li>
+                📚 <span class="en"><strong>Dept:</strong> Diploma in Electrical Engineering</span>
+                <span class="bn"><strong>বিভাগ:</strong> ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং (ডিপ্লোমা)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="panel-skills">
+            <div class="panel-title">
+              <span class="en">⚡ My Skills</span>
+              <span class="bn">⚡ আমার দক্ষতা</span>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Electrical Circuits &amp; Machines</span><span>85%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Mathematics &amp; Logic</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>AI / ML Basics &amp; Arduino IoT</span><span>78%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 78%;"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>HTML, CSS &amp; Web Design</span><span>75%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>MS Office, Tally &amp; Photoshop</span><span>85%</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-goals">
+            <div class="panel-title">
+              <span class="en">🎯 Future Goals</span>
+              <span class="bn">🎯 আমার ভবিষ্যৎ লক্ষ্য</span>
+            </div>
+            <ul class="info-list">
+              <li>
+                🚆 <span class="en"><strong>Dream Career:</strong> Indian Railways (ALP / JE) or WBSEDCL</span>
+                <span class="bn"><strong>স্বপ্নের চাকরি:</strong> ইন্ডিয়ান রেলওয়ে (ALP / JE) বা WBSEDCL</span>
+              </li>
+              <li>
+                ⚡ <span class="en"><strong>Core Mastery:</strong> Circuits, motors, transformers &amp; automation</span>
+                <span class="bn"><strong>মূল লক্ষ্য:</strong> সার্কিট, মোটর, ট্রান্সফরমার ও অটোমেশন শেখা</span>
+              </li>
+              <li>
+                💻 <span class="en"><strong>Tech Projects:</strong> Personal websites, AI/ML &amp; Arduino IoT</span>
+                <span class="bn"><strong>প্রজেক্ট লক্ষ্য:</strong> ওয়েবসাইট, AI/ML ও Arduino IoT বানানো</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="panel-courses">
+            <div class="panel-title">
+              <span class="en">🏅 Courses &amp; Projects</span>
+              <span class="bn">🏅 কোর্স ও প্রজেক্ট</span>
+            </div>
+            <ul class="info-list">
+              <li>
+                🛰️ <span class="en"><strong>ISRO Certified Course:</strong> Online Certification in AI &amp; Machine Learning (AI/ML)</span>
+                <span class="bn"><strong>ISRO সার্টিফিকেট:</strong> AI এবং Machine Learning (AI/ML) অনলাইন কোর্স সম্পন্ন</span>
+              </li>
+              <li>
+                ☀️ <span class="en"><strong>Arduino IoT Project:</strong> Sun-Tracking Solar Panel Simulation</span>
+                <span class="bn"><strong>Arduino IoT প্রজেক্ট:</strong> সান-ট্র্যাকিং সোলার প্যানেল সিমুলেশন</span>
+              </li>
+              <li>
+                💻 <span class="en"><strong>Computer Diploma:</strong> MS Office, Tally, Photoshop &amp; Data Entry</span>
+                <span class="bn"><strong>কম্পিউটার ডিপ্লোমা:</strong> MS Office, Tally, Photoshop ও Data Entry</span>
+              </li>
+              <li>
+                ☁️ <span class="en"><strong>More Certificates:</strong> Google Cloud Launchpad, TCS iON &amp; Microsoft Fabric</span>
+                <span class="bn"><strong>অন্যান্য সার্টিফিকেট:</strong> Google Cloud, TCS iON ও Microsoft Fabric</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="panel-hobbies">
+            <div class="panel-title">
+              <span class="en">🌟 Things I Love</span>
+              <span class="bn">🌟 অবসর সময়ে যা পছন্দ করি</span>
+            </div>
+            <div class="hobby-grid">
+              <div class="hobby-card">
+                <span class="hobby-icon">🏏</span>
+                <span class="en">Cricket</span>
+                <span class="bn">ক্রিকেট</span>
+              </div>
+              <div class="hobby-card">
+                <span class="hobby-icon">🚆</span>
+                <span class="en">Indian Railways</span>
+                <span class="bn">ইন্ডিয়ান রেলওয়ে</span>
+              </div>
+              <div class="hobby-card">
+                <span class="hobby-icon">🧮</span>
+                <span class="en">Math &amp; Puzzles</span>
+                <span class="bn">অঙ্ক ও পাজল</span>
+              </div>
+              <div class="hobby-card">
+                <span class="hobby-icon">🤖</span>
+                <span class="en">AI &amp; Arduino</span>
+                <span class="bn">AI ও Arduino</span>
+              </div>
+              <div class="hobby-card">
+                <span class="hobby-icon">🎬</span>
+                <span class="en">Sci-Fi Movies</span>
+                <span class="bn">সায়েন্স ফিকশন মুভি</span>
+              </div>
+              <div class="hobby-card">
+                <span class="hobby-icon">🎮</span>
+                <span class="en">Mobile Gaming</span>
+                <span class="bn">মোবাইল গেমিং</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-contact">
+            <div class="panel-title">
+              <span class="en">📬 Get in Touch</span>
+              <span class="bn">📬 যোগাযোগ ও ইনকোয়ারি</span>
+            </div>
+            <a class="ig-btn" href="https://ig.me/m/prince.gupta.999" target="_blank">
+              💬 <span class="en">Message on Instagram</span><span class="bn">Instagram-এ মেসেজ করো</span>
+            </a>
+            <div class="inquiry-note">
+              <span class="en"><strong>📩 Direct Inquiry &amp; Inbox</strong><br>Have a question, feedback, or inquiry? Drop a message below — it goes straight to my inbox.</span>
+              <span class="bn"><strong>📩 সরাসরি ইনকোয়ারি ও ইনবক্স</strong><br>কোনো প্রশ্ন, পরামর্শ বা ইনকোয়ারি থাকলে নিচে মেসেজ করুন — এটি সরাসরি আমার ইনবক্সে পৌঁছাবে।</span>
+            </div>
+            <form class="contact-form" onsubmit="sendInquiry(event)">
+              <input type="text" id="sender-name" placeholder="Your name..." required>
+              <textarea id="sender-msg" rows="3" placeholder="Write your inquiry or message..." required></textarea>
+              <button type="submit" id="send-btn">
+                <span class="en">Send Inquiry 🚀</span>
+                <span class="bn">ইনকোয়ারি পাঠাও 🚀</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="back-wrap">
+          <button type="button" class="back-btn" onclick="closeProfile()">
+            ▲ <span class="en">Back to Welcome</span><span class="bn">ওয়েলকাম স্ক্রিনে ফিরে যাও</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="en">Made with ❤️ by Prince Gupta on Smartphone</span>
+        <span class="bn">স্মার্টফোন দিয়ে ❤️ সহ তৈরি — প্রিন্স গুপ্তা</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var totalLikes = 0;
+    var hasLiked = false;
+    var lastFactIndex = -1;
+    var toastTimer = null;
+
+    var roleIndex = 0;
+    var charIndex = 0;
+    var isDeleting = false;
+
+    var rolesEn = [
+      "Electrical Engineering Student ⚡",
+      "ISRO AI/ML Certified Learner 🛰️",
+      "Math & Tech Enthusiast 🧮",
+      "Smartphone Web Creator 📱"
+    ];
+
+    var rolesBn = [
+      "ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং স্টুডেন্ট ⚡",
+      "ISRO AI/ML সার্টিফায়েড লার্নার 🛰️",
+      "অঙ্ক ও টেকনোলজি প্রেমী 🧮",
+      "স্মার্টফোন ওয়েব ক্রিয়েটর 📱"
+    ];
+
+    var factsEn = [
+      "🛰️ Fact: I completed an ISRO online certified course in AI & Machine Learning!",
+      "⚡ Fact: I am an Electrical Engineering student — circuits and machines are my daily world!",
+      "🏏 Fact: On the cricket field, I love both batting and wicketkeeping.",
+      "🚆 Fact: I love Indian Railways locomotives like WAP-7 and WDG-4D.",
+      "📱 Fact: I built this entire interactive website myself on a smartphone!"
+    ];
+
+    var factsBn = [
+      "🛰️ ফ্যাক্ট: আমি ISRO-এর AI এবং Machine Learning অনলাইন সার্টিফায়েড কোর্স সম্পন্ন করেছি!",
+      "⚡ ফ্যাক্ট: আমি ইলেকট্রিক্যাল ইঞ্জিনিয়ারিংয়ের ছাত্র — সার্কিট আর মেশিন আমার নিত্যসঙ্গী!",
+      "🏏 ফ্যাক্ট: ক্রিকেটে আমি ব্যাটিং আর উইকেটকিপিং দুটোই দারুণ ভালোবাসি।",
+      "🚆 ফ্যাক্ট: ইন্ডিয়ান রেলওয়ের WAP-7 আর WDG-4D লোকোমোটিভ আমার খুব পছন্দের।",
+      "📱 ফ্যাক্ট: এই পুরো ইন্টার‍্যাক্টিভ ওয়েবসাইটটি আমি নিজেই স্মার্টফোন দিয়ে বানিয়েছি!"
+    ];
+
+    function isBengali() {
+      var el = document.getElementById("lang-bn");
+      return Boolean(el && el.checked);
+    }
+
+    function showToast(message) {
+      var toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.className = "toast show";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.className = "toast";
+      }, 3000);
+    }
+
+    function runTyping() {
+      var el = document.getElementById("typing-text");
+      if (!el) return;
+
+      var list = isBengali() ? rolesBn : rolesEn;
+      var currentWord = list[roleIndex % list.length];
+
+      if (!isDeleting) {
+        charIndex++;
+        el.textContent = currentWord.slice(0, charIndex);
+        if (charIndex >= currentWord.length) {
+          isDeleting = true;
+          setTimeout(runTyping, 1700);
+          return;
+        }
+        setTimeout(runTyping, 65);
+      } else {
+        charIndex--;
+        el.textContent = currentWord.slice(0, charIndex);
+        if (charIndex <= 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % list.length;
+          setTimeout(runTyping, 300);
+          return;
+        }
+        setTimeout(runTyping, 35);
+      }
+    }
+
+    function updateGreeting() {
+      var hour = new Date().getHours();
+      var badge = document.getElementById("greeting");
+      if (!badge) return;
+
+      if (hour >= 5 && hour < 12) {
+        badge.textContent = isBengali() ? "শুভ সকাল ☀️" : "Good Morning ☀️";
+      } else if (hour >= 12 && hour < 17) {
+        badge.textContent = isBengali() ? "শুভ দুপুর 🌤️" : "Good Afternoon 🌤️";
+      } else if (hour >= 17 && hour < 20) {
+        badge.textContent = isBengali() ? "শুভ সন্ধ্যা 🌆" : "Good Evening 🌆";
+      } else {
+        badge.textContent = isBengali() ? "শুভ রাত্রি 🌙" : "Good Night 🌙";
+      }
+    }
+
+    function updateLanguage() {
+      updateGreeting();
+      charIndex = 0;
+      isDeleting = false;
+
+      var nameInput = document.getElementById("sender-name");
+      var msgInput = document.getElementById("sender-msg");
+
+      if (isBengali()) {
+        if (nameInput) nameInput.placeholder = "তোমার নাম লেখো...";
+        if (msgInput) msgInput.placeholder = "আপনার ইনকোয়ারি বা মেসেজ লিখুন...";
+        showToast("বাংলা ভাষা চালু হয়েছে");
+      } else {
+        if (nameInput) nameInput.placeholder = "Your name...";
+        if (msgInput) msgInput.placeholder = "Write your inquiry or message...";
+        showToast("Switched to English");
+      }
+
+      if (lastFactIndex !== -1) {
+        var factBox = document.getElementById("fact-box");
+        if (factBox) {
+          factBox.textContent = isBengali() ? factsBn[lastFactIndex] : factsEn[lastFactIndex];
+        }
+      }
+    }
+
+    function loadLikes() {
+      try {
+        totalLikes = parseInt(localStorage.getItem("pg_likes"), 10) || 0;
+        hasLiked = localStorage.getItem("pg_liked") === "1";
+      } catch (err) {}
+
+      document.getElementById("like-count").textContent = totalLikes;
+      document.getElementById("total-likes").textContent = totalLikes;
+
+      if (hasLiked) {
+        document.getElementById("like-btn").classList.add("liked");
+      }
+    }
+
+    function addLike() {
+      if (hasLiked) {
+        showToast(isBengali() ? "তুমি ইতিমধ্যেই একবার লাইক দিয়েছো! ❤️" : "You have already liked this profile! ❤️");
+        return;
+      }
+
+      totalLikes += 1;
+      hasLiked = true;
+
+      document.getElementById("like-count").textContent = totalLikes;
+      document.getElementById("total-likes").textContent = totalLikes;
+      document.getElementById("like-btn").classList.add("liked");
+
+      try {
+        localStorage.setItem("pg_likes", String(totalLikes));
+        localStorage.setItem("pg_liked", "1");
+      } catch (err) {}
+
+      showToast(isBengali() ? "ধন্যবাদ! মোট লাইক: " + totalLikes + " ❤️" : "Thanks! Total Likes: " + totalLikes + " ❤️");
+    }
+
+    function openProfile() {
+      document.getElementById("welcome-card").style.display = "none";
+      document.getElementById("profile-menu").style.display = "block";
+
+      var nextIndex = Math.floor(Math.random() * factsEn.length);
+      while (nextIndex === lastFactIndex) {
+        nextIndex = Math.floor(Math.random() * factsEn.length);
+      }
+
+      lastFactIndex = nextIndex;
+      document.getElementById("fact-box").textContent = isBengali() ? factsBn[lastFactIndex] : factsEn[lastFactIndex];
+    }
+
+    function closeProfile() {
+      document.getElementById("profile-menu").style.display = "none";
+      document.getElementById("welcome-card").style.display = "block";
+    }
+
+    function shareProfile() {
+      var url = window.location.href;
+      var title = "Prince Gupta | Personal Profile";
+
+      if (navigator.share) {
+        navigator.share({
+          title: title,
+          text: "Check out Prince Gupta's website!",
+          url: url
+        }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          showToast(isBengali() ? "ওয়েবসাইটের লিংক কপি হয়েছে! 🔗" : "Profile link copied! 🔗");
+        }).catch(function () {
+          showToast("Share: " + url);
+        });
+      } else {
+        showToast(isBengali() ? "GitHub-এ আপলোড করলে শেয়ার লিংক কাজ করবে 🔗" : "Share works once live on GitHub 🔗");
+      }
+    }
+
+    function sendInquiry(event) {
+      event.preventDefault();
+
+      var nameEl = document.getElementById("sender-name");
+      var msgEl = document.getElementById("sender-msg");
+      var btn = document.getElementById("send-btn");
+      var senderName = nameEl.value.trim();
+      var senderMessage = msgEl.value.trim();
+
+      btn.disabled = true;
+
+      fetch("https://formsubmit.co/ajax/viratkohli0064@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: senderName,
+          message: senderMessage,
+          _subject: "New Inquiry from Prince Website"
+        })
+      })
+      .then(function (res) {
+        btn.disabled = false;
+        if (res.ok) {
+          showToast(isBengali() ? "ধন্যবাদ " + senderName + "! ইনকোয়ারি ইনবক্সে চলে গেছে 🚀" : "Thanks " + senderName + "! Inquiry sent to inbox 🚀");
+          nameEl.value = "";
+          msgEl.value = "";
+        } else {
+          showToast(isBengali() ? "GitHub-এ লাইভ করার পর ইনবক্স চালু হবে 📩" : "Inbox activates once uploaded to GitHub 📩");
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        showToast(isBengali() ? "অনলাইন (GitHub) হলেই মেসেজ ইনবক্সে যাবে 📩" : "Live inbox works once hosted on GitHub 📩");
+      });
+    }
+
+    updateGreeting();
+    loadLikes();
+    runTyping();
+  </script>
+</body>
+</html>
