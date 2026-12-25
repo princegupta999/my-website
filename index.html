@@ -1,1061 +1,1801 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prince Gupta | Profile</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, sans-serif;
-    }
-
-    .hidden,
-    .bn,
-    .moon,
-    .profile-menu,
-    .tab-panel {
-      display: none;
-    }
-
-    #lang-bn:checked ~ .wrapper .en {
-      display: none;
-    }
-
-    #lang-bn:checked ~ .wrapper .bn {
-      display: inline;
-    }
-
-    .wrapper {
-      --bg: linear-gradient(135deg, #0f172a, #1e1b4b, #0f172a);
-      --card: rgba(30, 41, 59, 0.93);
-      --border: rgba(255, 255, 255, 0.14);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent2: #818cf8;
-      --box: rgba(15, 23, 42, 0.74);
-      --btn: rgba(255, 255, 255, 0.08);
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 18px 14px 36px;
-      transition: 0.3s;
-    }
-
-    #theme-toggle:checked ~ .wrapper {
-      --bg: linear-gradient(135deg, #e0f2fe, #ede9fe, #f8fafc);
-      --card: rgba(255, 255, 255, 0.96);
-      --border: rgba(15, 23, 42, 0.12);
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent2: #4f46e5;
-      --box: #f1f5f9;
-      --btn: #e2e8f0;
-    }
-
-    #theme-toggle:checked ~ .wrapper .sun {
-      display: none;
-    }
-
-    #theme-toggle:checked ~ .wrapper .moon {
-      display: inline;
-    }
-
-    #theme-toggle:checked ~ .wrapper .online-dot {
-      border-color: #ffffff;
-    }
-
-    .profile-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .greeting {
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 20px;
-      background: var(--btn);
-      color: var(--accent);
-      border: 1px solid var(--border);
-    }
-
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lang-switch {
-      display: flex;
-      background: var(--btn);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 3px;
-    }
-
-    .lang-btn {
-      padding: 4px 10px;
-      border-radius: 16px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--muted);
-      user-select: none;
-    }
-
-    #lang-en:checked ~ .wrapper label[for="lang-en"],
-    #lang-bn:checked ~ .wrapper label[for="lang-bn"] {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #ffffff;
-    }
-
-    .theme-btn {
-      background: var(--btn);
-      border: 1px solid var(--border);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      user-select: none;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .avatar-box {
-      position: relative;
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2), #f43f5e);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-    }
-
-    .avatar-box img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      background: #0f172a;
-    }
-
-    .online-dot {
-      position: absolute;
-      bottom: 4px;
-      right: 4px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #22c55e;
-      border: 3px solid #0f172a;
-      box-shadow: 0 0 10px #22c55e;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.12);
-      }
-    }
-
-    .name {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .tagline {
-      font-size: 13.5px;
-      color: var(--muted);
-      min-height: 22px;
-      margin-bottom: 15px;
-      font-weight: 600;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 14px;
-      background: var(--accent);
-      margin-left: 3px;
-      vertical-align: -2px;
-      animation: blink 0.8s infinite;
-    }
-
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    .action-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .action-btn {
-      padding: 9px 14px;
-      border-radius: 22px;
-      border: 1px solid var(--border);
-      background: var(--btn);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .action-btn:active {
-      transform: scale(0.94);
-    }
-
-    .action-btn.liked {
-      background: rgba(244, 63, 94, 0.2);
-      border-color: #f43f5e;
-      color: #fb7185;
-    }
-
-    .action-btn.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 5px 15px rgba(56, 189, 248, 0.35);
-    }
-
-    .like-info {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .like-info strong {
-      color: #fb7185;
-    }
-
-    .welcome-card,
-    .content-area {
-      background: var(--box);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 16px;
-    }
-
-    .welcome-card {
-      text-align: center;
-    }
-
-    .welcome-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .welcome-text,
-    .bio-text {
-      font-size: 14px;
-      line-height: 1.65;
-      margin-bottom: 12px;
-    }
-
-    .welcome-hint {
-      font-size: 12.5px;
-      color: var(--muted);
-      background: var(--btn);
-      padding: 8px 12px;
-      border-radius: 12px;
-      display: inline-block;
-    }
-
-    .fact-box {
-      background: var(--box);
-      border-left: 4px solid var(--accent);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      margin-bottom: 15px;
-    }
-
-    .nav-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .nav-btn {
-      display: block;
-      text-align: center;
-      padding: 12px 8px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--btn);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    #tab-about:checked ~ .nav-grid label[for="tab-about"],
-    #tab-skills:checked ~ .nav-grid label[for="tab-skills"],
-    #tab-goals:checked ~ .nav-grid label[for="tab-goals"],
-    #tab-courses:checked ~ .nav-grid label[for="tab-courses"],
-    #tab-hobbies:checked ~ .nav-grid label[for="tab-hobbies"],
-    #tab-contact:checked ~ .nav-grid label[for="tab-contact"] {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    #tab-about:checked ~ .content-area #panel-about,
-    #tab-skills:checked ~ .content-area #panel-skills,
-    #tab-goals:checked ~ .content-area #panel-goals,
-    #tab-courses:checked ~ .content-area #panel-courses,
-    #tab-hobbies:checked ~ .content-area #panel-hobbies,
-    #tab-contact:checked ~ .content-area #panel-contact {
-      display: block;
-      animation: fadeIn 0.3s ease;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .panel-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-    }
-
-    .info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13.5px;
-    }
-
-    .info-list li {
-      background: var(--btn);
-      padding: 9px 12px;
-      border-radius: 10px;
-      line-height: 1.45;
-    }
-
-    .skill-row {
-      margin-bottom: 11px;
-    }
-
-    .skill-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .skill-bar {
-      height: 8px;
-      background: var(--btn);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .skill-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-    }
-
-    .hobby-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .hobby-card {
-      background: var(--btn);
-      padding: 12px 8px;
-      border-radius: 12px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-    }
-
-    .hobby-icon {
-      display: block;
-      font-size: 22px;
-      margin-bottom: 4px;
-    }
-
-    .ig-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      padding: 11px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-      margin-bottom: 12px;
-    }
-
-    .inquiry-note {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin: 14px 0 10px;
-      line-height: 1.45;
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .contact-form button {
-      padding: 11px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .contact-form button:disabled {
-      opacity: 0.6;
-    }
-
-    .back-wrap {
-      text-align: center;
-      margin-top: 14px;
-    }
-
-    .back-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 18px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 25px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid #38bdf8;
-      opacity: 0;
-      transition: 0.3s;
-      z-index: 999;
-      max-width: 90%;
-      text-align: center;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Prince Gupta | Ultimate Super-App Hub</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+.hidden,.bn,.moon,.page-view,.sub-panel{display:none}
+.page-view.active,.sub-panel.active{display:block;animation:fadeSlide .22s ease}
+#lang-bn:checked~.wrapper .en{display:none}#lang-bn:checked~.wrapper .bn{display:inline}
+.wrapper{--bg:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);--card:rgba(30,41,59,.95);--border:rgba(255,255,255,.14);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--accent2:#818cf8;--box:rgba(15,23,42,.82);--btn:rgba(255,255,255,.08);--gold:#facc15;min-height:100vh;background:var(--bg);color:var(--text);display:flex;justify-content:center;align-items:flex-start;padding:14px 12px 78px;transition:.3s}
+#theme-toggle:checked~.wrapper{--bg:linear-gradient(135deg,#e0f2fe,#ede9fe,#f8fafc);--card:rgba(255,255,255,.97);--border:rgba(15,23,42,.12);--text:#0f172a;--muted:#475569;--accent:#0284c7;--accent2:#4f46e5;--box:#f1f5f9;--btn:#e2e8f0;--gold:#ca8a04}
+#theme-toggle:checked~.wrapper .sun{display:none}#theme-toggle:checked~.wrapper .moon{display:inline}#theme-toggle:checked~.wrapper .online-dot{border-color:#fff}
+.shell{width:100%;max-width:460px;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:15px 14px;box-shadow:0 18px 42px rgba(0,0,0,.35)}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:9px;flex-wrap:wrap}
+.greeting,.home-back-btn{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:20px;background:var(--btn);color:var(--accent);border:1px solid var(--border)}
+.home-back-btn{display:none;cursor:pointer}
+.top-controls{display:flex;align-items:center;gap:5px}
+.icon-pill{background:var(--btn);border:1px solid var(--border);color:var(--text);width:31px;height:31px;border-radius:50%;font-size:13.5px;font-weight:800;cursor:pointer;display:flex;justify-content:center;align-items:center;user-select:none}
+.icon-pill.listening{background:rgba(244,63,94,.25);border-color:#f43f5e;animation:pulse .9s infinite}
+.lang-switch{display:flex;background:var(--btn);border:1px solid var(--border);border-radius:20px;padding:2px}
+.lang-btn{padding:3px 7px;border-radius:16px;font-size:11px;font-weight:700;cursor:pointer;color:var(--muted);user-select:none}
+#lang-en:checked~.wrapper label[for="lang-en"],#lang-bn:checked~.wrapper label[for="lang-bn"]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.clock-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;background:var(--box);border:1px solid var(--border);border-radius:14px;padding:7px 11px;margin-bottom:13px;font-size:12px}
+.clock-time{font-weight:700;color:var(--accent)}.clock-date{color:var(--muted);font-weight:600}.weather-pill{font-weight:700;color:var(--gold);background:var(--btn);padding:2px 8px;border-radius:12px;font-size:11px}
+.header{text-align:center;margin-bottom:13px}
+.avatar-box{position:relative;width:98px;height:98px;margin:0 auto 9px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--accent),var(--accent2),#f43f5e);box-shadow:0 0 20px rgba(56,189,248,.35)}
+.avatar-box img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#0f172a}
+.online-dot{position:absolute;bottom:4px;right:4px;width:17px;height:17px;border-radius:50%;background:#22c55e;border:3px solid #0f172a;box-shadow:0 0 10px #22c55e;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.name{font-size:24px;font-weight:800;color:var(--accent);margin-bottom:3px}.tagline{font-size:13px;color:var(--muted);min-height:20px;margin-bottom:11px;font-weight:600}
+.cursor{display:inline-block;width:2px;height:13px;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:blink .8s infinite}@keyframes blink{50%{opacity:0}}
+.action-row{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:7px}
+.action-btn{padding:8px 12px;border-radius:22px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer}
+.action-btn:active{transform:scale(.95)}.action-btn.liked{background:rgba(244,63,94,.2);border-color:#f43f5e;color:#fb7185}.action-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 5px 14px rgba(56,189,248,.3)}
+.like-info{font-size:12px;color:var(--muted)}.like-info strong{color:#fb7185}
+.fact-box{display:none;background:var(--box);border-left:4px solid var(--accent);padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.5;margin-bottom:11px}
+.section-tag{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:13px 0 8px;display:flex;align-items:center;gap:6px}
+.nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nav-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;padding:11px 6px;border-radius:14px;border:1px solid var(--border);background:var(--box);color:var(--text);font-size:12px;font-weight:700;text-align:center}
+.nav-card:active,.zone-card:active{transform:scale(.95)}.nav-icon{font-size:19px}
+.zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zone-card{text-decoration:none;color:var(--text);background:var(--box);border:1px solid rgba(56,189,248,.34);border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:3px}
+.zone-card.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:11px}.zone-icon{font-size:23px}.zone-title{font-size:13px;font-weight:800;color:var(--accent);display:block}.zone-desc{font-size:11px;color:var(--muted);line-height:1.32;display:block}
+.card-box{background:var(--box);border:1px solid var(--border);border-radius:18px;padding:14px 12px}
+.page-head{display:flex;align-items:center;gap:10px;margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.page-head-icon{font-size:23px}.page-head h2{font-size:17px;font-weight:800;color:var(--accent)}.page-sub{font-size:11.5px;color:var(--muted)}
+.tap-hint{font-size:11px;color:var(--accent);background:rgba(56,189,248,.1);border:1px dashed rgba(56,189,248,.35);border-radius:10px;padding:7px 9px;margin-bottom:10px;text-align:center;font-weight:600}
+.click-item{cursor:pointer;border:1px solid transparent;transition:.15s}.click-item:active{transform:scale(.98)}.click-item.anim-active{border-color:var(--accent)!important;background:rgba(56,189,248,.15)!important}
+.play-pill{display:inline-block;font-size:10px;font-weight:800;color:var(--accent);background:rgba(56,189,248,.14);padding:2px 6px;border-radius:10px;margin-left:5px}
+.anim-stage{margin-top:12px;background:#060b18;border:1px solid rgba(56,189,248,.35);border-radius:15px;overflow:hidden}
+.anim-bar{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(255,255,255,.1)}
+.anim-label{font-size:11.5px;font-weight:700;color:#38bdf8}.anim-live{font-size:9.5px;font-weight:800;color:#22c55e;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);padding:2px 6px;border-radius:10px}
+.anim-canvas{width:100%;height:auto;display:block;background:#050a14}.anim-caption{padding:6px 10px;font-size:11px;color:#cbd5e1;background:rgba(15,23,42,.95);text-align:center}
+.player-bar{display:flex;gap:7px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px 8px;margin-bottom:10px}
+.player-bar input{flex:1;border:none;background:transparent;color:var(--text);font-size:13px;font-weight:600;outline:none;min-width:0}
+.player-save{padding:6px 11px;border-radius:9px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.body-text{font-size:13px;line-height:1.55;margin-bottom:10px}
+.info-list{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:12.5px}.info-list li{background:var(--btn);padding:9px 11px;border-radius:11px;line-height:1.45}
+.sub-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:11px;scrollbar-width:none}.sub-tabs::-webkit-scrollbar{display:none}
+.sub-tab{flex:0 0 auto;padding:7px 11px;border-radius:11px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer}
+.sub-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.field-input,.field-select,.contact-form input,.contact-form textarea{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px;outline:none}
+.primary-btn{width:100%;padding:10px 12px;border-radius:11px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:13px;cursor:pointer}.primary-btn:disabled{opacity:.6}
+.sec-btn{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.sec-btn.active-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.danger-btn{width:100%;padding:10px;border-radius:11px;border:none;background:linear-gradient(135deg,#ef4444,#f43f5e);color:#fff;font-weight:800;font-size:13px;cursor:pointer;margin-top:8px;animation:pulse 1s infinite}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap}.btn-row button{flex:1}
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.stat-pill{background:var(--btn);border:1px solid var(--border);border-radius:11px;padding:7px 5px;text-align:center}.stat-label{font-size:10.5px;color:var(--muted);display:block}.stat-val{font-size:14.5px;font-weight:800;color:var(--accent)}
+.game-status{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;font-size:12.5px;font-weight:600;margin-bottom:10px;line-height:1.45}
+.news-ticker{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:9px 11px;margin-bottom:10px}
+.news-head{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800;color:var(--gold);margin-bottom:4px;text-transform:uppercase}.news-item{font-size:12px;line-height:1.45}
+.quiz-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.quiz-badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:14px;background:var(--btn);border:1px solid var(--border);color:var(--accent)}
+.quiz-q{font-size:14px;font-weight:700;margin-bottom:10px;line-height:1.5}.quiz-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.quiz-opt{width:100%;text-align:left;padding:10px 12px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer}
+.quiz-opt.correct{background:rgba(34,197,94,.25);border-color:#22c55e}.quiz-opt.wrong{background:rgba(244,63,94,.25);border-color:#f43f5e}
+.lb-filters{display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap}
+.lb-filter{flex:1;min-width:52px;padding:6px 4px;border-radius:9px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:10.5px;font-weight:700;cursor:pointer}
+.lb-filter.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.lb-list{display:flex;flex-direction:column;gap:7px;max-height:290px;overflow-y:auto}
+.lb-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:9px 11px}
+.lb-left{display:flex;align-items:center;gap:9px;min-width:0}.lb-rank{font-size:14px;font-weight:800;min-width:26px;text-align:center;color:var(--gold)}.lb-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lb-sub{font-size:10.5px;color:var(--muted)}.lb-score{font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap}
+.hc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.hc-btn{padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:18px;font-weight:800;cursor:pointer}
+.ttt-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:0 auto 10px}.ttt-cell{aspect-ratio:1;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:26px;font-weight:800;cursor:pointer}
+.ttt-cell.x{color:#38bdf8}.ttt-cell.o{color:#f43f5e}.ttt-cell.win{background:rgba(34,197,94,.22);border-color:#22c55e}
+.rx-pad{height:150px;border-radius:15px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;cursor:pointer;user-select:none}
+.rx-pad.wait{background:#dc2626;color:#fff}.rx-pad.go{background:#16a34a;color:#fff}.rx-big{font-size:21px;font-weight:800;margin-bottom:4px}.rx-small{font-size:12px;opacity:.9}
+.sps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.sps-btn{padding:12px 5px;border-radius:12px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}.sps-btn span{display:block;font-size:24px;margin-bottom:3px}
+.type-prompt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px;font-size:13.5px;line-height:1.6;margin-bottom:9px;user-select:none;font-family:monospace}.ch-ok{color:#22c55e}.ch-bad{color:#f43f5e;text-decoration:underline}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin:9px auto}.dpad button{height:44px;border-radius:11px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:18px;font-weight:800;cursor:pointer}.dpad button:active{background:var(--accent);color:#fff}
+.g2048-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:280px;margin:0 auto 10px;background:#0f172a;padding:8px;border-radius:14px;border:1px solid var(--border);touch-action:none}
+.g2048-cell{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;background:#1e293b;color:#f8fafc}
+.aim-box{position:relative;height:210px;background:#050b18;border:1px solid rgba(56,189,248,.4);border-radius:14px;overflow:hidden;margin-bottom:10px;user-select:none}
+.aim-dot{position:absolute;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#fff 15%,#f43f5e 45%,#991b1b 100%);border:2px solid #fff;box-shadow:0 0 14px #f43f5e;cursor:pointer;transform:translate(-50%,-50%)}
+.draw-wrap{border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.4);background:#050814;margin-bottom:9px;touch-action:none}
+.canvas-box{width:100%;display:block;background:#050814;border-radius:13px;border:1px solid rgba(56,189,248,.35);touch-action:none}
+.color-row{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:9px}.swatch{width:25px;height:25px;border-radius:50%;border:2px solid rgba(255,255,255,.3);cursor:pointer}.swatch.active{transform:scale(1.2);border-color:#fff;box-shadow:0 0 10px #fff}
+.piano-keys{display:flex;height:122px;background:#020617;border-radius:12px;padding:5px;gap:3px;margin-bottom:10px;user-select:none}
+.p-white{flex:1;background:linear-gradient(180deg,#f8fafc,#cbd5e1);color:#0f172a;border:none;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:11px;font-weight:800;cursor:pointer;transition:.08s}
+.p-white:active,.p-white.lit{background:#38bdf8;color:#fff;box-shadow:0 0 14px #38bdf8}
+.p-sharps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+.p-black{padding:8px 4px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;transition:.08s}
+.p-black:active,.p-black.lit{background:#38bdf8;color:#0f172a;box-shadow:0 0 12px #38bdf8}
+.drum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.drum-pad{padding:13px 7px;border-radius:13px;border:1px solid rgba(56,189,248,.45);background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(129,140,248,.16));color:var(--text);font-size:12.5px;font-weight:800;cursor:pointer}
+.drum-pad:active,.drum-pad.lit{transform:scale(.94);background:var(--accent);color:#fff}
+.led-bulb{width:46px;height:46px;border-radius:50%;margin:0 auto 8px;background:#1e293b;border:3px solid #475569;transition:.2s}
+.led-bulb.on{background:#22c55e;border-color:#bbf7d0;box-shadow:0 0 24px #22c55e,0 0 42px rgba(34,197,94,.6)}
+.tt-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.tt-table th,.tt-table td{border:1px solid var(--border);padding:6px;text-align:center}.tt-table tr.hl{background:rgba(56,189,248,.22);font-weight:800;color:var(--accent)}
+.font-list{display:flex;flex-direction:column;gap:7px;max-height:270px;overflow-y:auto;margin-top:9px}.font-card{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:9px 11px;cursor:pointer}.font-sample{font-size:14px;word-break:break-word}
+.calc-screen{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px;text-align:right;margin-bottom:9px;min-height:62px;word-break:break-all}.calc-sub{font-size:11px;color:var(--muted);min-height:15px}.calc-main{font-size:24px;font-weight:800;color:var(--accent)}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc-key{padding:12px 5px;border-radius:11px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:15px;font-weight:700;cursor:pointer}.calc-key.op{color:var(--accent);background:rgba(56,189,248,.14)}.calc-key.eq{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.tool-row{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.tool-label{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;display:block}
+.result-box{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:11px;font-size:12.5px;line-height:1.55;margin-top:9px}
+.res-visual{display:flex;align-items:center;justify-content:center;padding:14px 8px;background:var(--card);border:1px solid var(--border);border-radius:13px;margin-bottom:10px}.res-wire{height:5px;width:32px;background:#94a3b8}.res-body{width:170px;height:46px;background:linear-gradient(180deg,#f3d5a5,#d4a373);border-radius:13px;display:flex;justify-content:space-evenly;align-items:center;padding:0 14px}.res-band{width:12px;height:100%;border-radius:2px;border:1px solid rgba(0,0,0,.2)}
+.bill-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}.bill-item{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--btn);padding:8px 10px;border-radius:10px;font-size:12px;margin-bottom:6px}
+.time-pick-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.custom-timer-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:end;margin-bottom:8px}
+.sound-row{display:flex;gap:6px;align-items:center;margin-bottom:9px}.sound-row select{flex:1}
+.timer-display{font-size:30px;font-weight:800;text-align:center;color:var(--accent);margin:6px 0 10px}.timer-display.ringing{color:#f43f5e;animation:pulse .7s infinite}
+.age-live-banner{background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(129,140,248,.16));border:1px solid rgba(56,189,248,.4);border-radius:13px;padding:10px;text-align:center;margin-bottom:8px}.age-big-line{font-size:15px;font-weight:800;color:var(--accent);margin-bottom:3px}.age-sub-line{font-size:12px;font-weight:700}
+.age-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}.age-tile{background:var(--btn);border:1px solid var(--border);border-radius:11px;padding:7px 6px;text-align:center}.age-tile-lbl{display:block;font-size:10px;color:var(--muted)}.age-tile-val{font-size:13px;font-weight:800;color:var(--accent)}
+.bday-countdown{background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);border-radius:13px;padding:9px;text-align:center;margin-bottom:8px}.bday-cd-title{font-size:11px;font-weight:800;color:var(--gold);margin-bottom:3px}.bday-cd-val{font-size:14px;font-weight:800}
+.age-block{background:var(--btn);border:1px solid var(--border);border-radius:11px;padding:9px 10px;margin-bottom:8px;font-size:12px;line-height:1.5}.age-block-title{font-size:11px;font-weight:800;color:var(--accent);margin-bottom:5px;text-transform:uppercase}
+.event-list{list-style:none;display:flex;flex-direction:column;gap:5px;max-height:185px;overflow-y:auto}.event-list li{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:7px 9px;font-size:11.5px}.event-yr{font-size:10px;font-weight:800;color:var(--gold);margin-right:4px}
+.todo-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:11px;padding:9px 10px;margin-bottom:7px;font-size:12.5px}.todo-item.done .todo-txt{text-decoration:line-through;opacity:.55}
+.gb-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px}.gb-top{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px}.gb-name{font-weight:800;color:var(--accent)}.gb-time{color:var(--muted);font-size:10.5px}.gb-msg{font-size:12.5px;line-height:1.45}
+.skill-row{padding:9px 10px;border-radius:11px;background:var(--btn);margin-bottom:8px}.skill-head{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px}.skill-bar{height:8px;background:rgba(15,23,42,.35);border-radius:10px;overflow:hidden}.skill-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.hobby-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hobby-card{background:var(--btn);padding:12px 7px;border-radius:13px;text-align:center;font-size:12.5px;font-weight:600;border:1px solid var(--border)}.hobby-icon{display:block;font-size:22px;margin-bottom:3px}
+.ig-btn{display:block;width:100%;text-align:center;text-decoration:none;padding:11px;border-radius:12px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ec4899,#8b5cf6);margin-bottom:11px}
+.inquiry-note{text-align:center;font-size:12px;color:var(--muted);margin:8px 0;line-height:1.45}.contact-form{display:flex;flex-direction:column;gap:8px}
+.sym-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.sym-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:9px 4px;text-align:center;cursor:pointer;color:var(--text)}.sym-char{display:block;font-size:20px;font-weight:800;color:var(--accent)}.sym-name{font-size:9.5px;color:var(--muted)}
+.chem-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;max-height:240px;overflow-y:auto}.chem-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:8px 9px}.chem-top{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}.chem-sym{font-size:19px;font-weight:800;color:var(--accent)}.chem-name{font-size:11.5px;font-weight:600}
+.formula-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:9px 11px;margin-bottom:7px}.formula-title{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}.formula-eq{font-size:13px;font-weight:600;font-family:monospace}
+.quick-pager{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.pager-btn{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:11px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:12px;font-weight:700}
+.footer{text-align:center;margin-top:16px;font-size:11.5px;color:var(--muted)}
+.bot-fab{position:fixed;right:15px;bottom:15px;width:50px;height:50px;border-radius:50%;border:none;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-size:23px;box-shadow:0 8px 24px rgba(56,189,248,.45);cursor:pointer;z-index:900}
+.bot-panel{position:fixed;right:14px;bottom:74px;width:calc(100% - 28px);max-width:340px;background:#0f172a;color:#f8fafc;border:1px solid rgba(56,189,248,.5);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.55);overflow:hidden;display:none;flex-direction:column;z-index:901}
+.bot-panel.open{display:flex;animation:fadeSlide .2s ease}.bot-head{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;background:linear-gradient(135deg,#0284c7,#4f46e5);font-size:13px;font-weight:800}
+.bot-msgs{height:205px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px;font-size:12.5px}.b-msg{padding:8px 10px;border-radius:12px;max-width:86%;line-height:1.45}.b-msg.ai{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.3);align-self:flex-start}.b-msg.usr{background:#4f46e5;align-self:flex-end}
+.bot-chips{display:flex;gap:5px;padding:0 10px 8px;overflow-x:auto;scrollbar-width:none}.bot-chip{flex:0 0 auto;padding:4px 9px;border-radius:12px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.1);color:#38bdf8;font-size:11px;font-weight:700;cursor:pointer}
+.bot-input-row{display:flex;gap:6px;padding:8px;border-top:1px solid rgba(255,255,255,.1)}.bot-input-row input{flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#1e293b;color:#fff;font-size:12.5px;outline:none}
+.term-overlay{position:fixed;inset:0;background:#020602;color:#22c55e;font-family:monospace;z-index:980;display:none;flex-direction:column}.term-overlay.open{display:flex}
+#matrix-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.24;pointer-events:none}.term-inner{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:14px;max-width:600px;width:100%;margin:0 auto}
+.term-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #166534;padding-bottom:8px;margin-bottom:10px;font-size:13px;font-weight:700}.term-out{flex:1;overflow-y:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap;margin-bottom:10px}
+.term-form{display:flex;gap:8px;align-items:center;border-top:1px solid #166534;padding-top:8px}.term-form input{flex:1;background:transparent;border:none;color:#4ade80;font-family:monospace;font-size:13.5px;outline:none}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:9px 16px;border-radius:24px;font-size:12.5px;font-weight:600;border:1px solid #38bdf8;opacity:0;transition:.3s;z-index:999;max-width:88%;text-align:center}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
 </head>
 <body>
+<input type="checkbox" id="theme-toggle" class="hidden">
+<input type="radio" name="siteLang" id="lang-en" class="hidden" checked onchange="updateLanguage()">
+<input type="radio" name="siteLang" id="lang-bn" class="hidden" onchange="updateLanguage()">
 
-  <input type="checkbox" id="theme-toggle" class="hidden">
-  <input type="radio" name="siteLang" id="lang-en" class="hidden" checked onchange="updateLanguage()">
-  <input type="radio" name="siteLang" id="lang-bn" class="hidden" onchange="updateLanguage()">
-
-  <div class="wrapper">
-    <div class="profile-card">
-      <div class="top-bar">
-        <div class="greeting" id="greeting">Welcome!</div>
-        <div class="top-controls">
-          <div class="lang-switch">
-            <label for="lang-en" class="lang-btn">EN</label>
-            <label for="lang-bn" class="lang-btn">বাংলা</label>
-          </div>
-          <label for="theme-toggle" class="theme-btn">
-            <span class="sun">☀️</span>
-            <span class="moon">🌙</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="header">
-        <div class="avatar-box">
-          <img src="photo.jpg" alt="Prince Gupta">
-          <span class="online-dot" title="Active"></span>
-        </div>
-        <h1 class="name">Prince Gupta</h1>
-        <p class="tagline">
-          <span id="typing-text">Electrical Engineering Student ⚡</span>
-          <span class="cursor"></span>
-        </p>
-
-        <div class="action-row">
-          <button type="button" class="action-btn" id="like-btn" onclick="addLike()">
-            ❤️ <span class="en">Like</span><span class="bn">লাইক</span> (<span id="like-count">0</span>)
-          </button>
-          <button type="button" class="action-btn primary" onclick="openProfile()">
-            ✨ <span class="en">Facts About Me</span><span class="bn">আমার সম্পর্কে ফ্যাক্ট</span>
-          </button>
-          <button type="button" class="action-btn" onclick="shareProfile()">
-            🔗 <span class="en">Share</span><span class="bn">শেয়ার</span>
-          </button>
-        </div>
-
-        <div class="like-info">
-          <span class="en">Total Likes:</span>
-          <span class="bn">মোট লাইক পড়েছে:</span>
-          <strong id="total-likes">0</strong>
-        </div>
-      </div>
-
-      <div class="welcome-card" id="welcome-card">
-        <div class="welcome-title">
-          <span class="en">👋 Welcome to My Profile!</span>
-          <span class="bn">👋 আমার প্রোফাইলে স্বাগতম!</span>
-        </div>
-        <p class="welcome-text">
-          <span class="en">Hey there! Glad to have you here. I am <strong>Prince Gupta</strong> — an Electrical Engineering student who loves circuits, AI/ML, mathematics, coding, and building creative projects right from a smartphone.</span>
-          <span class="bn">নমস্কার! আমার প্রোফাইলে আসার জন্য ধন্যবাদ। আমি <strong>প্রিন্স গুপ্তা</strong> — একজন ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং স্টুডেন্ট। সার্কিট, AI/ML, অঙ্ক, কোডিং আর স্মার্টফোন দিয়ে নতুন কিছু তৈরি করতে আমার দারুণ ভালো লাগে।</span>
-        </p>
-        <div class="welcome-hint">
-          <span class="en">👇 Tap <strong>"✨ Facts About Me"</strong> above to unlock my full profile!</span>
-          <span class="bn">👇 বাকি সব অপশন দেখতে ওপরের <strong>"✨ আমার সম্পর্কে ফ্যাক্ট"</strong> বাটনে ক্লিক করো!</span>
-        </div>
-      </div>
-
-      <div class="profile-menu" id="profile-menu">
-        <div class="fact-box" id="fact-box"></div>
-
-        <input type="radio" name="tab" id="tab-about" class="hidden" checked>
-        <input type="radio" name="tab" id="tab-skills" class="hidden">
-        <input type="radio" name="tab" id="tab-goals" class="hidden">
-        <input type="radio" name="tab" id="tab-courses" class="hidden">
-        <input type="radio" name="tab" id="tab-hobbies" class="hidden">
-        <input type="radio" name="tab" id="tab-contact" class="hidden">
-
-        <div class="nav-grid">
-          <label for="tab-about" class="nav-btn">
-            👤 <span class="en">About Me</span><span class="bn">আমার সম্পর্কে</span>
-          </label>
-          <label for="tab-skills" class="nav-btn">
-            ⚡ <span class="en">Skills &amp; Study</span><span class="bn">স্কিল ও পড়াশোনা</span>
-          </label>
-          <label for="tab-goals" class="nav-btn">
-            🎯 <span class="en">My Goals</span><span class="bn">আমার লক্ষ্য</span>
-          </label>
-          <label for="tab-courses" class="nav-btn">
-            🏅 <span class="en">Courses &amp; Work</span><span class="bn">কোর্স ও প্রজেক্ট</span>
-          </label>
-          <label for="tab-hobbies" class="nav-btn">
-            🏏 <span class="en">Hobbies</span><span class="bn">শখ ও পছন্দ</span>
-          </label>
-          <label for="tab-contact" class="nav-btn">
-            📱 <span class="en">Contact</span><span class="bn">যোগাযোগ</span>
-          </label>
-        </div>
-
-        <div class="content-area">
-          <div class="tab-panel" id="panel-about">
-            <div class="panel-title">
-              <span class="en">👋 About Me</span>
-              <span class="bn">👋 আমার পরিচয়</span>
-            </div>
-            <p class="bio-text">
-              <span class="en">Hello! I am <strong>Prince Gupta</strong>, pursuing a Diploma in Electrical Engineering. I enjoy understanding circuits, machines, AI/ML, mathematics, and web design from the ground up.</span>
-              <span class="bn">নমস্কার! আমি <strong>প্রিন্স গুপ্তা</strong>, ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং নিয়ে ডিপ্লোমা করছি। সার্কিট, মেশিন, AI/ML, অঙ্ক আর ওয়েব ডিজাইন গোড়া থেকে বুঝতে আমার খুব ভালো লাগে।</span>
-            </p>
-            <ul class="info-list">
-              <li>
-                📍 <span class="en"><strong>Location:</strong> South 24 Parganas, West Bengal</span>
-                <span class="bn"><strong>ঠিকানা:</strong> দক্ষিণ ২৪ পরগনা, পশ্চিমবঙ্গ</span>
-              </li>
-              <li>
-                🎓 <span class="en"><strong>College:</strong> Behala Government Polytechnic</span>
-                <span class="bn"><strong>কলেজ:</strong> বেহালা গভর্নমেন্ট পলিটেকনিক</span>
-              </li>
-              <li>
-                📚 <span class="en"><strong>Dept:</strong> Diploma in Electrical Engineering</span>
-                <span class="bn"><strong>বিভাগ:</strong> ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং (ডিপ্লোমা)</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="tab-panel" id="panel-skills">
-            <div class="panel-title">
-              <span class="en">⚡ My Skills</span>
-              <span class="bn">⚡ আমার দক্ষতা</span>
-            </div>
-            <div class="skill-row">
-              <div class="skill-head"><span>Electrical Circuits &amp; Machines</span><span>85%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-head"><span>Mathematics &amp; Logic</span><span>90%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-head"><span>AI / ML Basics &amp; Arduino IoT</span><span>78%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width: 78%;"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-head"><span>HTML, CSS &amp; Web Design</span><span>75%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-head"><span>MS Office, Tally &amp; Photoshop</span><span>85%</span></div>
-              <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="panel-goals">
-            <div class="panel-title">
-              <span class="en">🎯 Future Goals</span>
-              <span class="bn">🎯 আমার ভবিষ্যৎ লক্ষ্য</span>
-            </div>
-            <ul class="info-list">
-              <li>
-                🚆 <span class="en"><strong>Dream Career:</strong> Indian Railways (ALP / JE) or WBSEDCL</span>
-                <span class="bn"><strong>স্বপ্নের চাকরি:</strong> ইন্ডিয়ান রেলওয়ে (ALP / JE) বা WBSEDCL</span>
-              </li>
-              <li>
-                ⚡ <span class="en"><strong>Core Mastery:</strong> Circuits, motors, transformers &amp; automation</span>
-                <span class="bn"><strong>মূল লক্ষ্য:</strong> সার্কিট, মোটর, ট্রান্সফরমার ও অটোমেশন শেখা</span>
-              </li>
-              <li>
-                💻 <span class="en"><strong>Tech Projects:</strong> Personal websites, AI/ML &amp; Arduino IoT</span>
-                <span class="bn"><strong>প্রজেক্ট লক্ষ্য:</strong> ওয়েবসাইট, AI/ML ও Arduino IoT বানানো</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="tab-panel" id="panel-courses">
-            <div class="panel-title">
-              <span class="en">🏅 Courses &amp; Projects</span>
-              <span class="bn">🏅 কোর্স ও প্রজেক্ট</span>
-            </div>
-            <ul class="info-list">
-              <li>
-                🛰️ <span class="en"><strong>ISRO Certified Course:</strong> Online Certification in AI &amp; Machine Learning (AI/ML)</span>
-                <span class="bn"><strong>ISRO সার্টিফিকেট:</strong> AI এবং Machine Learning (AI/ML) অনলাইন কোর্স সম্পন্ন</span>
-              </li>
-              <li>
-                ☀️ <span class="en"><strong>Arduino IoT Project:</strong> Sun-Tracking Solar Panel Simulation</span>
-                <span class="bn"><strong>Arduino IoT প্রজেক্ট:</strong> সান-ট্র্যাকিং সোলার প্যানেল সিমুলেশন</span>
-              </li>
-              <li>
-                💻 <span class="en"><strong>Computer Diploma:</strong> MS Office, Tally, Photoshop &amp; Data Entry</span>
-                <span class="bn"><strong>কম্পিউটার ডিপ্লোমা:</strong> MS Office, Tally, Photoshop ও Data Entry</span>
-              </li>
-              <li>
-                ☁️ <span class="en"><strong>More Certificates:</strong> Google Cloud Launchpad, TCS iON &amp; Microsoft Fabric</span>
-                <span class="bn"><strong>অন্যান্য সার্টিফিকেট:</strong> Google Cloud, TCS iON ও Microsoft Fabric</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="tab-panel" id="panel-hobbies">
-            <div class="panel-title">
-              <span class="en">🌟 Things I Love</span>
-              <span class="bn">🌟 অবসর সময়ে যা পছন্দ করি</span>
-            </div>
-            <div class="hobby-grid">
-              <div class="hobby-card">
-                <span class="hobby-icon">🏏</span>
-                <span class="en">Cricket</span>
-                <span class="bn">ক্রিকেট</span>
-              </div>
-              <div class="hobby-card">
-                <span class="hobby-icon">🚆</span>
-                <span class="en">Indian Railways</span>
-                <span class="bn">ইন্ডিয়ান রেলওয়ে</span>
-              </div>
-              <div class="hobby-card">
-                <span class="hobby-icon">🧮</span>
-                <span class="en">Math &amp; Puzzles</span>
-                <span class="bn">অঙ্ক ও পাজল</span>
-              </div>
-              <div class="hobby-card">
-                <span class="hobby-icon">🤖</span>
-                <span class="en">AI &amp; Arduino</span>
-                <span class="bn">AI ও Arduino</span>
-              </div>
-              <div class="hobby-card">
-                <span class="hobby-icon">🎬</span>
-                <span class="en">Sci-Fi Movies</span>
-                <span class="bn">সায়েন্স ফিকশন মুভি</span>
-              </div>
-              <div class="hobby-card">
-                <span class="hobby-icon">🎮</span>
-                <span class="en">Mobile Gaming</span>
-                <span class="bn">মোবাইল গেমিং</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="panel-contact">
-            <div class="panel-title">
-              <span class="en">📬 Get in Touch</span>
-              <span class="bn">📬 যোগাযোগ ও ইনকোয়ারি</span>
-            </div>
-            <a class="ig-btn" href="https://ig.me/m/prince.gupta.999" target="_blank">
-              💬 <span class="en">Message on Instagram</span><span class="bn">Instagram-এ মেসেজ করো</span>
-            </a>
-            <div class="inquiry-note">
-              <span class="en"><strong>📩 Direct Inquiry &amp; Inbox</strong><br>Have a question, feedback, or inquiry? Drop a message below — it goes straight to my inbox.</span>
-              <span class="bn"><strong>📩 সরাসরি ইনকোয়ারি ও ইনবক্স</strong><br>কোনো প্রশ্ন, পরামর্শ বা ইনকোয়ারি থাকলে নিচে মেসেজ করুন — এটি সরাসরি আমার ইনবক্সে পৌঁছাবে।</span>
-            </div>
-            <form class="contact-form" onsubmit="sendInquiry(event)">
-              <input type="text" id="sender-name" placeholder="Your name..." required>
-              <textarea id="sender-msg" rows="3" placeholder="Write your inquiry or message..." required></textarea>
-              <button type="submit" id="send-btn">
-                <span class="en">Send Inquiry 🚀</span>
-                <span class="bn">ইনকোয়ারি পাঠাও 🚀</span>
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <div class="back-wrap">
-          <button type="button" class="back-btn" onclick="closeProfile()">
-            ▲ <span class="en">Back to Welcome</span><span class="bn">ওয়েলকাম স্ক্রিনে ফিরে যাও</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="footer">
-        <span class="en">Made with ❤️ by Prince Gupta on Smartphone</span>
-        <span class="bn">স্মার্টফোন দিয়ে ❤️ সহ তৈরি — প্রিন্স গুপ্তা</span>
-      </div>
+<div class="wrapper"><div class="shell">
+  <div class="top-bar">
+    <div class="greeting" id="greeting">Good Morning ☀️</div>
+    <button type="button" class="home-back-btn" id="home-back-btn" onclick="openPage('home')">← <span class="en">Home</span><span class="bn">হোম</span></button>
+    <div class="top-controls">
+      <button type="button" class="icon-pill" id="sfx-btn" title="Button Sounds" onclick="toggleSfx()">🔊</button>
+      <button type="button" class="icon-pill" id="voice-btn" title="Voice Control" onclick="startVoiceControl()">🎙️</button>
+      <button type="button" class="icon-pill" title="Hacker Terminal" data-sfx="terminal" onclick="toggleTerminal(true)">&gt;_</button>
+      <div class="lang-switch"><label for="lang-en" class="lang-btn">EN</label><label for="lang-bn" class="lang-btn">বাংলা</label></div>
+      <label for="theme-toggle" class="icon-pill"><span class="sun">☀️</span><span class="moon">🌙</span></label>
     </div>
   </div>
+  <div class="clock-bar"><span class="clock-time" id="live-time">--:--:--</span><span class="clock-date" id="live-date">---</span><span class="weather-pill" id="live-weather">🌤️ --°C</span></div>
 
-  <div class="toast" id="toast"></div>
+  <section class="page-view active" id="view-home">
+    <div class="header">
+      <div class="avatar-box"><img src="photo.jpg" alt="Prince Gupta"><span class="online-dot" title="Active"></span></div>
+      <h1 class="name">Prince Gupta</h1>
+      <p class="tagline"><span id="typing-text">Electrical Engineering Student ⚡</span><span class="cursor"></span></p>
+      <div class="action-row">
+        <button type="button" class="action-btn" id="like-btn" data-sfx="chime" onclick="addLike()">❤️ <span class="en">Like</span><span class="bn">লাইক</span> (<span id="like-count">0</span>)</button>
+        <button type="button" class="action-btn primary" data-sfx="spark" onclick="openFacts()">✨ <span class="en">Fact About Me</span><span class="bn">আমার ফ্যাক্ট</span></button>
+        <button type="button" class="action-btn" data-sfx="chime" onclick="shareProfile()">🔗 <span class="en">Share</span><span class="bn">শেয়ার</span></button>
+      </div>
+      <div class="like-info"><span class="en">Total Likes:</span><span class="bn">মোট লাইক পড়েছে:</span> <strong id="total-likes">0</strong></div>
+    </div>
+    <div class="fact-box" id="fact-box"></div>
+    <div class="section-tag">👤 <span class="en">Profile Pages</span><span class="bn">আমার প্রোফাইল পেজ</span></div>
+    <div class="nav-grid" id="home-nav-grid"></div>
+    <div class="section-tag">🚀 <span class="en">Super-App Interactive Zones</span><span class="bn">গেমস, মিউজিক, ল্যাব ও স্মার্ট জোন</span></div>
+    <div class="zone-grid" id="home-zone-grid"></div>
+  </section>
 
-  <script>
-    var totalLikes = 0;
-    var hasLiked = false;
-    var lastFactIndex = -1;
-    var toastTimer = null;
+      <section class="page-view" id="view-about">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">👤</span><div><h2><span class="en">About Me</span><span class="bn">আমার পরিচয়</span></h2><div class="page-sub">Personal Introduction</div></div></div>
+      <p class="body-text"><span class="en">Hello! I am <strong>Prince Gupta</strong>, pursuing a Diploma in Electrical Engineering. I enjoy understanding circuits, machines, AI/ML, mathematics, and building interactive web apps right from a smartphone.</span><span class="bn">নমস্কার! আমি <strong>প্রিন্স গুপ্তা</strong>, ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং নিয়ে ডিপ্লোমা করছি। সার্কিট, মেশিন, AI/ML, অঙ্ক আর স্মার্টফোন দিয়ে ইন্টার‍্যাক্টিভ ওয়েব অ্যাপ বানাতে আমার দারুণ ভালো লাগে।</span></p>
+      <ul class="info-list" id="about-info-list">
+        <li class="click-item" data-sfx="chime" onclick="wbFocus('home',this)">📍 <strong>Location:</strong> South 24 Parganas, West Bengal</li>
+        <li class="click-item" data-sfx="mech" onclick="wbFocus('college',this)">🎓 <strong>College:</strong> Behala Government Polytechnic</li>
+        <li class="click-item" data-sfx="electric" onclick="wbFocus('dept',this)">📚 <strong>Department:</strong> Diploma in Electrical Engineering</li>
+      </ul>
 
-    var roleIndex = 0;
-    var charIndex = 0;
-    var isDeleting = false;
+      <!-- Interactive West Bengal Satellite Map (Exact Home & College Pins) -->
+      <style>
+        .wb-map-wrap{margin-top:12px;background:#060b18;border:1px solid rgba(56,189,248,.38);border-radius:15px;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+        .wb-map-wrap.map-ping{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.65)}
+        .wb-map-controls{display:flex;gap:6px;padding:7px 8px;background:rgba(15,23,42,.95);flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08)}
+        .wb-map-controls button{flex:1;min-width:82px;padding:7px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#f8fafc;font-size:11.5px;font-weight:700;cursor:pointer}
+        .wb-map-controls button:active{transform:scale(.95);background:#38bdf8;color:#0f172a}
+        #wb-map{width:100%;height:285px;position:relative;z-index:1;background:#0b132b}
+        .wb-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:7px 8px;font-size:11.5px;color:#cbd5e1;background:rgba(15,23,42,.95);border-top:1px solid rgba(255,255,255,.08)}
+        .wb-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+        .pin-wrap{position:relative;width:20px;height:20px}
+        .pin-dot{width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 0 12px rgba(0,0,0,.85);position:relative;z-index:2}
+        .pin-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff;position:absolute;top:4.5px;left:4.5px}
+        .pin-ring{position:absolute;left:50%;top:100%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;pointer-events:none;z-index:1}
+        .pin-wrap.blinking .pin-ring{animation:pinRipple .9s ease-out 4}
+        .pin-wrap.blinking .pin-dot{animation:pinFlash .55s ease-in-out 5}
+        @keyframes pinRipple{0%{transform:scale(.6);opacity:.95}100%{transform:scale(3.4);opacity:0}}
+        @keyframes pinFlash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.75) drop-shadow(0 0 10px #fff)}}
+      </style>
+      <div class="wb-map-wrap" id="wb-map-wrap">
+        <div class="anim-bar"><span class="anim-label">🛰️ West Bengal Satellite Map</span><span class="anim-live">● SATELLITE HD</span></div>
+        <div class="wb-map-controls">
+          <button type="button" data-sfx="space" onclick="wbFocus('wb')">🗺️ West Bengal</button>
+          <button type="button" data-sfx="chime" onclick="wbFocus('home')">🟢 আমার ঘর</button>
+          <button type="button" data-sfx="mech" onclick="wbFocus('college')">🔵 কলেজ</button>
+        </div>
+        <div id="wb-map"></div>
+        <div class="wb-legend">
+          <span><i class="wb-dot" style="background:#22c55e"></i>আমার ঘর (Home)</span>
+          <span><i class="wb-dot" style="background:#38bdf8"></i>কলেজ (College)</span>
+        </div>
+      </div>
+      <script>
+      (function(){
+        const HOME=[22.403803,88.144649];
+        const COLLEGE=[22.511898,88.304845];
+        const WB_VIEW=[23.35,87.85];
+        let map=null,mHome=null,mCol=null,loading=false;
 
-    var rolesEn = [
-      "Electrical Engineering Student ⚡",
-      "ISRO AI/ML Certified Learner 🛰️",
-      "Math & Tech Enthusiast 🧮",
-      "Smartphone Web Creator 📱"
-    ];
-
-    var rolesBn = [
-      "ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং স্টুডেন্ট ⚡",
-      "ISRO AI/ML সার্টিফায়েড লার্নার 🛰️",
-      "অঙ্ক ও টেকনোলজি প্রেমী 🧮",
-      "স্মার্টফোন ওয়েব ক্রিয়েটর 📱"
-    ];
-
-    var factsEn = [
-      "🛰️ Fact: I completed an ISRO online certified course in AI & Machine Learning!",
-      "⚡ Fact: I am an Electrical Engineering student — circuits and machines are my daily world!",
-      "🏏 Fact: On the cricket field, I love both batting and wicketkeeping.",
-      "🚆 Fact: I love Indian Railways locomotives like WAP-7 and WDG-4D.",
-      "📱 Fact: I built this entire interactive website myself on a smartphone!"
-    ];
-
-    var factsBn = [
-      "🛰️ ফ্যাক্ট: আমি ISRO-এর AI এবং Machine Learning অনলাইন সার্টিফায়েড কোর্স সম্পন্ন করেছি!",
-      "⚡ ফ্যাক্ট: আমি ইলেকট্রিক্যাল ইঞ্জিনিয়ারিংয়ের ছাত্র — সার্কিট আর মেশিন আমার নিত্যসঙ্গী!",
-      "🏏 ফ্যাক্ট: ক্রিকেটে আমি ব্যাটিং আর উইকেটকিপিং দুটোই দারুণ ভালোবাসি।",
-      "🚆 ফ্যাক্ট: ইন্ডিয়ান রেলওয়ের WAP-7 আর WDG-4D লোকোমোটিভ আমার খুব পছন্দের।",
-      "📱 ফ্যাক্ট: এই পুরো ইন্টার‍্যাক্টিভ ওয়েবসাইটটি আমি নিজেই স্মার্টফোন দিয়ে বানিয়েছি!"
-    ];
-
-    function isBengali() {
-      var el = document.getElementById("lang-bn");
-      return Boolean(el && el.checked);
-    }
-
-    function showToast(message) {
-      var toast = document.getElementById("toast");
-      if (!toast) return;
-      toast.textContent = message;
-      toast.className = "toast show";
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        toast.className = "toast";
-      }, 3000);
-    }
-
-    function runTyping() {
-      var el = document.getElementById("typing-text");
-      if (!el) return;
-
-      var list = isBengali() ? rolesBn : rolesEn;
-      var currentWord = list[roleIndex % list.length];
-
-      if (!isDeleting) {
-        charIndex++;
-        el.textContent = currentWord.slice(0, charIndex);
-        if (charIndex >= currentWord.length) {
-          isDeleting = true;
-          setTimeout(runTyping, 1700);
-          return;
+        function pinIcon(color){
+          return L.divIcon({
+            className:'',
+            html:`<div class="pin-wrap"><div class="pin-ring" style="background:${color}"></div><div class="pin-dot" style="background:${color}"></div></div>`,
+            iconSize:[20,20],iconAnchor:[10,20],popupAnchor:[0,-20]
+          });
         }
-        setTimeout(runTyping, 65);
-      } else {
-        charIndex--;
-        el.textContent = currentWord.slice(0, charIndex);
-        if (charIndex <= 0) {
-          isDeleting = false;
-          roleIndex = (roleIndex + 1) % list.length;
-          setTimeout(runTyping, 300);
-          return;
+        function blinkMarker(m){
+          const wrap=document.getElementById('wb-map-wrap');
+          if(wrap){wrap.classList.remove('map-ping');void wrap.offsetWidth;wrap.classList.add('map-ping');setTimeout(()=>wrap.classList.remove('map-ping'),1600)}
+          if(!m)return;
+          const el=m.getElement&&m.getElement();
+          const pw=el&&el.querySelector('.pin-wrap');
+          if(pw){pw.classList.remove('blinking');void pw.offsetWidth;pw.classList.add('blinking')}
         }
-        setTimeout(runTyping, 35);
-      }
-    }
+        function buildMap(){
+          if(map||!window.L)return;
+          map=L.map('wb-map',{zoomControl:true,scrollWheelZoom:true}).setView([22.4578,88.2247],11);
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+            maxZoom:19,maxNativeZoom:18,attribution:'&copy; Esri Satellite'
+          }).addTo(map);
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{
+            maxZoom:19,maxNativeZoom:18,opacity:0.85
+          }).addTo(map);
 
-    function updateGreeting() {
-      var hour = new Date().getHours();
-      var badge = document.getElementById("greeting");
-      if (!badge) return;
+          mHome=L.marker(HOME,{icon:pinIcon('#22c55e')}).addTo(map)
+            .bindPopup('<b>🟢 আমার ঘর (Home)</b><br>South Raipur, Nodakhali<br>South 24 Parganas, WB');
+          mCol=L.marker(COLLEGE,{icon:pinIcon('#38bdf8')}).addTo(map)
+            .bindPopup('<b>🔵 আমার কলেজ (College)</b><br>Behala Government Polytechnic<br>Kolkata, West Bengal');
 
-      if (hour >= 5 && hour < 12) {
-        badge.textContent = isBengali() ? "শুভ সকাল ☀️" : "Good Morning ☀️";
-      } else if (hour >= 12 && hour < 17) {
-        badge.textContent = isBengali() ? "শুভ দুপুর 🌤️" : "Good Afternoon 🌤️";
-      } else if (hour >= 17 && hour < 20) {
-        badge.textContent = isBengali() ? "শুভ সন্ধ্যা 🌆" : "Good Evening 🌆";
-      } else {
-        badge.textContent = isBengali() ? "শুভ রাত্রি 🌙" : "Good Night 🌙";
-      }
-    }
-
-    function updateLanguage() {
-      updateGreeting();
-      charIndex = 0;
-      isDeleting = false;
-
-      var nameInput = document.getElementById("sender-name");
-      var msgInput = document.getElementById("sender-msg");
-
-      if (isBengali()) {
-        if (nameInput) nameInput.placeholder = "তোমার নাম লেখো...";
-        if (msgInput) msgInput.placeholder = "আপনার ইনকোয়ারি বা মেসেজ লিখুন...";
-        showToast("বাংলা ভাষা চালু হয়েছে");
-      } else {
-        if (nameInput) nameInput.placeholder = "Your name...";
-        if (msgInput) msgInput.placeholder = "Write your inquiry or message...";
-        showToast("Switched to English");
-      }
-
-      if (lastFactIndex !== -1) {
-        var factBox = document.getElementById("fact-box");
-        if (factBox) {
-          factBox.textContent = isBengali() ? factsBn[lastFactIndex] : factsEn[lastFactIndex];
+          setTimeout(()=>map.invalidateSize(),250);
         }
-      }
-    }
-
-    function loadLikes() {
-      try {
-        totalLikes = parseInt(localStorage.getItem("pg_likes"), 10) || 0;
-        hasLiked = localStorage.getItem("pg_liked") === "1";
-      } catch (err) {}
-
-      document.getElementById("like-count").textContent = totalLikes;
-      document.getElementById("total-likes").textContent = totalLikes;
-
-      if (hasLiked) {
-        document.getElementById("like-btn").classList.add("liked");
-      }
-    }
-
-    function addLike() {
-      if (hasLiked) {
-        showToast(isBengali() ? "তুমি ইতিমধ্যেই একবার লাইক দিয়েছো! ❤️" : "You have already liked this profile! ❤️");
-        return;
-      }
-
-      totalLikes += 1;
-      hasLiked = true;
-
-      document.getElementById("like-count").textContent = totalLikes;
-      document.getElementById("total-likes").textContent = totalLikes;
-      document.getElementById("like-btn").classList.add("liked");
-
-      try {
-        localStorage.setItem("pg_likes", String(totalLikes));
-        localStorage.setItem("pg_liked", "1");
-      } catch (err) {}
-
-      showToast(isBengali() ? "ধন্যবাদ! মোট লাইক: " + totalLikes + " ❤️" : "Thanks! Total Likes: " + totalLikes + " ❤️");
-    }
-
-    function openProfile() {
-      document.getElementById("welcome-card").style.display = "none";
-      document.getElementById("profile-menu").style.display = "block";
-
-      var nextIndex = Math.floor(Math.random() * factsEn.length);
-      while (nextIndex === lastFactIndex) {
-        nextIndex = Math.floor(Math.random() * factsEn.length);
-      }
-
-      lastFactIndex = nextIndex;
-      document.getElementById("fact-box").textContent = isBengali() ? factsBn[lastFactIndex] : factsEn[lastFactIndex];
-    }
-
-    function closeProfile() {
-      document.getElementById("profile-menu").style.display = "none";
-      document.getElementById("welcome-card").style.display = "block";
-    }
-
-    function shareProfile() {
-      var url = window.location.href;
-      var title = "Prince Gupta | Personal Profile";
-
-      if (navigator.share) {
-        navigator.share({
-          title: title,
-          text: "Check out Prince Gupta's website!",
-          url: url
-        }).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () {
-          showToast(isBengali() ? "ওয়েবসাইটের লিংক কপি হয়েছে! 🔗" : "Profile link copied! 🔗");
-        }).catch(function () {
-          showToast("Share: " + url);
-        });
-      } else {
-        showToast(isBengali() ? "GitHub-এ আপলোড করলে শেয়ার লিংক কাজ করবে 🔗" : "Share works once live on GitHub 🔗");
-      }
-    }
-
-    function sendInquiry(event) {
-      event.preventDefault();
-
-      var nameEl = document.getElementById("sender-name");
-      var msgEl = document.getElementById("sender-msg");
-      var btn = document.getElementById("send-btn");
-      var senderName = nameEl.value.trim();
-      var senderMessage = msgEl.value.trim();
-
-      btn.disabled = true;
-
-      fetch("https://formsubmit.co/ajax/viratkohli0064@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          name: senderName,
-          message: senderMessage,
-          _subject: "New Inquiry from Prince Website"
-        })
-      })
-      .then(function (res) {
-        btn.disabled = false;
-        if (res.ok) {
-          showToast(isBengali() ? "ধন্যবাদ " + senderName + "! ইনকোয়ারি ইনবক্সে চলে গেছে 🚀" : "Thanks " + senderName + "! Inquiry sent to inbox 🚀");
-          nameEl.value = "";
-          msgEl.value = "";
-        } else {
-          showToast(isBengali() ? "GitHub-এ লাইভ করার পর ইনবক্স চালু হবে 📩" : "Inbox activates once uploaded to GitHub 📩");
+        function ensureLeaflet(){
+          if(window.L){buildMap();return}
+          if(loading)return;loading=true;
+          if(!document.getElementById('leaflet-css')){
+            const l=document.createElement('link');l.id='leaflet-css';l.rel='stylesheet';
+            l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+          }
+          const s=document.createElement('script');
+          s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+          s.onload=buildMap;
+          s.onerror=()=>{const s2=document.createElement('script');s2.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';s2.onload=buildMap;document.head.appendChild(s2)};
+          document.head.appendChild(s);
         }
-      })
-      .catch(function () {
-        btn.disabled = false;
-        showToast(isBengali() ? "অনলাইন (GitHub) হলেই মেসেজ ইনবক্সে যাবে 📩" : "Live inbox works once hosted on GitHub 📩");
+        window.wbFocus=function(type,el){
+          if(el){
+            document.querySelectorAll('#about-info-list .click-item').forEach(i=>i.classList.remove('anim-active'));
+            el.classList.add('anim-active');
+          }
+          if(!map){ensureLeaflet();return}
+          if(type==='wb'){map.flyTo(WB_VIEW,7,{duration:1.1})}
+          else if(type==='home'){
+            map.flyTo(HOME,17,{duration:1.1});
+            mHome.setPopupContent('<b>🟢 আমার ঘর (Home)</b><br>South Raipur, Nodakhali<br>South 24 Parganas, WB').openPopup();
+            blinkMarker(mHome);
+          }else if(type==='college'){
+            map.flyTo(COLLEGE,17,{duration:1.1});
+            mCol.setPopupContent('<b>🔵 আমার কলেজ (College)</b><br>Behala Government Polytechnic<br>Kolkata, West Bengal').openPopup();
+            blinkMarker(mCol);
+          }else if(type==='dept'){
+            map.flyTo(COLLEGE,17,{duration:1.1});
+            mCol.setPopupContent('<b>⚡ Electrical Engineering Dept.</b><br>Behala Government Polytechnic<br>Diploma in EE').openPopup();
+            blinkMarker(mCol);
+          }
+        };
+        const aboutEl=document.getElementById('view-about');
+        if(aboutEl){
+          if(aboutEl.classList.contains('active'))ensureLeaflet();
+          new MutationObserver(()=>{
+            if(aboutEl.classList.contains('active')){
+              ensureLeaflet();
+              if(map)setTimeout(()=>map.invalidateSize(),260);
+            }
+          }).observe(aboutEl,{attributes:true,attributeFilter:['class']});
+        }
+      })();
+      </script>
+    </div>
+    <div class="quick-pager"><a href="#home" class="pager-btn" onclick="openPage('home')">← Home</a><a href="#skills" class="pager-btn" data-sfx="electric" onclick="openPage('skills')">Skills →</a></div>
+  </section>
+
+
+
+  <section class="page-view" id="view-skills">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">⚡</span><div><h2><span class="en">Skills &amp; Study</span><span class="bn">স্কিল ও পড়াশোনা</span></h2><div class="page-sub">Technical Strengths</div></div></div>
+      <div class="tap-hint">⚡ Tap any skill bar to watch its live demo!</div>
+      <div class="skill-row click-item anim-active" data-sfx="electric" onclick="selectScene('skills','circuit','⚡ Electrical Circuits &amp; AC Waves','3-Phase AC synchronized waveform',this)"><div class="skill-head"><span>Electrical Circuits &amp; Machines <span class="play-pill">▶</span></span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-row click-item" data-sfx="math" onclick="selectScene('skills','math','🧮 Mathematics &amp; Calculus Waves','Harmonic curves &amp; glowing math logic',this)"><div class="skill-head"><span>Mathematics &amp; Logic <span class="play-pill">▶</span></span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-row click-item" data-sfx="space" onclick="selectScene('skills','neural','🤖 AI / ML &amp; Arduino IoT','Live neural network nodes firing signals',this)"><div class="skill-head"><span>AI / ML Basics &amp; Arduino IoT <span class="play-pill">▶</span></span><span>78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+      <div class="skill-row click-item" data-sfx="terminal" onclick="selectScene('skills','code','💻 HTML, CSS &amp; JavaScript Engine','Live web code building interactive apps',this)"><div class="skill-head"><span>HTML, CSS &amp; JavaScript <span class="play-pill">▶</span></span><span>84%</span></div><div class="skill-bar"><div class="skill-fill" style="width:84%"></div></div></div>
+      <div class="skill-row click-item" data-sfx="camera" onclick="selectScene('skills','design','🎨 MS Office, Tally &amp; Photoshop','Dynamic analytics &amp; graphic layers',this)"><div class="skill-head"><span>MS Office, Tally &amp; Photoshop <span class="play-pill">▶</span></span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="anim-stage"><div class="anim-bar"><span class="anim-label" id="anim-title-skills">⚡ Electrical Circuits &amp; AC Waves</span><span class="anim-live">● LIVE</span></div><canvas class="anim-canvas" id="canvas-skills" width="420" height="185"></canvas><div class="anim-caption" id="anim-cap-skills">3-Phase AC synchronized waveform</div></div>
+    </div>
+    <div class="quick-pager"><a href="#about" class="pager-btn" onclick="openPage('about')">← About</a><a href="#goals" class="pager-btn" data-sfx="train" onclick="openPage('goals')">Goals →</a></div>
+  </section>
+
+  <section class="page-view" id="view-goals">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">🎯</span><div><h2><span class="en">My Goals</span><span class="bn">আমার লক্ষ্য</span></h2><div class="page-sub">Future Vision</div></div></div>
+      <div class="tap-hint">🎯 Tap any goal to launch its animation!</div>
+      <ul class="info-list">
+        <li class="click-item anim-active" data-sfx="train" onclick="selectScene('goals','railways','🚆 Indian Railways — WAP-7 Express','Electric locomotive speeding on green signal!',this)">🚆 <strong>Dream Career:</strong> Indian Railways (ALP / JE) or WBSEDCL<span class="play-pill">▶</span></li>
+        <li class="click-item" data-sfx="electric" onclick="selectScene('goals','motor','⚡ DC Motor &amp; Magnetic Flux','Spinning armature rotor inside N-S magnetic field',this)">⚡ <strong>Core Mastery:</strong> Circuits, motors, transformers &amp; automation<span class="play-pill">▶</span></li>
+        <li class="click-item" data-sfx="space" onclick="selectScene('goals','solar','☀️ Smart IoT &amp; Web Automation','Sun-tracking solar panel &amp; modern engineering tech',this)">💻 <strong>Tech Projects:</strong> Web apps, AI/ML &amp; Arduino IoT systems<span class="play-pill">▶</span></li>
+      </ul>
+      <div class="anim-stage"><div class="anim-bar"><span class="anim-label" id="anim-title-goals">🚆 Indian Railways — WAP-7 Express</span><span class="anim-live">● LIVE</span></div><canvas class="anim-canvas" id="canvas-goals" width="420" height="185"></canvas><div class="anim-caption" id="anim-cap-goals">Electric locomotive speeding on green signal!</div></div>
+    </div>
+    <div class="quick-pager"><a href="#skills" class="pager-btn" data-sfx="electric" onclick="openPage('skills')">← Skills</a><a href="#courses" class="pager-btn" data-sfx="space" onclick="openPage('courses')">Courses →</a></div>
+  </section>
+
+  <section class="page-view" id="view-courses">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">🏅</span><div><h2><span class="en">Courses &amp; Work</span><span class="bn">কোর্স ও প্রজেক্ট</span></h2><div class="page-sub">Certifications &amp; Builds</div></div></div>
+      <div class="tap-hint">🛰️ Tap any course or project to see it animated live!</div>
+      <ul class="info-list">
+        <li class="click-item anim-active" data-sfx="space" onclick="selectScene('courses','isro','🛰️ ISRO Space &amp; AI Satellite Orbit','ISRO satellite orbiting Earth with AI beams',this)">🛰️ <strong>ISRO Certified Course:</strong> Online Certification in AI &amp; Machine Learning<span class="play-pill">▶</span></li>
+        <li class="click-item" data-sfx="electric" onclick="selectScene('courses','solar','☀️ Arduino Sun-Tracking Solar Panel','Live LDR servo tilting panel to follow Sun',this)">☀️ <strong>Arduino IoT Project:</strong> Sun-Tracking Solar Panel Simulation<span class="play-pill">▶</span></li>
+        <li class="click-item" data-sfx="camera" onclick="selectScene('courses','design','💻 Computer Diploma Studio','MS Office, Tally &amp; Photoshop graphic studio',this)">💻 <strong>Computer Diploma:</strong> MS Office, Tally, Photoshop &amp; Data Entry<span class="play-pill">▶</span></li>
+        <li class="click-item" data-sfx="math" onclick="selectScene('courses','cloud','☁️ Cloud &amp; Data Pipeline','Google Cloud, TCS iON &amp; Microsoft Fabric',this)">☁️ <strong>More Certificates:</strong> Google Cloud Launchpad, TCS iON &amp; MS Fabric<span class="play-pill">▶</span></li>
+      </ul>
+      <div class="anim-stage"><div class="anim-bar"><span class="anim-label" id="anim-title-courses">🛰️ ISRO Space &amp; AI Satellite Orbit</span><span class="anim-live">● LIVE</span></div><canvas class="anim-canvas" id="canvas-courses" width="420" height="185"></canvas><div class="anim-caption" id="anim-cap-courses">ISRO satellite orbiting Earth with AI beams</div></div>
+    </div>
+    <div class="quick-pager"><a href="#goals" class="pager-btn" data-sfx="train" onclick="openPage('goals')">← Goals</a><a href="#hobbies" class="pager-btn" data-sfx="cricket" onclick="openPage('hobbies')">Hobbies →</a></div>
+  </section>
+
+  <section class="page-view" id="view-hobbies">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">🏏</span><div><h2><span class="en">Hobbies</span><span class="bn">শখ ও পছন্দ</span></h2><div class="page-sub">Things I Love</div></div></div>
+      <div class="tap-hint">🎬 Tap any hobby to switch the live show &amp; theme sound!</div>
+      <div class="hobby-grid">
+        <div class="hobby-card click-item anim-active" data-sfx="cricket" onclick="selectScene('hobbies','cricket','🏏 Cricket Stadium — Legends Tribute','KOHLI 18 • DHONI 07 • ROHIT 45 — Massive Sixer Live!',this)"><span class="hobby-icon">🏏</span>Cricket</div>
+        <div class="hobby-card click-item" data-sfx="train" onclick="selectScene('hobbies','railways','🚆 Indian Railways — WAP-7 Run','High-speed electric locomotive night express',this)"><span class="hobby-icon">🚆</span>Indian Railways</div>
+        <div class="hobby-card click-item" data-sfx="math" onclick="selectScene('hobbies','math','🧮 Math &amp; Infinity Universe','Calculus symbols, Euler identity &amp; curves',this)"><span class="hobby-icon">🧮</span>Math &amp; Puzzles</div>
+        <div class="hobby-card click-item" data-sfx="electric" onclick="selectScene('hobbies','neural','🤖 AI Neural Brain &amp; Arduino','Glowing synapses &amp; microcontroller pulses',this)"><span class="hobby-icon">🤖</span>AI &amp; Arduino</div>
+        <div class="hobby-card click-item" data-sfx="space" onclick="selectScene('hobbies','scifi','🎬 Sci-Fi Interstellar Warp','Black hole accretion disk &amp; warp starfield',this)"><span class="hobby-icon">🎬</span>Sci-Fi Movies</div>
+        <div class="hobby-card click-item" data-sfx="arcade" onclick="selectScene('hobbies','gaming','🎮 Battle Royale Tactical Radar','Shrinking safe zone &amp; BOOYAH target ping!',this)"><span class="hobby-icon">🎮</span>Mobile Gaming</div>
+      </div>
+      <div class="anim-stage"><div class="anim-bar"><span class="anim-label" id="anim-title-hobbies">🏏 Cricket Stadium — Legends Tribute</span><span class="anim-live">● LIVE</span></div><canvas class="anim-canvas" id="canvas-hobbies" width="420" height="185"></canvas><div class="anim-caption" id="anim-cap-hobbies">KOHLI 18 • DHONI 07 • ROHIT 45 — Massive Sixer Live!</div></div>
+    </div>
+    <div class="quick-pager"><a href="#courses" class="pager-btn" onclick="openPage('courses')">← Courses</a><a href="#contact" class="pager-btn" data-sfx="chime" onclick="openPage('contact')">Contact →</a></div>
+  </section>
+
+  <section class="page-view" id="view-contact">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">📬</span><div><h2><span class="en">Get in Touch</span><span class="bn">যোগাযোগ ও ইনকোয়ারি</span></h2><div class="page-sub">Direct Message &amp; Inbox</div></div></div>
+      <a class="ig-btn" data-sfx="chime" href="https://ig.me/m/prince.gupta.999" target="_blank" onclick="boostContactSignal('💬 Instagram Direct Signal Active!')">💬 Message on Instagram</a>
+      <div class="inquiry-note"><strong>📩 Direct Inquiry &amp; Inbox</strong><br>Drop a question or feedback below — goes straight to my inbox.</div>
+      <form class="contact-form" onsubmit="sendInquiry(event)">
+        <input type="text" id="sender-name" placeholder="Your name..." onfocus="boostContactSignal('✍️ Typing your name...')" required>
+        <textarea id="sender-msg" rows="3" placeholder="Write your inquiry or message..." onfocus="boostContactSignal('📡 Ready to beam message!')" required></textarea>
+        <button type="submit" id="send-btn" class="primary-btn" data-sfx="space">Send Inquiry 🚀</button>
+      </form>
+      <div class="anim-stage"><div class="anim-bar"><span class="anim-label" id="anim-title-contact">📡 Live Inbox Signal Network</span><span class="anim-live">● ONLINE</span></div><canvas class="anim-canvas" id="canvas-contact" width="420" height="160"></canvas><div class="anim-caption" id="anim-cap-contact">Direct encrypted signal beam — Straight to Prince's inbox!</div></div>
+    </div>
+    <div class="quick-pager"><a href="#hobbies" class="pager-btn" data-sfx="cricket" onclick="openPage('hobbies')">← Hobbies</a><a href="#home" class="pager-btn" onclick="openPage('home')">🏠 Home</a></div>
+  </section>
+
+  <section class="page-view" id="view-games">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">🎮</span><div><h2>Retro Arcade Pro</h2><div class="page-sub">9 Games • Live Sound FX &amp; Leaderboard</div></div></div>
+      <div class="player-bar"><span>👤</span><input type="text" id="player-name-games" maxlength="20" placeholder="Enter your name to save rank..."><button type="button" class="player-save" data-sfx="chime" onclick="savePlayerName('player-name-games')">Save</button></div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sfx="cricket" onclick="switchSubTab('games','g-cricket',this)">🏏 Cricket</button>
+        <button type="button" class="sub-tab" data-sfx="arcade" onclick="switchSubTab('games','g-snake',this)">🐍 Snake</button>
+        <button type="button" class="sub-tab" data-sfx="math" onclick="switchSubTab('games','g-2048',this)">🔢 2048</button>
+        <button type="button" class="sub-tab" data-sfx="arcade" onclick="switchSubTab('games','g-aim',this)">🎯 Aim</button>
+        <button type="button" class="sub-tab" data-sfx="tick" onclick="switchSubTab('games','g-wheel',this)">🎡 Wheel</button>
+        <button type="button" class="sub-tab" data-sfx="arcade" onclick="switchSubTab('games','g-ttt',this)">❌ TTT</button>
+        <button type="button" class="sub-tab" data-sfx="electric" onclick="switchSubTab('games','g-rx',this)">⚡ Speed</button>
+        <button type="button" class="sub-tab" data-sfx="arcade" onclick="switchSubTab('games','g-sps',this)">✊ S-P-S</button>
+        <button type="button" class="sub-tab" data-sfx="terminal" onclick="switchSubTab('games','g-type',this)">⌨️ WPM</button>
+        <button type="button" class="sub-tab" data-sfx="chime" onclick="openLeaderboardDirect()">🏆 Rank</button>
+      </div>
+      <div class="sub-panel active" id="g-cricket">
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">You</span><span class="stat-val" id="hc-you">0</span></div><div class="stat-pill"><span class="stat-label">CPU</span><span class="stat-val" id="hc-cpu">0</span></div><div class="stat-pill"><span class="stat-label">Best</span><span class="stat-val" id="hc-best">0</span></div></div>
+        <div class="game-status" id="hc-status">🏏 1st Innings: You are Batting! Tap 1–6.</div>
+        <div class="hc-grid" id="hc-grid"></div>
+        <button type="button" class="primary-btn" data-sfx="cricket" onclick="hcReset()">🔄 Restart Match</button>
+      </div>
+      <div class="sub-panel" id="g-snake">
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">Score</span><span class="stat-val" id="snk-sc">0</span></div><div class="stat-pill"><span class="stat-label">Best</span><span class="stat-val" id="snk-best">0</span></div><div class="stat-pill"><span class="stat-label">Speed</span><span class="stat-val">Neon</span></div></div>
+        <canvas id="snake-canvas" class="canvas-box" width="300" height="300" style="max-width:300px;margin:0 auto 8px;"></canvas>
+        <div class="dpad"><div></div><button type="button" data-sfx="arcade" onclick="snakeDir(0,-1)">▲</button><div></div><button type="button" data-sfx="arcade" onclick="snakeDir(-1,0)">◄</button><button type="button" data-sfx="chime" onclick="snakeStart()">▶</button><button type="button" data-sfx="arcade" onclick="snakeDir(1,0)">►</button><div></div><button type="button" data-sfx="arcade" onclick="snakeDir(0,1)">▼</button><div></div></div>
+        <button type="button" class="primary-btn" data-sfx="arcade" onclick="snakeStart()">🐍 Start / Restart Snake</button>
+      </div>
+      <div class="sub-panel" id="g-2048">
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">Score</span><span class="stat-val" id="g2-sc">0</span></div><div class="stat-pill"><span class="stat-label">Best</span><span class="stat-val" id="g2-best">0</span></div><div class="stat-pill"><span class="stat-label">Goal</span><span class="stat-val">2048</span></div></div>
+        <div class="g2048-grid" id="g2-grid"></div>
+        <div class="dpad"><div></div><button type="button" data-sfx="math" onclick="g2Move('up')">▲</button><div></div><button type="button" data-sfx="math" onclick="g2Move('left')">◄</button><button type="button" data-sfx="chime" onclick="g2Init()">🔄</button><button type="button" data-sfx="math" onclick="g2Move('right')">►</button><div></div><button type="button" data-sfx="math" onclick="g2Move('down')">▼</button><div></div></div>
+      </div>
+      <div class="sub-panel" id="g-aim">
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">Time</span><span class="stat-val" id="aim-tm">30s</span></div><div class="stat-pill"><span class="stat-label">Hits</span><span class="stat-val" id="aim-hits">0</span></div><div class="stat-pill"><span class="stat-label">Accuracy</span><span class="stat-val" id="aim-acc">100%</span></div></div>
+        <div class="aim-box" id="aim-box" onclick="aimMiss()"><div style="text-align:center;padding-top:85px;color:var(--muted);font-size:13px;">Tap Start &amp; hit the red targets fast! 🎯</div></div>
+        <button type="button" class="primary-btn" data-sfx="arcade" onclick="aimStart()">🎯 Start 30s Aim Challenge</button>
+      </div>
+      <div class="sub-panel" id="g-wheel">
+        <canvas id="wheel-canvas" width="280" height="280" style="display:block;margin:0 auto 8px;max-width:100%;"></canvas>
+        <div class="game-status" id="wheel-res">🎡 Tap Spin to pick a random winner!</div>
+        <label class="tool-label">Edit Options (comma separated)</label>
+        <input type="text" id="wheel-opts" class="field-input" style="margin-bottom:8px;" value="Cricket,Study,Coding,Music,Movie,Snack" oninput="drawWheel()">
+        <button type="button" class="primary-btn" data-sfx="tick" onclick="spinWheel()">🎡 SPIN THE WHEEL!</button>
+      </div>
+      <div class="sub-panel" id="g-ttt">
+        <div class="btn-row" style="margin-bottom:9px;"><button type="button" class="sec-btn" data-sfx="arcade" onclick="tttSetMode('cpu')">🤖 vs CPU</button><button type="button" class="sec-btn" data-sfx="arcade" onclick="tttSetMode('pvp')">👥 2 Players</button></div>
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">X Wins</span><span class="stat-val" id="ttt-sx">0</span></div><div class="stat-pill"><span class="stat-label">Draws</span><span class="stat-val" id="ttt-sd">0</span></div><div class="stat-pill"><span class="stat-label">O Wins</span><span class="stat-val" id="ttt-so">0</span></div></div>
+        <div class="game-status" id="ttt-status">Turn: Player X (vs CPU)</div>
+        <div class="ttt-board" id="ttt-board"></div>
+        <button type="button" class="primary-btn" data-sfx="arcade" onclick="tttReset()">🔄 New Round</button>
+      </div>
+      <div class="sub-panel" id="g-rx">
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">Last</span><span class="stat-val" id="rx-last">--</span></div><div class="stat-pill"><span class="stat-label">Best</span><span class="stat-val" id="rx-best">--</span></div><div class="stat-pill"><span class="stat-label">Rank</span><span class="stat-val" id="rx-rank">--</span></div></div>
+        <div class="rx-pad" id="rx-pad" data-sfx="none" onclick="rxClick()"><div class="rx-big" id="rx-title">⚡ Tap to Start</div><div class="rx-small" id="rx-sub">Wait for GREEN, then tap fast!</div></div>
+      </div>
+      <div class="sub-panel" id="g-sps">
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">Win</span><span class="stat-val" id="sps-w">0</span></div><div class="stat-pill"><span class="stat-label">Draw</span><span class="stat-val" id="sps-d">0</span></div><div class="stat-pill"><span class="stat-label">Loss</span><span class="stat-val" id="sps-l">0</span></div></div>
+        <div class="game-status" id="sps-status">Choose Stone, Paper, or Scissors!</div>
+        <div class="sps-row"><button type="button" class="sps-btn" data-sfx="none" onclick="playSps('stone')"><span>✊</span>Stone</button><button type="button" class="sps-btn" data-sfx="none" onclick="playSps('paper')"><span>✋</span>Paper</button><button type="button" class="sps-btn" data-sfx="none" onclick="playSps('scissors')"><span>✌️</span>Scissors</button></div>
+        <button type="button" class="sec-btn" style="width:100%;" onclick="resetSps()">Reset Score</button>
+      </div>
+      <div class="sub-panel" id="g-type">
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">Time</span><span class="stat-val" id="tp-time">30s</span></div><div class="stat-pill"><span class="stat-label">WPM</span><span class="stat-val" id="tp-wpm">0</span></div><div class="stat-pill"><span class="stat-label">Accuracy</span><span class="stat-val" id="tp-acc">100%</span></div></div>
+        <div class="type-prompt" id="tp-prompt"></div>
+        <textarea id="tp-input" class="field-input" rows="3" placeholder="Start typing above..." oninput="handleTypingInput()"></textarea>
+        <button type="button" class="primary-btn" style="margin-top:8px;" data-sfx="terminal" onclick="resetTypingTest()">🔄 New Sentence</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-creative">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">🎹</span><div><h2>Music &amp; Art Studio</h2><div class="page-sub">Auto Piano, Drum Loops, Recorder &amp; Neon Art</div></div></div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sfx="chime" onclick="switchSubTab('creative','c-music',this)">🎹 Music Studio</button>
+        <button type="button" class="sub-tab" data-sfx="spark" onclick="switchSubTab('creative','c-draw',this)">✨ Neon Mandala</button>
+      </div>
+      <div class="sub-panel active" id="c-music">
+        <div class="result-box" style="margin-top:0;margin-bottom:10px;">
+          <div class="tool-label">🤖 Auto-Play Piano Songs (Keys Glow Live!)</div>
+          <div class="sound-row" style="margin-bottom:8px;">
+            <select id="demo-song-sel" class="field-select"><option value="bella">🎵 Bella Ciao</option><option value="interstellar">🌌 Interstellar Theme</option><option value="bday">🎂 Happy Birthday</option><option value="faded">🎧 Faded (Alan Walker)</option></select>
+            <button type="button" class="primary-btn" style="width:auto;padding:9px 14px;" id="demo-play-btn" data-sfx="none" onclick="toggleDemoSong()">▶ Play</button>
+          </div>
+          <div class="btn-row"><button type="button" class="sec-btn" id="rec-btn" data-sfx="click" onclick="togglePianoRec()">⏺ Record Play</button><button type="button" class="sec-btn" data-sfx="none" onclick="replayPianoRec()">▶ Replay</button></div>
+        </div>
+        <div class="tool-label">🎹 Neon Touch Piano</div>
+        <div class="p-sharps" id="piano-sharps"></div>
+        <div class="piano-keys" id="piano-whites"></div>
+        <div class="result-box" style="margin-top:0;margin-bottom:10px;">
+          <div class="tool-label">🥁 Auto Drum Machine Loop (Hands-Free Beat!)</div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button type="button" class="sec-btn" data-sfx="none" onclick="startDrumLoop('lofi')">Lo-Fi</button>
+            <button type="button" class="sec-btn" data-sfx="none" onclick="startDrumLoop('hiphop')">Hip-Hop</button>
+            <button type="button" class="sec-btn" data-sfx="none" onclick="startDrumLoop('reggaeton')">Reggaeton</button>
+            <button type="button" class="sec-btn" data-sfx="none" onclick="startDrumLoop('edm')">EDM</button>
+            <button type="button" class="sec-btn" data-sfx="click" onclick="stopDrumLoop()">⏹ Stop</button>
+          </div>
+          <label class="tool-label">Tempo Speed: <strong id="bpm-val">105</strong> BPM</label>
+          <input type="range" id="bpm-slider" min="70" max="150" value="105" style="width:100%;" oninput="updateBpm(this.value)">
+        </div>
+        <div class="tool-label">💥 Manual Drum Pads</div>
+        <div class="drum-grid">
+          <button type="button" class="drum-pad" id="pad-kick" data-sfx="none" onclick="playDrum('kick')">🥁 KICK</button>
+          <button type="button" class="drum-pad" id="pad-snare" data-sfx="none" onclick="playDrum('snare')">💥 SNARE</button>
+          <button type="button" class="drum-pad" id="pad-hihat" data-sfx="none" onclick="playDrum('hihat')">✨ HI-HAT</button>
+          <button type="button" class="drum-pad" id="pad-clap" data-sfx="none" onclick="playDrum('clap')">👏 CLAP</button>
+        </div>
+      </div>
+      <div class="sub-panel" id="c-draw">
+        <div class="draw-wrap"><canvas id="neon-canvas" width="400" height="260" style="width:100%;height:260px;display:block;"></canvas></div>
+        <div class="color-row" id="neon-colors"></div>
+        <div class="btn-row"><button type="button" class="sec-btn" id="sym-mode-btn" data-sfx="spark" onclick="cycleSymmetry()">🌀 8x Mandala</button><button type="button" class="sec-btn" onclick="clearNeonCanvas()">🗑️ Clear</button><button type="button" class="primary-btn" style="flex:1;" data-sfx="camera" onclick="downloadNeonArt()">⬇️ Save PNG</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-lab">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">⚡</span><div><h2>Electronics &amp; CRO Lab</h2><div class="page-sub">Logic Gates, Live Oscilloscope &amp; Binary</div></div></div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sfx="electric" onclick="switchSubTab('lab','l-gate',this)">🔌 Logic Gates</button>
+        <button type="button" class="sub-tab" data-sfx="math" onclick="switchSubTab('lab','l-cro',this)">📈 Live CRO</button>
+        <button type="button" class="sub-tab" data-sfx="math" onclick="switchSubTab('lab','l-bin',this)">🔢 Binary/Hex</button>
+      </div>
+      <div class="sub-panel active" id="l-gate">
+        <div class="btn-row" style="margin-bottom:10px;" id="gate-btns">
+          <button type="button" class="sec-btn active-btn" data-sfx="electric" onclick="setGate('AND',this)">AND</button>
+          <button type="button" class="sec-btn" data-sfx="electric" onclick="setGate('OR',this)">OR</button>
+          <button type="button" class="sec-btn" data-sfx="electric" onclick="setGate('NOT',this)">NOT</button>
+          <button type="button" class="sec-btn" data-sfx="electric" onclick="setGate('NAND',this)">NAND</button>
+          <button type="button" class="sec-btn" data-sfx="electric" onclick="setGate('NOR',this)">NOR</button>
+          <button type="button" class="sec-btn" data-sfx="electric" onclick="setGate('XOR',this)">XOR</button>
+        </div>
+        <div class="result-box" style="margin-top:0;text-align:center;">
+          <div class="led-bulb" id="gate-led"></div>
+          <div style="font-size:14px;font-weight:800;margin-bottom:10px;" id="gate-out-txt">AND Gate Output = 0 (OFF)</div>
+          <div class="btn-row"><button type="button" class="sec-btn" id="in-a-btn" data-sfx="none" onclick="toggleGateIn('A')">Input A = 0</button><button type="button" class="sec-btn" id="in-b-btn" data-sfx="none" onclick="toggleGateIn('B')">Input B = 0</button></div>
+          <table class="tt-table" id="gate-tt"></table>
+        </div>
+      </div>
+      <div class="sub-panel" id="l-cro">
+        <canvas id="cro-canvas" class="canvas-box" width="400" height="190" style="margin-bottom:10px;"></canvas>
+        <div class="btn-row" style="margin-bottom:9px;">
+          <button type="button" class="sec-btn active-btn" data-sfx="math" onclick="setCroWave('sine',this)">Sine</button>
+          <button type="button" class="sec-btn" data-sfx="math" onclick="setCroWave('square',this)">Square</button>
+          <button type="button" class="sec-btn" data-sfx="math" onclick="setCroWave('triangle',this)">Triangle</button>
+          <button type="button" class="sec-btn" data-sfx="math" onclick="setCroWave('saw',this)">Sawtooth</button>
+        </div>
+        <label class="tool-label">Frequency: <strong id="cro-f-val">3</strong> Hz</label>
+        <input type="range" id="cro-freq" min="1" max="10" value="3" style="width:100%;margin-bottom:8px;" oninput="document.getElementById('cro-f-val').textContent=this.value">
+        <label class="tool-label">Amplitude: <strong id="cro-a-val">55</strong> V</label>
+        <input type="range" id="cro-amp" min="15" max="75" value="55" style="width:100%;margin-bottom:9px;" oninput="document.getElementById('cro-a-val').textContent=this.value">
+        <button type="button" class="sec-btn" style="width:100%;" id="cro-hold-btn" data-sfx="electric" onclick="toggleCroHold()">⏸ Freeze Trace (HOLD)</button>
+      </div>
+      <div class="sub-panel" id="l-bin">
+        <div class="tool-row">
+          <div><label class="tool-label">Decimal (Base 10)</label><input type="text" id="conv-dec" class="field-input" value="25" oninput="convertBase('dec')"></div>
+          <div><label class="tool-label">Binary (Base 2)</label><input type="text" id="conv-bin" class="field-input" value="11001" oninput="convertBase('bin')"></div>
+          <div><label class="tool-label">Octal (Base 8)</label><input type="text" id="conv-oct" class="field-input" value="31" oninput="convertBase('oct')"></div>
+          <div><label class="tool-label">Hexadecimal (Base 16)</label><input type="text" id="conv-hex" class="field-input" value="19" oninput="convertBase('hex')"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-rail">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">🚆</span><div><h2>Railway Cab Simulator</h2><div class="page-sub">Real WAP-7 / WDG-4D Horns, Track Audio &amp; Specs</div></div></div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sfx="train" onclick="switchSubTab('rail','r-cab',this)">🕹️ Virtual Cab</button>
+        <button type="button" class="sub-tab" data-sfx="train" onclick="switchSubTab('rail','r-specs',this)">📋 Loco Specs</button>
+      </div>
+      <div class="sub-panel active" id="r-cab">
+        <canvas id="cab-canvas" class="canvas-box" width="400" height="195" style="margin-bottom:10px;"></canvas>
+        <div class="stat-strip"><div class="stat-pill"><span class="stat-label">Loco</span><span class="stat-val" id="cab-loco">WAP-7</span></div><div class="stat-pill"><span class="stat-label">Notch</span><span class="stat-val" id="cab-notch">0 / 10</span></div><div class="stat-pill"><span class="stat-label">Speed</span><span class="stat-val" id="cab-spd">0 km/h</span></div></div>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="sec-btn" data-sfx="train" onclick="cabNotch(-1)">➖ Notch Down</button>
+          <button type="button" class="primary-btn" style="flex:1;" data-sfx="train" onclick="cabNotch(1)">➕ Notch Up</button>
+          <button type="button" class="sec-btn" style="color:#f43f5e;" data-sfx="brake" onclick="cabBrake()">🛑 Brake</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="sec-btn" data-sfx="none" onclick="playTrainHorn('short')">📢 Short Horn</button>
+          <button type="button" class="sec-btn" data-sfx="none" onclick="playTrainHorn('long')">📯 Long Horn</button>
+          <button type="button" class="sec-btn" data-sfx="none" onclick="playTrainHorn('crossing')">🚂 Crossing</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="sec-btn" data-sfx="train" onclick="cabToggleLoco()">🔄 WAP-7 / WDG-4D</button>
+          <button type="button" class="sec-btn" data-sfx="electric" onclick="cabToggleSignal()">🚦 <span id="cab-sig-txt">GREEN</span></button>
+          <button type="button" class="sec-btn" id="cab-audio-btn" data-sfx="train" onclick="toggleCabAudio()">🔊 Track: ON</button>
+        </div>
+      </div>
+      <div class="sub-panel" id="r-specs"><ul class="info-list" id="loco-specs-list"></ul></div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-photo">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">📸</span><div><h2>Photo &amp; Fancy Fonts</h2><div class="page-sub">Instant Filters, Meme Maker &amp; 20 Bio Fonts</div></div></div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sfx="camera" onclick="switchSubTab('photo','p-edit',this)">🖼️ Photo Editor</button>
+        <button type="button" class="sub-tab" data-sfx="spark" onclick="switchSubTab('photo','p-fonts',this)">✨ 20 Fancy Fonts</button>
+      </div>
+      <div class="sub-panel active" id="p-edit">
+        <input type="file" id="photo-upload" accept="image/*" class="field-input" style="margin-bottom:8px;" onchange="loadUserPhoto(event)">
+        <canvas id="photo-canvas" class="canvas-box" width="400" height="250" style="margin-bottom:9px;"></canvas>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="sec-btn active-btn" data-sfx="camera" onclick="setPhotoFilter('none',this)">Normal</button>
+          <button type="button" class="sec-btn" data-sfx="camera" onclick="setPhotoFilter('neon',this)">Neon</button>
+          <button type="button" class="sec-btn" data-sfx="camera" onclick="setPhotoFilter('vintage',this)">Vintage</button>
+          <button type="button" class="sec-btn" data-sfx="camera" onclick="setPhotoFilter('bw',this)">B&amp;W</button>
+          <button type="button" class="sec-btn" data-sfx="camera" onclick="setPhotoFilter('warm',this)">Warm</button>
+        </div>
+        <div class="tool-row">
+          <input type="text" id="meme-top" class="field-input" placeholder="Top caption text..." oninput="renderPhoto()">
+          <input type="text" id="meme-bot" class="field-input" placeholder="Bottom caption text..." oninput="renderPhoto()">
+        </div>
+        <button type="button" class="primary-btn" data-sfx="camera" onclick="downloadPhoto()">⬇️ Download Edited Photo</button>
+      </div>
+      <div class="sub-panel" id="p-fonts">
+        <label class="tool-label">Type your Name or Bio (Tap any style to Copy!)</label>
+        <input type="text" id="font-input" class="field-input" value="Prince Gupta" oninput="renderFonts()">
+        <div class="font-list" id="font-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-quiz">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">🏆</span><div><h2>Quiz Arena &amp; Global Rank</h2><div class="page-sub">EE, Math, Railways, Cricket &amp; GK</div></div></div>
+      <div class="player-bar"><span>👤</span><input type="text" id="player-name-quiz" maxlength="20" placeholder="Enter your name for leaderboard..."><button type="button" class="player-save" data-sfx="chime" onclick="savePlayerName('player-name-quiz')">Save</button></div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" id="tab-q-play" data-sfx="spark" onclick="switchSubTab('quiz','q-play',this)">🧠 Live Quiz</button>
+        <button type="button" class="sub-tab" id="tab-q-lb" data-sfx="chime" onclick="switchSubTab('quiz','q-lb',this);renderLeaderboard()">🏆 Leaderboard</button>
+      </div>
+      <div class="sub-panel active" id="q-play">
+        <div class="news-ticker"><div class="news-head"><span>📡 Live Flash Ticker</span><span id="news-idx">1/5</span></div><div class="news-item" id="news-text">Loading updates...</div></div>
+        <div class="quiz-meta"><span class="quiz-badge" id="qz-cat">Topic</span><span class="quiz-badge" id="qz-prog">Q 1/12</span><span class="quiz-badge" id="qz-score">Score: 0</span></div>
+        <div class="quiz-q" id="qz-q">Loading question...</div>
+        <div class="quiz-opts" id="qz-opts"></div>
+        <div class="btn-row"><button type="button" class="sec-btn" data-sfx="spark" onclick="nextQuizQ()">Next Question →</button><button type="button" class="primary-btn" data-sfx="chime" onclick="resetQuiz()">🔄 Restart Quiz</button></div>
+      </div>
+      <div class="sub-panel" id="q-lb">
+        <div class="lb-filters" id="lb-filters">
+          <button type="button" class="lb-filter active" data-sfx="click" onclick="setLbFilter('all',this)">All</button>
+          <button type="button" class="lb-filter" data-sfx="cricket" onclick="setLbFilter('cricket',this)">🏏 Cricket</button>
+          <button type="button" class="lb-filter" data-sfx="arcade" onclick="setLbFilter('snake',this)">🐍 Snake</button>
+          <button type="button" class="lb-filter" data-sfx="math" onclick="setLbFilter('2048',this)">🔢 2048</button>
+          <button type="button" class="lb-filter" data-sfx="spark" onclick="setLbFilter('quiz',this)">🧠 Quiz</button>
+        </div>
+        <div class="lb-list" id="lb-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-tools">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">🛠️</span><div><h2>Smart Tools Pro</h2><div class="page-sub">Calc, Resistor, Bill, Age, Timer &amp; To-Do</div></div></div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sfx="math" onclick="switchSubTab('tools','t-calc',this)">🧮 Calc</button>
+        <button type="button" class="sub-tab" data-sfx="electric" onclick="switchSubTab('tools','t-res',this)">⚡ Resistor</button>
+        <button type="button" class="sub-tab" data-sfx="electric" onclick="switchSubTab('tools','t-bill',this)">💡 Bill</button>
+        <button type="button" class="sub-tab" data-sfx="spark" onclick="switchSubTab('tools','t-age',this)">🎂 Age</button>
+        <button type="button" class="sub-tab" data-sfx="tick" onclick="switchSubTab('tools','t-timer',this)">⏱️ Timer</button>
+        <button type="button" class="sub-tab" data-sfx="chime" onclick="switchSubTab('tools','t-todo',this)">✅ To-Do</button>
+      </div>
+      <div class="sub-panel active" id="t-calc">
+        <div class="calc-screen"><div class="calc-sub" id="calc-sub"></div><div class="calc-main" id="calc-main">0</div></div>
+        <div class="calc-grid" id="calc-grid"></div>
+      </div>
+      <div class="sub-panel" id="t-res">
+        <div class="res-visual"><div class="res-wire"></div><div class="res-body"><div class="res-band" id="rb1"></div><div class="res-band" id="rb2"></div><div class="res-band" id="rb3"></div><div class="res-band" id="rb4"></div></div><div class="res-wire"></div></div>
+        <div class="bill-grid">
+          <div><label class="tool-label">Band 1</label><select id="r-b1" class="field-select" onchange="calcResistor()"></select></div>
+          <div><label class="tool-label">Band 2</label><select id="r-b2" class="field-select" onchange="calcResistor()"></select></div>
+          <div><label class="tool-label">Multiplier</label><select id="r-b3" class="field-select" onchange="calcResistor()"></select></div>
+          <div><label class="tool-label">Tolerance</label><select id="r-b4" class="field-select" onchange="calcResistor()"><option value="±5%">Gold (±5%)</option><option value="±10%">Silver (±10%)</option><option value="±1%">Brown (±1%)</option><option value="±2%">Red (±2%)</option></select></div>
+        </div>
+        <div class="result-box" id="res-out" style="text-align:center;font-weight:800;font-size:16px;color:var(--accent);">1.0 kΩ ±5%</div>
+      </div>
+      <div class="sub-panel" id="t-bill">
+        <div class="bill-grid">
+          <div><label class="tool-label">Appliance</label><input type="text" id="b-name" class="field-input" placeholder="e.g. Fan"></div>
+          <div><label class="tool-label">Watts (W)</label><input type="number" id="b-watt" class="field-input" value="75"></div>
+          <div><label class="tool-label">Hours / Day</label><input type="number" id="b-hrs" class="field-input" value="8"></div>
+          <div><label class="tool-label">Rate (₹/Unit)</label><input type="number" id="b-rate" class="field-input" value="7.5" step="0.5" oninput="renderBill()"></div>
+        </div>
+        <button type="button" class="primary-btn" style="margin-bottom:9px;" data-sfx="electric" onclick="addBillItem()">➕ Add Appliance</button>
+        <div id="bill-list"></div>
+        <div class="result-box" id="bill-total">Total: 0 kWh/month • ₹0.00</div>
+      </div>
+      <div class="sub-panel" id="t-age">
+        <label class="tool-label">Select Date of Birth</label>
+        <div class="btn-row" style="margin-bottom:9px;"><input type="date" id="dob-input" class="field-input" value="2007-04-25" onchange="calcAgeLive()"><button type="button" class="primary-btn" style="flex:0 0 auto;width:auto;" data-sfx="spark" onclick="calcAgeLive()">Calculate</button></div>
+        <div class="age-live-banner"><div class="age-big-line" id="age-big">--</div><div class="age-sub-line" id="age-sub">Live ticking seconds...</div></div>
+        <div class="age-grid">
+          <div class="age-tile"><span class="age-tile-lbl">Total Days</span><span class="age-tile-val" id="age-days">--</span></div>
+          <div class="age-tile"><span class="age-tile-lbl">Total Hours</span><span class="age-tile-val" id="age-hrs">--</span></div>
+          <div class="age-tile"><span class="age-tile-lbl">Born On</span><span class="age-tile-val" id="age-wday">--</span></div>
+          <div class="age-tile"><span class="age-tile-lbl">Zodiac Sign</span><span class="age-tile-val" id="age-zod">--</span></div>
+        </div>
+        <div class="bday-countdown"><div class="bday-cd-title">🎉 Next Birthday Countdown</div><div class="bday-cd-val" id="bday-cd">--</div></div>
+        <div class="age-block"><div class="age-block-title">📜 Life Milestones</div><ul class="event-list" id="age-events"></ul></div>
+      </div>
+      <div class="sub-panel" id="t-timer">
+        <div class="timer-display" id="tm-disp">00:05:00</div>
+        <div class="custom-timer-row">
+          <div><label class="tool-label">Hr</label><input type="number" id="tm-h" class="field-input" value="0" min="0" max="23"></div>
+          <div><label class="tool-label">Min</label><input type="number" id="tm-m" class="field-input" value="5" min="0" max="59"></div>
+          <div><label class="tool-label">Sec</label><input type="number" id="tm-s" class="field-input" value="0" min="0" max="59"></div>
+          <button type="button" class="sec-btn" data-sfx="tick" onclick="setCustomTimer()">Set</button>
+        </div>
+        <div class="sound-row">
+          <select id="tm-tone" class="field-select"><option value="beep">🔔 Classic Alarm</option><option value="train">🚆 WAP-7 Train Horn</option><option value="chime">✨ Soft Chime</option></select>
+          <button type="button" class="sec-btn" data-sfx="none" onclick="testTimerTone()">🔊 Test</button>
+        </div>
+        <div class="btn-row"><button type="button" class="primary-btn" data-sfx="tick" onclick="startTimer()">▶ Start</button><button type="button" class="sec-btn" data-sfx="click" onclick="pauseTimer()">⏸ Pause</button><button type="button" class="sec-btn" data-sfx="click" onclick="resetTimer()">🔄 Reset</button></div>
+        <button type="button" class="danger-btn hidden" id="tm-stop-ring" data-sfx="click" onclick="stopTimerRing()">🔕 STOP ALARM</button>
+      </div>
+      <div class="sub-panel" id="t-todo">
+        <div class="btn-row" style="margin-bottom:9px;"><input type="text" id="todo-inp" class="field-input" placeholder="Add study task or goal..."><button type="button" class="primary-btn" style="flex:0 0 auto;width:auto;" data-sfx="chime" onclick="addTodo()">Add</button></div>
+        <div id="todo-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-study">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">📚</span><div><h2>Study &amp; Formula Vault</h2><div class="page-sub">Symbols, Periodic Table &amp; EE/Math Formulas</div></div></div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sfx="math" onclick="switchSubTab('study','s-form',this)">📐 Formulas</button>
+        <button type="button" class="sub-tab" data-sfx="math" onclick="switchSubTab('study','s-sym',this)">Ω Symbols</button>
+        <button type="button" class="sub-tab" data-sfx="spark" onclick="switchSubTab('study','s-chem',this)">🧪 Elements</button>
+      </div>
+      <div class="sub-panel active" id="s-form"><div id="formula-list"></div></div>
+      <div class="sub-panel" id="s-sym"><div class="tap-hint">Tap any symbol to copy instantly!</div><div class="sym-grid" id="sym-grid"></div></div>
+      <div class="sub-panel" id="s-chem">
+        <input type="text" id="chem-search" class="field-input" placeholder="Search element (e.g. Copper, Fe, 29)..." oninput="renderChem()">
+        <div class="chem-list" id="chem-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-guestbook">
+    <div class="card-box">
+      <div class="page-head"><span class="page-head-icon">📝</span><div><h2>Live Guestbook</h2><div class="page-sub">Leave a note on Prince's wall!</div></div></div>
+      <form class="contact-form" style="margin-bottom:11px;" onsubmit="addGuestbook(event)">
+        <input type="text" id="gb-name" placeholder="Your Name..." required>
+        <textarea id="gb-msg" rows="2" placeholder="Write something nice..." required></textarea>
+        <button type="submit" class="primary-btn" data-sfx="chime">✨ Post to Guestbook</button>
+      </form>
+      <div id="gb-list"></div>
+    </div>
+  </section>
+
+  <div class="footer">⚡ Built with passion by <strong>Prince Gupta</strong> • Super-App Hub</div>
+</div></div>
+
+<button type="button" class="bot-fab" data-sfx="space" onclick="toggleBot()">🤖</button>
+<div class="bot-panel" id="bot-panel">
+  <div class="bot-head"><span>🤖 Prince AI Assistant</span><button type="button" class="sec-btn" style="padding:3px 8px;background:rgba(255,255,255,.15);color:#fff;border:none;" onclick="toggleBot()">✕</button></div>
+  <div class="bot-msgs" id="bot-msgs"><div class="b-msg ai">Hi! I'm Prince's built-in assistant. Ask about skills, railways, cricket, or say "open snake" / "play horn"!</div></div>
+  <div class="bot-chips">
+    <button type="button" class="bot-chip" data-sfx="click" onclick="botAsk('Who is Prince?')">Who is Prince?</button>
+    <button type="button" class="bot-chip" data-sfx="train" onclick="botAsk('Open Railway Cab')">🚆 Train Cab</button>
+    <button type="button" class="bot-chip" data-sfx="cricket" onclick="botAsk('Open Cricket Game')">🏏 Cricket</button>
+    <button type="button" class="bot-chip" data-sfx="electric" onclick="botAsk('Ohm Law formula')">⚡ Ohm Law</button>
+  </div>
+  <form class="bot-input-row" onsubmit="sendBot(event)"><input type="text" id="bot-inp" placeholder="Ask anything..." required><button type="submit" class="player-save" data-sfx="space">➤</button></form>
+</div>
+
+<div class="term-overlay" id="term-overlay">
+  <canvas id="matrix-bg"></canvas>
+  <div class="term-inner">
+    <div class="term-top"><span>root@prince-hub:~# SUPER-TERMINAL</span><button type="button" class="sec-btn" style="color:#4ade80;border-color:#166534;background:#052e16;" onclick="toggleTerminal(false)">EXIT [ESC]</button></div>
+    <div class="term-out" id="term-out">Welcome to PrinceOS v3.0 [Electrical &amp; AI Kernel]
+Type 'help' to see available commands.</div>
+    <form class="term-form" onsubmit="runTermCmd(event)"><span>$</span><input type="text" id="term-inp" autocomplete="off" placeholder="help, whoami, horn, cricket, goto lab, clear..."></form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d}catch{return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let toastTimer=null;
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ===== REALISTIC WEB AUDIO & FEATURE-SPECIFIC SOUND FX ENGINE ===== */
+let audioCtx=null,sfxEnabled=lsGet('pg_sfx',true);
+function getAC(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function noiseBuf(ac,dur){const b=ac.createBuffer(1,Math.floor(ac.sampleRate*dur),ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function toggleSfx(){sfxEnabled=!sfxEnabled;lsSet('pg_sfx',sfxEnabled);$('sfx-btn').textContent=sfxEnabled?'🔊':'🔇';if(sfxEnabled)playSfx('chime');showToast(sfxEnabled?'🔊 Sound FX ON':'🔇 Sound FX MUTED')}
+
+function playSfx(type='click'){
+  if(!sfxEnabled||type==='none')return;
+  try{
+    const ac=getAC(),now=ac.currentTime;
+    if(type==='cricket'){
+      // Realistic willow bat hitting leather ball: woody hollow knock + crisp transient crack
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.type='triangle';o.frequency.setValueAtTime(480,now);o.frequency.exponentialRampToValueAtTime(135,now+0.075);
+      g.gain.setValueAtTime(0.45,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.09);
+      o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.095);
+      const n=ac.createBufferSource();n.buffer=noiseBuf(ac,0.06);
+      const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=2.2;
+      const ng=ac.createGain();ng.gain.setValueAtTime(0.55,now);ng.gain.exponentialRampToValueAtTime(0.001,now+0.055);
+      n.connect(bp);bp.connect(ng);ng.connect(ac.destination);n.start(now);
+    }else if(type==='train'){
+      // Mini Indian Railways dual-chime brass horn chirp + metallic click
+      [277,349].forEach((f,i)=>{
+        const o=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();
+        o.type='sawtooth';o.frequency.setValueAtTime(f*(i?1.003:0.997),now);
+        fl.type='bandpass';fl.frequency.value=950;fl.Q.value=1.8;
+        g.gain.setValueAtTime(0.001,now);g.gain.linearRampToValueAtTime(0.11,now+0.03);g.gain.exponentialRampToValueAtTime(0.001,now+0.24);
+        o.connect(fl);fl.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.26);
       });
+    }else if(type==='brake'){
+      // Pneumatic locomotive air-brake release hiss
+      const n=ac.createBufferSource();n.buffer=noiseBuf(ac,0.45);
+      const hp=ac.createBiquadFilter();hp.type='bandpass';hp.frequency.setValueAtTime(2600,now);hp.frequency.exponentialRampToValueAtTime(900,now+0.42);
+      const g=ac.createGain();g.gain.setValueAtTime(0.01,now);g.gain.linearRampToValueAtTime(0.28,now+0.05);g.gain.exponentialRampToValueAtTime(0.001,now+0.45);
+      n.connect(hp);hp.connect(g);g.connect(ac.destination);n.start(now);
+    }else if(type==='math'){
+      // Crystalline harmonic sine bell (Fibonacci-style fifth)
+      [660,990].forEach((f,i)=>{
+        const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,now+i*0.035);
+        g.gain.setValueAtTime(0.14,now+i*0.035);g.gain.exponentialRampToValueAtTime(0.001,now+0.2+i*0.04);
+        o.connect(g);g.connect(ac.destination);o.start(now+i*0.035);o.stop(now+0.26);
+      });
+    }else if(type==='electric'){
+      // Sharp AC buzz/zap spark
+      const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';
+      o.frequency.setValueAtTime(120,now);o.frequency.exponentialRampToValueAtTime(680,now+0.06);o.frequency.exponentialRampToValueAtTime(180,now+0.13);
+      g.gain.setValueAtTime(0.12,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.14);
+      o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.15);
+    }else if(type==='terminal'){
+      const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(920,now);
+      g.gain.setValueAtTime(0.08,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+      o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.05);
+    }else if(type==='arcade'){
+      const o=ac.createOscillator(),g=ac.createGain();o.type='square';
+      o.frequency.setValueAtTime(360,now);o.frequency.setValueAtTime(540,now+0.04);
+      g.gain.setValueAtTime(0.1,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.11);
+      o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.12);
+    }else if(type==='camera'){
+      const n=ac.createBufferSource();n.buffer=noiseBuf(ac,0.055);
+      const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1600;
+      const g=ac.createGain();g.gain.setValueAtTime(0.32,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.05);
+      n.connect(hp);hp.connect(g);g.connect(ac.destination);n.start(now);
+    }else if(type==='space'){
+      const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+      o.frequency.setValueAtTime(280,now);o.frequency.exponentialRampToValueAtTime(840,now+0.14);
+      g.gain.setValueAtTime(0.13,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.18);
+      o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.19);
+    }else if(type==='spark'||type==='chime'){
+      const notes=type==='spark'?[523,659,784,1046]:[523,784];
+      notes.forEach((f,i)=>{
+        const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+        g.gain.setValueAtTime(0.12,now+i*0.04);g.gain.exponentialRampToValueAtTime(0.001,now+0.2+i*0.04);
+        o.connect(g);g.connect(ac.destination);o.start(now+i*0.04);o.stop(now+0.25+i*0.04);
+      });
+    }else if(type==='mech'||type==='tick'){
+      const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
+      o.frequency.setValueAtTime(type==='tick'?1100:260,now);o.frequency.exponentialRampToValueAtTime(90,now+0.04);
+      g.gain.setValueAtTime(0.2,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+      o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.05);
+    }else{
+      const o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+      o.frequency.setValueAtTime(520,now);o.frequency.exponentialRampToValueAtTime(300,now+0.04);
+      g.gain.setValueAtTime(0.09,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+      o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.05);
     }
+  }catch{}
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-sfx],button,.nav-card,.zone-card,.pager-btn');
+  if(!el)return;
+  const s=el.getAttribute('data-sfx');
+  if(s==='none')return;
+  playSfx(s||'click');
+});
 
-    updateGreeting();
-    loadLikes();
-    runTyping();
-  </script>
+/* ===== REALISTIC INDIAN RAILWAYS WAP-7 & WDG-4D HORN SYNTHESIZER ===== */
+let cabLocoType='WAP-7',cabNotchVal=0,cabSpeed=0,cabSig='GREEN',cabAudioOn=true,cabTrackPhase=0;
+function playTrainHorn(kind='short'){
+  try{
+    const ac=getAC(),now=ac.currentTime;
+    const isDiesel=cabLocoType==='WDG-4D';
+    // Real chord harmonics: WAP-7 dual-tone electric air horn vs WDG-4D deep EMD Leslie tri-chime
+    const freqs=isDiesel?[233.1,293.7,370.0,466.2]:[277.2,349.2,440.0];
+    const pattern=kind==='short'?[[0,0.45]]:kind==='long'?[[0,1.45]]:[[0,0.45],[0.6,0.45],[1.2,0.22],[1.55,0.85]];
+    pattern.forEach(([st,dur])=>{
+      const t0=now+st,t1=t0+dur;
+      const master=ac.createGain(),lp=ac.createBiquadFilter(),bp=ac.createBiquadFilter();
+      lp.type='lowpass';lp.frequency.setValueAtTime(isDiesel?1350:1850,t0);
+      bp.type='peaking';bp.frequency.value=isDiesel?620:880;bp.Q.value=1.6;bp.gain.value=6;
+      master.gain.setValueAtTime(0.001,t0);
+      master.gain.linearRampToValueAtTime(0.28,t0+0.06);
+      master.gain.setValueAtTime(0.26,t1-0.12);
+      master.gain.exponentialRampToValueAtTime(0.001,t1+0.12);
+      lp.connect(bp);bp.connect(master);master.connect(ac.destination);
+      freqs.forEach((f,idx)=>{
+        [-0.004,0.004].forEach(det=>{
+          const o=ac.createOscillator(),og=ac.createGain();
+          o.type=idx===0?'sawtooth':'triangle';
+          o.frequency.setValueAtTime(f*(0.97+det),t0);
+          o.frequency.linearRampToValueAtTime(f*(1+det),t0+0.07);
+          o.frequency.linearRampToValueAtTime(f*(0.985+det),t1+0.08);
+          og.gain.value=idx===0?0.42:0.28;
+          o.connect(og);og.connect(lp);o.start(t0);o.stop(t1+0.15);
+        });
+      });
+      // Air rush breath inside horn bell
+      const air=ac.createBufferSource();air.buffer=noiseBuf(ac,dur+0.1);
+      const af=ac.createBiquadFilter();af.type='bandpass';af.frequency.value=1200;af.Q.value=2;
+      const ag=ac.createGain();ag.gain.setValueAtTime(0.06,t0);ag.gain.exponentialRampToValueAtTime(0.001,t1);
+      air.connect(af);af.connect(ag);ag.connect(ac.destination);air.start(t0);
+    });
+  }catch{}
+}
+function playRailClack(){
+  if(!sfxEnabled||!cabAudioOn)return;
+  try{
+    const ac=getAC(),now=ac.currentTime;
+    [0,0.09].forEach(dt=>{
+      const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
+      o.frequency.setValueAtTime(115,now+dt);o.frequency.exponentialRampToValueAtTime(42,now+dt+0.05);
+      g.gain.setValueAtTime(0.18,now+dt);g.gain.exponentialRampToValueAtTime(0.001,now+dt+0.06);
+      o.connect(g);g.connect(ac.destination);o.start(now+dt);o.stop(now+dt+0.07);
+    });
+  }catch{}
+}
+
+/* ===== CORE NAVIGATION, CLOCK, WEATHER, TYPING, LIKES & LANGUAGE ===== */
+let currentPage='home';
+const NAV_ITEMS=[
+  {id:'about',icon:'👤',en:'About',bn:'পরিচয়',sfx:'space'},
+  {id:'skills',icon:'⚡',en:'Skills',bn:'স্কিল',sfx:'electric'},
+  {id:'goals',icon:'🎯',en:'Goals',bn:'লক্ষ্য',sfx:'train'},
+  {id:'courses',icon:'🏅',en:'Courses',bn:'কোর্স',sfx:'space'},
+  {id:'hobbies',icon:'🏏',en:'Hobbies',bn:'শখ',sfx:'cricket'},
+  {id:'contact',icon:'📬',en:'Contact',bn:'যোগাযোগ',sfx:'chime'}
+];
+const ZONE_ITEMS=[
+  {id:'games',icon:'🎮',t:'Retro Arcade Pro',d:'Cricket, Snake, 2048, Aim, Wheel & more',sfx:'arcade'},
+  {id:'quiz',icon:'🏆',t:'Quiz & Global Rank',d:'EE, Math, Railways & Live Leaderboard',sfx:'spark'},
+  {id:'creative',icon:'🎹',t:'Music & Art Studio',d:'Auto Piano, Drum Loops & Neon Mandala',sfx:'chime'},
+  {id:'lab',icon:'⚡',t:'Electronics & CRO',d:'Logic Gates, Oscilloscope & Binary',sfx:'electric'},
+  {id:'rail',icon:'🚆',t:'Railway Cab Sim',d:'WAP-7 / WDG-4D Horns & Live Track',sfx:'train'},
+  {id:'photo',icon:'📸',t:'Photo & 20 Fonts',d:'Instant Filters, Meme Maker & Bio Fonts',sfx:'camera'},
+  {id:'tools',icon:'🛠️',t:'Smart Tools Pro',d:'Calc, Resistor, Bill, Age, Timer & To-Do',sfx:'math'},
+  {id:'study',icon:'📚',t:'Study Formula Vault',d:'Formulas, Copy Symbols & Periodic Table',sfx:'math'},
+  {id:'guestbook',icon:'📝',t:'Live Guestbook Wall',d:'Sign your name & leave a message for Prince!',sfx:'chime',wide:true}
+];
+function buildHomeGrids(){
+  $('home-nav-grid').innerHTML=NAV_ITEMS.map(n=>`<a href="#${n.id}" class="nav-card" data-sfx="${n.sfx}" onclick="openPage('${n.id}');return false;"><span class="nav-icon">${n.icon}</span><span class="en">${n.en}</span><span class="bn">${n.bn}</span></a>`).join('');
+  $('home-zone-grid').innerHTML=ZONE_ITEMS.map(z=>`<a href="#${z.id}" class="zone-card${z.wide?' wide':''}" data-sfx="${z.sfx}" onclick="openPage('${z.id}');return false;"><span class="zone-icon">${z.icon}</span><div><span class="zone-title">${z.t}</span><span class="zone-desc">${z.d}</span></div></a>`).join('');
+}
+function openPage(id){
+  if(!$('view-'+id))id='home';
+  currentPage=id;
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  $('view-'+id).classList.add('active');
+  $('home-back-btn').style.display=id==='home'?'none':'inline-block';
+  $('greeting').style.display=id==='home'?'inline-block':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='games')drawWheel();
+  if(id==='photo'){renderPhoto();renderFonts()}
+  if(id==='quiz')renderLeaderboard();
+  if(id==='tools')calcAgeLive();
+}
+function switchSubTab(page,panelId,btn){
+  const v=$('view-'+page);
+  v.querySelectorAll('.sub-panel').forEach(p=>p.classList.remove('active'));
+  v.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));
+  $(panelId).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(panelId==='g-wheel')drawWheel();
+  if(panelId==='p-fonts')renderFonts();
+}
+function openLeaderboardDirect(){openPage('quiz');switchSubTab('quiz','q-lb',$('tab-q-lb'));renderLeaderboard()}
+function updateLanguage(){updateClock()}
+function updateClock(){
+  const d=new Date(),h=d.getHours(),bn=$('lang-bn').checked;
+  $('live-time').textContent=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  $('live-date').textContent=d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  const g=h<12?(bn?'সুপ্রভাত ☀️':'Good Morning ☀️'):h<17?(bn?'শুভ দুপুর 🌤️':'Good Afternoon 🌤️'):h<21?(bn?'শুভ সন্ধ্যা 🌆':'Good Evening 🌆'):(bn?'শুভ রাত্রি 🌙':'Good Night 🌙');
+  $('greeting').textContent=g;
+}
+async function initWeather(useGps=false){
+  const el=$('live-weather');
+  el.style.cursor='pointer';
+  el.title='Tap for exact GPS weather';
+  if(!el.dataset.bound){el.dataset.bound='1';el.onclick=()=>initWeather(true)}
+  el.textContent='🌍 Loading...';
+  const show=async(lat,lon,city,reg,code)=>{
+    if((!city||!reg)&&lat!=null&&lon!=null){
+      try{
+        const b=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`).then(r=>r.json());
+        city=city||b.city||b.locality||'';
+        reg=reg||b.principalSubdivision||'';
+        if(!code&&b.principalSubdivisionCode)code=b.principalSubdivisionCode.split('-').pop();
+      }catch{}
+    }
+    const w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`).then(r=>r.json());
+    const c=w.current_weather.weathercode,t=Math.round(w.current_weather.temperature);
+    const ic=c===0?'☀️':c<4?'⛅':c<50?'🌫️':c<70?'🌧️':c<80?'❄️':c<86?'🌦️':'⛈️';
+    const sc=code||(reg?(reg.includes(' ')?reg.split(' ').map(s=>s[0]).join(''):reg.slice(0,3)).toUpperCase():'');
+    const place=city&&sc&&city.toLowerCase()!==(reg||'').toLowerCase()?`${city}, ${sc}`:(city||reg||'Live');
+    el.textContent=`${ic} ${t}°C ${place}`;
+  };
+  if(useGps&&navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      p=>show(p.coords.latitude,p.coords.longitude,'','','').catch(()=>el.textContent='🌤️ Weather N/A'),
+      ()=>{showToast('📍 GPS allow na korle IP location dekhabe');initWeather(false)},
+      {timeout:8000}
+    );
+    return;
+  }
+  try{
+    let lat=null,lon=null,city='',reg='',code='';
+    try{
+      const g=await fetch('https://ipwho.is/').then(r=>r.json());
+      if(g&&g.success){lat=g.latitude;lon=g.longitude;city=g.city||'';reg=g.region||'';code=g.region_code||''}
+    }catch{}
+    if(lat==null||lon==null){
+      const b=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en').then(r=>r.json());
+      lat=b.latitude;lon=b.longitude;city=b.city||b.locality||'';reg=b.principalSubdivision||'';
+      code=b.principalSubdivisionCode?b.principalSubdivisionCode.split('-').pop():'';
+    }
+    if(lat!=null&&lon!=null)await show(lat,lon,city,reg,code);
+    else el.textContent='🌤️ Weather N/A';
+  }catch{
+    el.textContent='🌤️ Weather N/A';
+  }
+}
+
+const TAGLINES=['Electrical Engineering Student ⚡','Indian Railways Enthusiast 🚆','Math, AI & IoT Explorer 🧮','Web App Builder on Mobile 💻','Cricket Fan & Coder 🏏'];
+let tlI=0,tlC=0,tlDel=false;
+function tickTyping(){
+  const cur=TAGLINES[tlI];
+  tlC+=tlDel?-1:1;
+  $('typing-text').textContent=cur.slice(0,tlC);
+  let wait=tlDel?35:75;
+  if(!tlDel&&tlC===cur.length){tlDel=true;wait=1500}
+  else if(tlDel&&tlC===0){tlDel=false;tlI=(tlI+1)%TAGLINES.length;wait=350}
+  setTimeout(tickTyping,wait);
+}
+let likes=lsGet('pg_likes',42),liked=lsGet('pg_liked',false);
+function renderLikes(){$('like-count').textContent=likes;$('total-likes').textContent=likes;$('like-btn').classList.toggle('liked',liked)}
+function addLike(){liked=!liked;likes+=liked?1:-1;lsSet('pg_likes',likes);lsSet('pg_liked',liked);renderLikes();showToast(liked?'❤️ Thanks for the like!':'Like removed')}
+const FACTS=[
+  '⚡ Studying Electrical Engineering at Behala Government Polytechnic!',
+  '🚆 Loves Indian Railways locomotives — especially WAP-7 & WDG-4D!',
+  '🧮 Fascinated by Calculus, Euler Identity, Gaussian Integrals & Infinity!',
+  '🏏 Plays right-handed batting & wicketkeeping in Cricket!',
+  '🛰️ Completed ISRO AI/ML online certification & Arduino Sun-Tracker IoT!'
+];
+let factIdx=0;
+function openFacts(){const b=$('fact-box');b.style.display='block';b.textContent=FACTS[factIdx++%FACTS.length]}
+function shareProfile(){
+  const url=location.href;
+  if(navigator.share)navigator.share({title:'Prince Gupta | Super-App Hub',url}).catch(()=>{});
+  else if(navigator.clipboard){navigator.clipboard.writeText(url);showToast('🔗 Link copied to clipboard!')}
+  else showToast('🔗 Share: '+url);
+}
+function startVoiceControl(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){showToast('🎙️ Voice not supported on this browser');return}
+  const r=new SR();r.lang='en-IN';$('voice-btn').classList.add('listening');showToast('🎙️ Listening... say "open games", "train", "lab"...');
+  r.onresult=e=>{
+    const t=e.results[0][0].transcript.toLowerCase();
+    if(t.includes('game')||t.includes('cricket'))openPage('games');
+    else if(t.includes('train')||t.includes('rail'))openPage('rail');
+    else if(t.includes('music')||t.includes('piano'))openPage('creative');
+    else if(t.includes('lab')||t.includes('gate'))openPage('lab');
+    else if(t.includes('tool')||t.includes('calc'))openPage('tools');
+    else if(t.includes('quiz')||t.includes('rank'))openPage('quiz');
+    else if(t.includes('photo')||t.includes('font'))openPage('photo');
+    else if(t.includes('study')||t.includes('formula'))openPage('study');
+    else if(t.includes('home'))openPage('home');
+    else if(t.includes('horn'))playTrainHorn('long');
+    else showToast('🎙️ Heard: '+t);
+  };
+  r.onend=()=>$('voice-btn').classList.remove('listening');
+  r.start();
+}
+
+/* ===== PROFILE LIVE CANVAS ANIMATIONS ===== */
+const activeScenes={about:'map',skills:'circuit',goals:'railways',courses:'isro',hobbies:'cricket',contact:'contact'};
+let contactPulse=0;
+function selectScene(page,scene,title,cap,el){
+  activeScenes[page]=scene;
+  if($('anim-title-'+page))$('anim-title-'+page).textContent=title;
+  if($('anim-cap-'+page))$('anim-cap-'+page).textContent=cap;
+  if(el){el.parentElement.querySelectorAll('.click-item').forEach(i=>i.classList.remove('anim-active'));el.classList.add('anim-active')}
+}
+function boostContactSignal(txt){contactPulse=45;$('anim-cap-contact').textContent=txt}
+function sendInquiry(e){
+  e.preventDefault();
+  const n=$('sender-name').value.trim(),m=$('sender-msg').value.trim();
+  const list=lsGet('pg_inbox',[]);list.unshift({n,m,t:new Date().toLocaleString()});lsSet('pg_inbox',list);
+  boostContactSignal('✅ Signal Delivered from '+n+'!');
+  showToast('🚀 Inquiry sent to Prince!');
+  e.target.reset();
+}
+function drawSceneFrame(ctx,w,h,scene,t){
+  ctx.fillStyle='#050a14';ctx.fillRect(0,0,w,h);
+  if(scene==='circuit'){
+    ctx.strokeStyle='rgba(56,189,248,.12)';for(let x=0;x<w;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+    const cols=['#f43f5e','#facc15','#38bdf8'];
+    cols.forEach((c,k)=>{
+      ctx.strokeStyle=c;ctx.lineWidth=2.4;ctx.beginPath();
+      for(let x=0;x<=w;x+=4){const y=h/2+Math.sin(x*0.04-t*4+k*2.094)*46;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+      ctx.stroke();
+    });
+    ctx.fillStyle='#94a3b8';ctx.font='bold 11px monospace';ctx.fillText('3-PHASE AC • R-Y-B 120°',12,18);
+  }else if(scene==='railways'){
+    ctx.fillStyle='#0b132b';ctx.fillRect(0,0,w,h*0.7);
+    ctx.fillStyle='#1e293b';ctx.fillRect(0,h*0.7,w,h*0.3);
+    ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,42);ctx.lineTo(w,42);ctx.stroke();
+    for(let i=0;i<8;i++){const x=((i*75-t*140)%w+w)%w;ctx.fillStyle='#475569';ctx.fillRect(x,42,4,h*0.7-42)}
+    const tx=((t*120)%(w+220))-180;
+    ctx.fillStyle='#e2e8f0';ctx.fillRect(tx,82,125,46);ctx.fillStyle='#dc2626';ctx.fillRect(tx,104,125,10);
+    ctx.fillStyle='#0f172a';ctx.fillRect(tx+92,88,24,14);
+    ctx.fillStyle='#facc15';ctx.beginPath();ctx.moveTo(tx+125,112);ctx.lineTo(tx+210,95);ctx.lineTo(tx+210,130);ctx.fill();
+    ctx.fillStyle='#1e293b';ctx.font='bold 11px monospace';ctx.fillText('WAP-7',tx+12,98);
+    ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(w-26,56,7,0,6.28);ctx.fill();
+  }else if(scene==='cricket'){
+    ctx.fillStyle='#064e3b';ctx.fillRect(0,h*0.58,w,h*0.42);
+    ctx.fillStyle='#d6b37c';ctx.fillRect(w*0.38,h*0.58,w*0.24,h*0.42);
+    const p=(t*0.75)%1,bx=65+p*(w-95),by=h*0.72-Math.sin(p*Math.PI)*105;
+    ctx.strokeStyle='rgba(250,204,21,.4)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(65,h*0.72);ctx.quadraticCurveTo(w/2,8,w-30,h*0.72);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(bx,by,7,0,6.28);ctx.fill();
+    ctx.fillStyle='#facc15';ctx.font='bold 14px sans-serif';ctx.fillText('MASSIVE SIX! 🏏 18 • 07 • 45',16,26);
+  }else if(scene==='math'){
+    ctx.strokeStyle='#818cf8';ctx.lineWidth=2;ctx.beginPath();
+    for(let x=0;x<w;x+=3){const y=h/2+Math.sin(x*0.03+t*3)*35*Math.cos(x*0.01-t);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.stroke();
+    ctx.fillStyle='#38bdf8';ctx.font='bold 16px serif';
+    ['e^(iπ)+1=0','∫ e^(-x²)dx = √π','∑ 1/n² = π²/6','∞'].forEach((s,i)=>ctx.fillText(s,20+((i*105+t*22)%340),34+i*36));
+  }else if(scene==='isro'||scene==='scifi'||scene==='space'){
+    for(let i=0;i<35;i++){ctx.fillStyle='#fff';ctx.fillRect((i*73+t*28)%w,(i*47)%h,2,2)}
+    ctx.fillStyle=scene==='scifi'?'#000':'#0284c7';ctx.beginPath();ctx.arc(w/2,h/2,32,0,6.28);ctx.fill();
+    ctx.strokeStyle=scene==='scifi'?'#f97316':'#38bdf8';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(w/2,h/2,78,24,0.25,0,6.28);ctx.stroke();
+    const sx=w/2+Math.cos(t*2)*78,sy=h/2+Math.sin(t*2)*24;
+    ctx.fillStyle='#facc15';ctx.fillRect(sx-8,sy-4,16,8);
+  }else if(scene==='motor'){
+    ctx.fillStyle='#ef4444';ctx.fillRect(30,40,45,105);ctx.fillStyle='#3b82f6';ctx.fillRect(w-75,40,45,105);
+    ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.fillText('N',46,100);ctx.fillText('S',w-58,100);
+    ctx.save();ctx.translate(w/2,h/2);ctx.rotate(t*4);
+    ctx.strokeStyle='#facc15';ctx.lineWidth=4;ctx.strokeRect(-34,-24,68,48);
+    ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(0,0,10,0,6.28);ctx.fill();ctx.restore();
+  }else if(scene==='solar'){
+    const ang=Math.sin(t)*0.7,sx=w/2+Math.sin(ang)*120,sy=42+Math.abs(ang)*22;
+    ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(sx,sy,18,0,6.28);ctx.fill();
+    ctx.save();ctx.translate(w/2,h-45);ctx.rotate(ang*0.6);
+    ctx.fillStyle='#1d4ed8';ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.fillRect(-52,-10,104,16);ctx.strokeRect(-52,-10,104,16);ctx.restore();
+    ctx.fillStyle='#94a3b8';ctx.fillRect(w/2-5,h-40,10,36);
+  }else if(scene==='neural'||scene==='cloud'||scene==='code'||scene==='design'){
+    const pts=[[60,45],[60,135],[210,35],[210,92],[210,150],[355,60],[355,125]];
+    pts.forEach((p,i)=>pts.forEach((q,j)=>{if(q[0]>p[0]&&q[0]-p[0]<180){ctx.strokeStyle=`rgba(56,189,248,${0.18+0.25*Math.abs(Math.sin(t*3+i+j))})`;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}}));
+    pts.forEach((p,i)=>{ctx.fillStyle=i%2?'#38bdf8':'#818cf8';ctx.beginPath();ctx.arc(p[0],p[1],8+Math.sin(t*4+i)*2,0,6.28);ctx.fill()});
+    ctx.fillStyle='#e2e8f0';ctx.font='bold 11px monospace';ctx.fillText(scene.toUpperCase()+' ENGINE ACTIVE',12,18);
+  }else{
+    // Radar / Map / Campus / Gaming / Contact
+    const cx=w/2,cy=h/2,r=Math.min(w,h)*0.4;
+    ctx.strokeStyle='rgba(56,189,248,.3)';[1,0.66,0.33].forEach(k=>{ctx.beginPath();ctx.arc(cx,cy,r*k,0,6.28);ctx.stroke()});
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(t*2.2);
+    ctx.strokeStyle=scene==='gaming'?'#22c55e':'#38bdf8';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r,0);ctx.stroke();ctx.restore();
+    if(contactPulse>0){contactPulse--;ctx.strokeStyle='#facc15';ctx.beginPath();ctx.arc(cx,cy,(45-contactPulse)*3,0,6.28);ctx.stroke()}
+    ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(cx+Math.cos(t)*r*0.5,cy+Math.sin(t*1.3)*r*0.4,5,0,6.28);ctx.fill();
+    ctx.fillStyle='#94a3b8';ctx.font='bold 11px monospace';ctx.fillText('SIGNAL LOCKED • LIVE',12,18);
+  }
+}
+
+/* ===== PLAYER NAME & LEADERBOARD ===== */
+let playerName=lsGet('pg_player','Player');
+function syncPlayerInputs(){['player-name-games','player-name-quiz'].forEach(id=>{if($(id))$(id).value=playerName})}
+function savePlayerName(inpId){
+  const v=$(inpId).value.trim();if(!v)return showToast('Enter a valid name!');
+  playerName=v;lsSet('pg_player',playerName);syncPlayerInputs();showToast('👤 Saved as '+playerName);
+}
+let lbFilter='all';
+function submitScore(game,score,label){
+  const lb=lsGet('pg_lb',[
+    {name:'Prince Gupta',game:'cricket',score:68,label:'68 Runs'},
+    {name:'Prince Gupta',game:'snake',score:18,label:'18 Pts'},
+    {name:'Prince Gupta',game:'2048',score:1024,label:'1024 Pts'},
+    {name:'Prince Gupta',game:'quiz',score:10,label:'10/12'}
+  ]);
+  lb.push({name:playerName||'Guest',game,score,label});
+  lb.sort((a,b)=>b.score-a.score);
+  lsSet('pg_lb',lb.slice(0,40));
+}
+function setLbFilter(f,btn){lbFilter=f;$('lb-filters').querySelectorAll('.lb-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderLeaderboard()}
+function renderLeaderboard(){
+  const lb=lsGet('pg_lb',[
+    {name:'Prince Gupta',game:'cricket',score:68,label:'68 Runs'},
+    {name:'Prince Gupta',game:'snake',score:18,label:'18 Pts'},
+    {name:'Prince Gupta',game:'2048',score:1024,label:'1024 Pts'},
+    {name:'Prince Gupta',game:'quiz',score:10,label:'10/12'}
+  ]).filter(x=>lbFilter==='all'||x.game===lbFilter);
+  $('lb-list').innerHTML=lb.length?lb.map((x,i)=>`<div class="lb-row"><div class="lb-left"><span class="lb-rank">#${i+1}</span><div><div class="lb-name">${x.name}</div><div class="lb-sub">${x.game.toUpperCase()}</div></div></div><div class="lb-score">${x.label}</div></div>`).join(''):'<div class="game-status">No scores yet — play a game!</div>';
+}
+
+/* ===== GAMES (9 COMPLETE GAMES) ===== */
+// 1. Hand Cricket
+let hcYou=0,hcCpu=0,hcInn=1,hcOver=false,hcBest=lsGet('pg_hc_best',0);
+function initHc(){
+  $('hc-best').textContent=hcBest;
+  $('hc-grid').innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" class="hc-btn" data-sfx="cricket" onclick="hcPlay(${n})">${n}</button>`).join('');
+}
+function hcPlay(n){
+  if(hcOver)return;
+  const c=Math.floor(Math.random()*6)+1;
+  if(hcInn===1){
+    if(n===c){hcInn=2;$('hc-status').textContent=`OUT! Both picked ${n}. Target for CPU: ${hcYou+1}. Now BOWL!`}
+    else{hcYou+=n;$('hc-you').textContent=hcYou;$('hc-status').textContent=`You hit ${n}, CPU bowled ${c}! Keep batting!`}
+  }else{
+    if(n===c){hcOver=true;$('hc-status').textContent=`🏆 BOWLED! CPU OUT on ${hcCpu}. YOU WIN!`;if(hcYou>hcBest){hcBest=hcYou;lsSet('pg_hc_best',hcBest);$('hc-best').textContent=hcBest}submitScore('cricket',hcYou,hcYou+' Runs')}
+    else{hcCpu+=c;$('hc-cpu').textContent=hcCpu;if(hcCpu>hcYou){hcOver=true;$('hc-status').textContent=`😢 CPU chased ${hcYou+1} and WON!`}else $('hc-status').textContent=`You bowled ${n}, CPU hit ${c}. Need ${hcYou-hcCpu+1}.`}
+  }
+}
+function hcReset(){hcYou=0;hcCpu=0;hcInn=1;hcOver=false;$('hc-you').textContent=0;$('hc-cpu').textContent=0;$('hc-status').textContent='🏏 1st Innings: You are Batting! Tap 1–6.'}
+
+// 2. Snake
+let snk=[],snkF={x:7,y:7},snkD={x:1,y:0},snkSc=0,snkBest=lsGet('pg_snk_best',0),snkT=null;
+function snakeDir(x,y){if(snkD.x===-x&&snkD.y===-y)return;snkD={x,y}}
+function snakeStart(){
+  clearInterval(snkT);snk=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];snkD={x:1,y:0};snkSc=0;
+  $('snk-sc').textContent=0;$('snk-best').textContent=snkBest;
+  snkF={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)};
+  snkT=setInterval(snakeStep,135);
+}
+function snakeStep(){
+  const hd={x:snk[0].x+snkD.x,y:snk[0].y+snkD.y};
+  if(hd.x<0||hd.x>=15||hd.y<0||hd.y>=15||snk.some(s=>s.x===hd.x&&s.y===hd.y)){
+    clearInterval(snkT);if(snkSc>snkBest){snkBest=snkSc;lsSet('pg_snk_best',snkBest);$('snk-best').textContent=snkBest}
+    if(snkSc>0)submitScore('snake',snkSc,snkSc+' Pts');showToast('🐍 Game Over! Score: '+snkSc);return;
+  }
+  snk.unshift(hd);
+  if(hd.x===snkF.x&&hd.y===snkF.y){snkSc++;$('snk-sc').textContent=snkSc;playSfx('spark');snkF={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}
+  else snk.pop();
+  const c=$('snake-canvas').getContext('2d');c.fillStyle='#050814';c.fillRect(0,0,300,300);
+  c.fillStyle='#f43f5e';c.fillRect(snkF.x*20+2,snkF.y*20+2,16,16);
+  snk.forEach((s,i)=>{c.fillStyle=i?'#38bdf8':'#22c55e';c.fillRect(s.x*20+1,s.y*20+1,18,18)});
+}
+
+// 3. 2048
+let g2=[],g2Sc=0,g2Best=lsGet('pg_g2_best',0);
+function g2Init(){g2=Array(16).fill(0);g2Sc=0;g2Add();g2Add();g2Render()}
+function g2Add(){const e=g2.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)g2[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
+function g2Slide(r){
+  let a=r.filter(x=>x);
+  for(let i=0;i<a.length-1;i++)if(a[i]===a[i+1]){a[i]*=2;g2Sc+=a[i];a.splice(i+1,1)}
+  while(a.length<4)a.push(0);return a;
+}
+function g2Move(dir){
+  const prev=g2.join(',');
+  for(let i=0;i<4;i++){
+    let line=[];
+    for(let j=0;j<4;j++)line.push(dir==='left'?g2[i*4+j]:dir==='right'?g2[i*4+3-j]:dir==='up'?g2[j*4+i]:g2[(3-j)*4+i]);
+    const sl=g2Slide(line);
+    for(let j=0;j<4;j++){const idx=dir==='left'?i*4+j:dir==='right'?i*4+3-j:dir==='up'?j*4+i:(3-j)*4+i;g2[idx]=sl[j]}
+  }
+  if(g2.join(',')!==prev){g2Add();if(g2Sc>g2Best){g2Best=g2Sc;lsSet('pg_g2_best',g2Best);submitScore('2048',g2Sc,g2Sc+' Pts')}g2Render()}
+}
+function g2Render(){
+  const cols={0:'#1e293b',2:'#334155',4:'#475569',8:'#0284c7',16:'#2563eb',32:'#4f46e5',64:'#7c3aed',128:'#db2777',256:'#e11d48',512:'#ea580c',1024:'#ca8a04',2048:'#16a34a'};
+  $('g2-sc').textContent=g2Sc;$('g2-best').textContent=g2Best;
+  $('g2-grid').innerHTML=g2.map(v=>`<div class="g2048-cell" style="background:${cols[v]||'#16a34a'}">${v||''}</div>`).join('');
+}
+
+// 4. Aim Trainer
+let aimOn=false,aimTm=30,aimHits=0,aimClicks=0,aimInt=null;
+function aimStart(){
+  clearInterval(aimInt);aimOn=true;aimTm=30;aimHits=0;aimClicks=0;
+  $('aim-tm').textContent='30s';$('aim-hits').textContent=0;$('aim-acc').textContent='100%';
+  spawnAimDot();
+  aimInt=setInterval(()=>{
+    aimTm--;$('aim-tm').textContent=aimTm+'s';
+    if(aimTm<=0){clearInterval(aimInt);aimOn=false;$('aim-box').innerHTML=`<div style="text-align:center;padding-top:85px;color:#38bdf8;font-weight:800;">🎯 Done! ${aimHits} Hits!</div>`;submitScore('aim',aimHits,aimHits+' Hits')}
+  },1000);
+}
+function spawnAimDot(){
+  if(!aimOn)return;
+  const x=12+Math.random()*76,y=16+Math.random()*68;
+  $('aim-box').innerHTML=`<div class="aim-dot" style="left:${x}%;top:${y}%" onclick="event.stopPropagation();aimHit()"></div>`;
+}
+function aimHit(){if(!aimOn)return;aimHits++;aimClicks++;playSfx('arcade');$('aim-hits').textContent=aimHits;$('aim-acc').textContent=Math.round(aimHits/aimClicks*100)+'%';spawnAimDot()}
+function aimMiss(){if(!aimOn)return;aimClicks++;$('aim-acc').textContent=Math.round(aimHits/aimClicks*100)+'%'}
+
+// 5. Spin Wheel
+let whAng=0,whSpin=false;
+function drawWheel(){
+  const c=$('wheel-canvas');if(!c)return;
+  const ctx=c.getContext('2d'),opts=$('wheel-opts').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!opts.length)return;
+  const arc=6.28318/opts.length,cols=['#0284c7','#7c3aed','#db2777','#ea580c','#16a34a','#ca8a04','#0891b2'];
+  ctx.clearRect(0,0,280,280);
+  opts.forEach((o,i)=>{
+    const a=whAng+i*arc;ctx.beginPath();ctx.moveTo(140,140);ctx.arc(140,140,126,a,a+arc);ctx.fillStyle=cols[i%cols.length];ctx.fill();
+    ctx.save();ctx.translate(140,140);ctx.rotate(a+arc/2);ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='right';ctx.fillText(o.slice(0,11),114,4);ctx.restore();
+  });
+  ctx.fillStyle='#facc15';ctx.beginPath();ctx.moveTo(140,4);ctx.lineTo(130,24);ctx.lineTo(150,24);ctx.fill();
+}
+function spinWheel(){
+  if(whSpin)return;whSpin=true;let v=0.35+Math.random()*0.25;
+  const step=()=>{
+    whAng+=v;v*=0.975;drawWheel();
+    if(v>0.004)requestAnimationFrame(step);
+    else{
+      whSpin=false;const opts=$('wheel-opts').value.split(',').map(s=>s.trim()).filter(Boolean);
+      const norm=((1.5*Math.PI-whAng)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+      const win=opts[Math.floor(norm/(2*Math.PI/opts.length))%opts.length];
+      $('wheel-res').textContent='🎉 Winner: '+win;playSfx('spark');
+    }
+  };requestAnimationFrame(step);
+}
+
+// 6. Tic-Tac-Toe
+let tttB=Array(9).fill(''),tttTurn='X',tttMode='cpu',tttOver=false,tttS={X:0,D:0,O:0};
+const WIN_L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function tttSetMode(m){tttMode=m;tttReset()}
+function tttReset(){tttB=Array(9).fill('');tttTurn='X';tttOver=false;tttRender();$('ttt-status').textContent=`Turn: Player X (${tttMode==='cpu'?'vs CPU':'2 Players'})`}
+function tttRender(winLine=[]){
+  $('ttt-board').innerHTML=tttB.map((v,i)=>`<button type="button" class="ttt-cell ${v.toLowerCase()} ${winLine.includes(i)?'win':''}" data-sfx="arcade" onclick="tttPlay(${i})">${v}</button>`).join('');
+}
+function tttPlay(i){
+  if(tttOver||tttB[i])return;
+  tttB[i]=tttTurn;
+  const w=WIN_L.find(([a,b,c])=>tttB[a]&&tttB[a]===tttB[b]&&tttB[a]===tttB[c]);
+  if(w){tttOver=true;tttS[tttTurn]++;$('ttt-sx').textContent=tttS.X;$('ttt-so').textContent=tttS.O;$('ttt-status').textContent=`🏆 Player ${tttTurn} Wins!`;tttRender(w);playSfx('spark');return}
+  if(!tttB.includes('')){tttOver=true;tttS.D++;$('ttt-sd').textContent=tttS.D;$('ttt-status').textContent='🤝 Draw Match!';tttRender();return}
+  tttTurn=tttTurn==='X'?'O':'X';tttRender();$('ttt-status').textContent=`Turn: Player ${tttTurn}`;
+  if(tttMode==='cpu'&&tttTurn==='O'&&!tttOver){
+    setTimeout(()=>{const empty=tttB.map((v,idx)=>v?null:idx).filter(v=>v!==null);if(empty.length)tttPlay(empty[Math.floor(Math.random()*empty.length)])},280);
+  }
+}
+
+// 7. Reaction Speed
+let rxState='idle',rxTimer=null,rxStart=0,rxBest=lsGet('pg_rx_best',9999);
+function rxClick(){
+  const p=$('rx-pad');
+  if(rxState==='idle'){
+    rxState='wait';p.className='rx-pad wait';$('rx-title').textContent='WAIT...';$('rx-sub').textContent='Tap when GREEN!';
+    rxTimer=setTimeout(()=>{rxState='go';rxStart=performance.now();p.className='rx-pad go';$('rx-title').textContent='TAP NOW!';$('rx-sub').textContent='GO! GO! GO!';playSfx('electric')},1200+Math.random()*2600);
+  }else if(rxState==='wait'){
+    clearTimeout(rxTimer);rxState='idle';p.className='rx-pad';$('rx-title').textContent='Too Early! 😅';$('rx-sub').textContent='Tap to try again';
+  }else{
+    const ms=Math.round(performance.now()-rxStart);rxState='idle';p.className='rx-pad';
+    $('rx-last').textContent=ms+'ms';
+    if(ms<rxBest){rxBest=ms;lsSet('pg_rx_best',rxBest)}
+    $('rx-best').textContent=rxBest+'ms';
+    $('rx-rank').textContent=ms<220?'⚡ Pro':ms<320?'🔥 Fast':'👍 Good';
+    $('rx-title').textContent=ms+' ms!';$('rx-sub').textContent='Tap to play again';playSfx('spark');
+  }
+}
+
+// 8. Stone Paper Scissors
+let sps={w:0,d:0,l:0};
+function playSps(u){
+  const opts=['stone','paper','scissors'],c=opts[Math.floor(Math.random()*3)];
+  let res='Draw 🤝';
+  if(u===c)sps.d++;
+  else if((u==='stone'&&c==='scissors')||(u==='paper'&&c==='stone')||(u==='scissors'&&c==='paper')){sps.w++;res='You WIN! 🏆';playSfx('spark')}
+  else{sps.l++;res='CPU Wins! 🤖';playSfx('mech')}
+  $('sps-w').textContent=sps.w;$('sps-d').textContent=sps.d;$('sps-l').textContent=sps.l;
+  $('sps-status').textContent=`You: ${u.toUpperCase()} vs CPU: ${c.toUpperCase()} → ${res}`;
+}
+function resetSps(){sps={w:0,d:0,l:0};$('sps-w').textContent=0;$('sps-d').textContent=0;$('sps-l').textContent=0;$('sps-status').textContent='Choose Stone, Paper, or Scissors!'}
+
+// 9. Typing WPM
+const TP_SENTS=['Indian Railways WAP-7 electric locomotive delivers 6350 horsepower with high efficiency.','Electrical engineering powers the modern world through circuits, transformers, and smart grids.','Practice daily with mathematics, coding, and logical thinking to achieve extraordinary goals.'];
+let tpStr='',tpStart=0,tpInt=null,tpLeft=30;
+function resetTypingTest(){
+  clearInterval(tpInt);tpStr=TP_SENTS[Math.floor(Math.random()*TP_SENTS.length)];tpStart=0;tpLeft=30;
+  $('tp-time').textContent='30s';$('tp-wpm').textContent=0;$('tp-acc').textContent='100%';$('tp-input').value='';$('tp-input').disabled=false;
+  $('tp-prompt').textContent=tpStr;
+}
+function handleTypingInput(){
+  const v=$('tp-input').value;
+  if(!tpStart){tpStart=Date.now();tpInt=setInterval(()=>{tpLeft--;$('tp-time').textContent=tpLeft+'s';if(tpLeft<=0){clearInterval(tpInt);$('tp-input').disabled=true;showToast('⌨️ Time up!')}},1000)}
+  let ok=0,html='';
+  for(let i=0;i<tpStr.length;i++){
+    if(i<v.length){if(v[i]===tpStr[i]){ok++;html+=`<span class="ch-ok">${tpStr[i]}</span>`}else html+=`<span class="ch-bad">${tpStr[i]}</span>`}
+    else html+=tpStr[i];
+  }
+  $('tp-prompt').innerHTML=html;
+  const mins=Math.max((Date.now()-tpStart)/60000,0.05);
+  $('tp-wpm').textContent=Math.round((ok/5)/mins);
+  $('tp-acc').textContent=v.length?Math.round(ok/v.length*100)+'%':'100%';
+  if(v.length>=tpStr.length){clearInterval(tpInt);$('tp-input').disabled=true;playSfx('spark');showToast('🏆 Sentence completed!')}
+}
+
+/* ===== MUSIC STUDIO & NEON MANDALA ===== */
+const P_WHITES=[['C4',261.6],['D4',293.7],['E4',329.6],['F4',349.2],['G4',392],['A4',440],['B4',493.9],['C5',523.3]];
+const P_SHARPS=[['C#4',277.2],['D#4',311.1],['F#4',370],['G#4',415.3],['A#4',466.2]];
+let pianoRecOn=false,pianoRecData=[],pianoRecT0=0,demoTimer=null,drumTimer=null,drumBpm=105,drumStep=0;
+function initPiano(){
+  $('piano-whites').innerHTML=P_WHITES.map(([n,f])=>`<button type="button" class="p-white" id="pk-${n}" data-sfx="none" onclick="playPianoNote('${n}',${f})">${n}</button>`).join('');
+  $('piano-sharps').innerHTML=P_SHARPS.map(([n,f])=>`<button type="button" class="p-black" id="pk-${n.replace('#','s')}" data-sfx="none" onclick="playPianoNote('${n}',${f})">${n}</button>`).join('');
+}
+function playPianoNote(n,f){
+  try{
+    const ac=getAC(),now=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+    o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.28,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.55);
+    o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.6);
+  }catch{}
+  const el=$('pk-'+n.replace('#','s'));if(el){el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),180)}
+  if(pianoRecOn)pianoRecData.push({n,f,t:Date.now()-pianoRecT0});
+}
+const DEMO_SONGS={
+  bella:[['E4',220],['A4',220],['B4',220],['C5',240],['A4',450],['E4',220],['A4',220],['B4',220],['C5',240],['A4',450]],
+  interstellar:[['A4',320],['E4',320],['B4',320],['E4',320],['C5',320],['E4',320],['B4',320],['E4',320]],
+  bday:[['C4',250],['C4',250],['D4',400],['C4',400],['F4',400],['E4',650],['C4',250],['C4',250],['D4',400],['C4',400],['G4',400],['F4',650]],
+  faded:[['F#4',300],['F#4',300],['F#4',300],['A#4',300],['C#4',300],['D#4',450],['A#4',350]]
+};
+function toggleDemoSong(){
+  if(demoTimer){clearTimeout(demoTimer);demoTimer=null;$('demo-play-btn').textContent='▶ Play';return}
+  const song=DEMO_SONGS[$('demo-song-sel').value]||DEMO_SONGS.bella,map=Object.fromEntries([...P_WHITES,...P_SHARPS]);
+  let i=0;$('demo-play-btn').textContent='⏹ Stop';
+  const next=()=>{if(i>=song.length){demoTimer=null;$('demo-play-btn').textContent='▶ Play';return}const[n,d]=song[i++];playPianoNote(n,map[n]||440);demoTimer=setTimeout(next,d)};
+  next();
+}
+function togglePianoRec(){
+  pianoRecOn=!pianoRecOn;
+  if(pianoRecOn){pianoRecData=[];pianoRecT0=Date.now();$('rec-btn').textContent='⏹ Stop Rec';showToast('⏺ Recording piano...')}
+  else{$('rec-btn').textContent='⏺ Record Play';showToast('✅ Recorded '+pianoRecData.length+' notes')}
+}
+function replayPianoRec(){if(!pianoRecData.length)return showToast('Record some notes first!');pianoRecData.forEach(x=>setTimeout(()=>playPianoNote(x.n,x.f),x.t))}
+function playDrum(type){
+  try{
+    const ac=getAC(),now=ac.currentTime;
+    if(type==='kick'){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,now);o.frequency.exponentialRampToValueAtTime(40,now+0.15);g.gain.setValueAtTime(0.5,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.18);o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+0.2)}
+    else{const n=ac.createBufferSource();n.buffer=noiseBuf(ac,type==='hihat'?0.06:0.15);const f=ac.createBiquadFilter();f.type=type==='hihat'?'highpass':'bandpass';f.frequency.value=type==='hihat'?6000:type==='clap'?1800:1100;const g=ac.createGain();g.gain.setValueAtTime(0.32,now);g.gain.exponentialRampToValueAtTime(0.001,now+(type==='hihat'?0.05:0.14));n.connect(f);f.connect(g);g.connect(ac.destination);n.start(now)}
+  }catch{}
+  const el=$('pad-'+type);if(el){el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),100)}
+}
+const DRUM_PAT={
+  lofi:['kick','hihat','snare','hihat','kick','hihat','snare','clap'],
+  hiphop:['kick','hihat','kick','snare','hihat','kick','clap','snare'],
+  reggaeton:['kick','hihat','snare','kick','hihat','snare','kick','clap'],
+  edm:['kick','hihat','kick','clap','kick','hihat','kick','snare']
+};
+let curDrumStyle=null;
+function startDrumLoop(st){
+  stopDrumLoop();curDrumStyle=st;drumStep=0;
+  const pat=DRUM_PAT[st];
+  drumTimer=setInterval(()=>{playDrum(pat[drumStep%pat.length]);drumStep++},Math.round(30000/drumBpm));
+}
+function stopDrumLoop(){clearInterval(drumTimer);drumTimer=null;curDrumStyle=null}
+function updateBpm(v){drumBpm=+v;$('bpm-val').textContent=v;if(curDrumStyle)startDrumLoop(curDrumStyle)}
+
+// Neon Mandala Canvas
+let neonCol='#38bdf8',neonSym=8,neonDown=false,neonLast=null;
+function initNeon(){
+  const cols=['#38bdf8','#f43f5e','#22c55e','#facc15','#a855f7','#fb923c','#ffffff'];
+  $('neon-colors').innerHTML=cols.map((c,i)=>`<div class="swatch ${i?'':'active'}" style="background:${c}" onclick="neonCol='${c}';document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));this.classList.add('active')"></div>`).join('');
+  const cv=$('neon-canvas'),ctx=cv.getContext('2d');
+  const pt=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*cv.width/r.width,y:(t.clientY-r.top)*cv.height/r.height}};
+  const mv=e=>{
+    if(!neonDown)return;e.preventDefault();const p=pt(e);
+    if(neonLast){
+      ctx.strokeStyle=neonCol;ctx.shadowColor=neonCol;ctx.shadowBlur=10;ctx.lineWidth=2.5;ctx.lineCap='round';
+      for(let i=0;i<neonSym;i++){
+        ctx.save();ctx.translate(cv.width/2,cv.height/2);ctx.rotate(i*6.28318/neonSym);
+        ctx.beginPath();ctx.moveTo(neonLast.x-cv.width/2,neonLast.y-cv.height/2);ctx.lineTo(p.x-cv.width/2,p.y-cv.height/2);ctx.stroke();ctx.restore();
+      }
+    }
+    neonLast=p;
+  };
+  cv.addEventListener('pointerdown',e=>{neonDown=true;neonLast=pt(e)});
+  cv.addEventListener('pointermove',mv);
+  window.addEventListener('pointerup',()=>{neonDown=false;neonLast=null});
+}
+function cycleSymmetry(){neonSym=neonSym===8?4:neonSym===4?1:8;$('sym-mode-btn').textContent=neonSym===1?'✏️ Free Draw':`🌀 ${neonSym}x Mandala`}
+function clearNeonCanvas(){$('neon-canvas').getContext('2d').clearRect(0,0,400,260)}
+function downloadNeonArt(){const a=document.createElement('a');a.download='prince-mandala.png';a.href=$('neon-canvas').toDataURL();a.click();showToast('⬇️ Mandala saved!')}
+
+/* ===== ELECTRONICS LAB (GATES, CRO, BINARY) ===== */
+let curGate='AND',gA=0,gB=0,croWave='sine',croHold=false;
+const GATE_FN={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NOT:(a)=>a?0:1,NAND:(a,b)=>(a&b)?0:1,NOR:(a,b)=>(a|b)?0:1,XOR:(a,b)=>a^b};
+function setGate(g,btn){curGate=g;$('gate-btns').querySelectorAll('button').forEach(b=>b.classList.remove('active-btn'));btn.classList.add('active-btn');renderGate()}
+function toggleGateIn(ch){if(ch==='A')gA^=1;else gB^=1;playSfx('electric');renderGate()}
+function renderGate(){
+  const out=GATE_FN[curGate](gA,gB);
+  $('in-a-btn').textContent='Input A = '+gA;$('in-b-btn').textContent='Input B = '+gB;$('in-b-btn').style.display=curGate==='NOT'?'none':'inline-block';
+  $('gate-led').classList.toggle('on',!!out);$('gate-out-txt').textContent=`${curGate} Gate Output = ${out} (${out?'ON':'OFF'})`;
+  const rows=curGate==='NOT'?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+  $('gate-tt').innerHTML=(curGate==='NOT'?'<tr><th>A</th><th>OUT</th></tr>':'<tr><th>A</th><th>B</th><th>OUT</th></tr>')+rows.map(r=>{
+    const o=GATE_FN[curGate](r[0],r[1]||0),hl=curGate==='NOT'?r[0]===gA:(r[0]===gA&&r[1]===gB);
+    return `<tr class="${hl?'hl':''}">${r.map(x=>`<td>${x}</td>`).join('')}<td>${o}</td></tr>`;
+  }).join('');
+}
+function setCroWave(w,btn){croWave=w;btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active-btn'));btn.classList.add('active-btn')}
+function toggleCroHold(){croHold=!croHold;$('cro-hold-btn').textContent=croHold?'▶ Resume Trace':'⏸ Freeze Trace (HOLD)'}
+function convertBase(from){
+  const v=$('conv-'+from).value.trim(),base={dec:10,bin:2,oct:8,hex:16}[from],n=parseInt(v,base);
+  if(isNaN(n))return;
+  if(from!=='dec')$('conv-dec').value=n.toString(10);
+  if(from!=='bin')$('conv-bin').value=n.toString(2);
+  if(from!=='oct')$('conv-oct').value=n.toString(8);
+  if(from!=='hex')$('conv-hex').value=n.toString(16).toUpperCase();
+}
+
+/* ===== RAILWAY CAB SIMULATOR ===== */
+function initLocoSpecs(){
+  const specs=[
+    '⚡ <strong>WAP-7:</strong> 6,350 HP • 25 kV AC • 3-Phase IGBT • Max 140 km/h (Rajdhani/Shatabdi)',
+    '⚡ <strong>WAP-5:</strong> 6,000 HP • High-Speed Passenger • Max 160–200 km/h (Gatimaan/Tejas)',
+    '🚂 <strong>WDG-4D:</strong> 4,500 HP • Dual-Cab Diesel-Electric • EMD 710 Turbocharged',
+    '⚡ <strong>WAP-4:</strong> 5,350 HP • Classic DC Traction Tap-Changer Workhorse',
+    '🚆 <strong>EMU / MEMU:</strong> Suburban & Regional Rapid Commuter Sets (Sealdah / Howrah)'
+  ];
+  $('loco-specs-list').innerHTML=specs.map(s=>`<li>${s}</li>`).join('');
+}
+function cabNotch(d){cabNotchVal=Math.max(0,Math.min(10,cabNotchVal+d));$('cab-notch').textContent=`${cabNotchVal} / 10`}
+function cabBrake(){cabNotchVal=0;cabSpeed=Math.max(0,cabSpeed-35);$('cab-notch').textContent='0 / 10'}
+function cabToggleLoco(){cabLocoType=cabLocoType==='WAP-7'?'WDG-4D':'WAP-7';$('cab-loco').textContent=cabLocoType;showToast('🚆 Switched to '+cabLocoType)}
+function cabToggleSignal(){cabSig=cabSig==='GREEN'?'YELLOW':cabSig==='YELLOW'?'RED':'GREEN';$('cab-sig-txt').textContent=cabSig;if(cabSig==='RED')cabNotchVal=0}
+function toggleCabAudio(){cabAudioOn=!cabAudioOn;$('cab-audio-btn').textContent='🔊 Track: '+(cabAudioOn?'ON':'OFF')}
+
+/* ===== PHOTO EDITOR & 20 FANCY FONTS ===== */
+let userImg=null,curFilter='none';
+function loadUserPhoto(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{userImg=im;renderPhoto()};im.src=ev.target.result};r.readAsDataURL(f);
+}
+function setPhotoFilter(f,btn){curFilter=f;btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active-btn'));btn.classList.add('active-btn');renderPhoto()}
+function renderPhoto(){
+  const cv=$('photo-canvas');if(!cv)return;const ctx=cv.getContext('2d');
+  ctx.filter={none:'none',neon:'contrast(1.35) saturate(2) hue-rotate(15deg)',vintage:'sepia(.75) contrast(1.1)',bw:'grayscale(1) contrast(1.2)',warm:'sepia(.3) saturate(1.4) brightness(1.05)'}[curFilter]||'none';
+  ctx.fillStyle='#0f172a';ctx.fillRect(0,0,400,250);
+  if(userImg)ctx.drawImage(userImg,0,0,400,250);
+  else{const g=ctx.createLinearGradient(0,0,400,250);g.addColorStop(0,'#0284c7');g.addColorStop(1,'#4f46e5');ctx.fillStyle=g;ctx.fillRect(0,0,400,250);ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.fillText('Upload a photo above or type meme text!',200,130)}
+  ctx.filter='none';ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.font='900 22px Impact,sans-serif';ctx.textAlign='center';
+  const top=($('meme-top').value||'').toUpperCase(),bot=($('meme-bot').value||'').toUpperCase();
+  if(top){ctx.strokeText(top,200,32);ctx.fillText(top,200,32)}
+  if(bot){ctx.strokeText(bot,200,236);ctx.fillText(bot,200,236)}
+}
+function downloadPhoto(){const a=document.createElement('a');a.download='prince-photo.png';a.href=$('photo-canvas').toDataURL();a.click();showToast('📸 Photo downloaded!')}
+const FONT_MAPS=[
+  ['Bold',0x1D400,0x1D41A],['Italic',0x1D434,0x1D44E],['Bold Italic',0x1D468,0x1D482],
+  ['Script',0x1D4D0,0x1D4EA],['Fraktur',0x1D56C,0x1D586],['Double',0x1D538,0x1D552],
+  ['Sans Bold',0x1D5D4,0x1D5EE],['Mono',0x1D670,0x1D68A],['Circled',0x24B6,0x24D0],['Fullwidth',0xFF21,0xFF41]
+];
+function mapUnicode(str,U,L){return [...str].map(c=>{const k=c.charCodeAt(0);if(k>=65&&k<=90)return String.fromCodePoint(U+k-65);if(k>=97&&k<=122)return String.fromCodePoint(L+k-97);return c}).join('')}
+function renderFonts(){
+  const txt=$('font-input').value||'Prince Gupta';
+  const decs=[s=>`★彡 ${s} 彡★`,s=>`⚡ ${s} ⚡`,s=>`『 ${s} 』`,s=>`❖ ${s} ❖`,s=>`✿ ${s} ✿`,s=>`♛ ${s} ♛`,s=>`༺ ${s} ༻`,s=>`【 ${s} 】`,s=>`꧁ ${s} ꧂`,s=>s.split('').join(' ')];
+  const out=[...FONT_MAPS.map(([n,u,l])=>[n,mapUnicode(txt,u,l)]),...decs.map((fn,i)=>['Style '+(i+11),fn(txt)])];
+  $('font-list').innerHTML=out.map(([n,v])=>`<div class="font-card" data-sfx="spark" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.v);showToast('✨ Copied!')" data-v="${v.replace(/"/g,'&quot;')}"><span class="font-sample">${v}</span><span class="play-pill">Copy</span></div>`).join('');
+}
+
+/* ===== QUIZ & LIVE NEWS TICKER ===== */
+const NEWS=['⚡ Indian Railways crosses 95%+ Broad Gauge Electrification!','🛰️ ISRO advances Gaganyaan & AI satellite missions!','🧮 Euler Identity e^(iπ)+1=0 links five fundamental constants!','🚆 WAP-7 delivers 6350 HP using 3-phase asynchronous motors!','🏏 Cricket fever: Practice timing & reflexes in Arcade Pro!'];
+let newsI=0;
+const QUIZ_Q=[
+  {c:'Electrical',q:'Unit of Electrical Resistance is:',o:['Volt','Ampere','Ohm','Watt'],a:2},
+  {c:'Railways',q:'What is the horse power of an Indian Railways WAP-7 locomotive?',o:['3500 HP','5000 HP','6350 HP','9000 HP'],a:2},
+  {c:'Math',q:'What is the value of ∫ 2x dx?',o:['x² + C','2x² + C','x + C','2 + C'],a:0},
+  {c:'Electrical',q:'In a transformer, which quantity remains constant?',o:['Voltage','Current','Frequency','Flux leakage'],a:2},
+  {c:'Railways',q:'Standard OHE traction voltage in Indian Railways is:',o:['11 kV DC','25 kV AC','440 V AC','1500 V DC'],a:1},
+  {c:'Electronics',q:'Output of XOR gate is 1 when inputs are:',o:['Both 0','Both 1','Different','Always 1'],a:2},
+  {c:'Math',q:'Value of e^(iπ) + 1 equals:',o:['1','0','-1','π'],a:1},
+  {c:'Cricket',q:'How many legal deliveries make one standard over?',o:['4','5','6','8'],a:2},
+  {c:'Physics',q:'SI unit of Magnetic Flux is:',o:['Tesla','Weber','Henry','Farad'],a:1},
+  {c:'Railways',q:'In "WDG-4D", what does the letter "D" (first) stand for?',o:['Direct','Diesel','Double','Dynamic'],a:1},
+  {c:'Electrical',q:'Ohm’s Law is written as:',o:['V = I / R','V = I × R','P = V / I','R = I × V'],a:1},
+  {c:'Space',q:'ISRO headquarters is located in:',o:['Kolkata','Mumbai','Bengaluru','Hyderabad'],a:2}
+];
+let qIdx=0,qScore=0,qLocked=false;
+function renderQuiz(){
+  const it=QUIZ_Q[qIdx];qLocked=false;
+  $('qz-cat').textContent=it.c;$('qz-prog').textContent=`Q ${qIdx+1}/${QUIZ_Q.length}`;$('qz-score').textContent='Score: '+qScore;
+  $('qz-q').textContent=it.q;
+  $('qz-opts').innerHTML=it.o.map((t,i)=>`<button type="button" class="quiz-opt" data-sfx="none" onclick="ansQuiz(${i},this)">${t}</button>`).join('');
+}
+function ansQuiz(i,btn){
+  if(qLocked)return;qLocked=true;const ok=i===QUIZ_Q[qIdx].a;
+  btn.classList.add(ok?'correct':'wrong');
+  if(!ok)$('qz-opts').children[QUIZ_Q[qIdx].a].classList.add('correct');
+  if(ok){qScore++;$('qz-score').textContent='Score: '+qScore;playSfx('spark')}else playSfx('mech');
+  if(qIdx===QUIZ_Q.length-1){submitScore('quiz',qScore,`${qScore}/${QUIZ_Q.length}`);showToast(`🏆 Quiz Finished: ${qScore}/${QUIZ_Q.length}!`)}
+}
+function nextQuizQ(){qIdx=(qIdx+1)%QUIZ_Q.length;renderQuiz()}
+function resetQuiz(){qIdx=0;qScore=0;renderQuiz()}
+
+/* ===== SMART TOOLS (CALC, RESISTOR, BILL, AGE, TIMER, TODO) ===== */
+let calcExp='';
+function initCalc(){
+  const keys=['C','DEL','%','/','7','8','9','*','4','5','6','-','1','2','3','+','00','0','.','='];
+  $('calc-grid').innerHTML=keys.map(k=>`<button type="button" class="calc-key ${'/*-+%'.includes(k)?'op':k==='='?'eq':''}" data-sfx="math" onclick="pressCalc('${k}')">${k}</button>`).join('');
+}
+function pressCalc(k){
+  if(k==='C'){calcExp='';$('calc-sub').textContent='';$('calc-main').textContent='0';return}
+  if(k==='DEL'){calcExp=calcExp.slice(0,-1);$('calc-main').textContent=calcExp||'0';return}
+  if(k==='='){try{const r=Function('"use strict";return ('+calcExp+')')();$('calc-sub').textContent=calcExp+' =';calcExp=String(Math.round(r*1e8)/1e8);$('calc-main').textContent=calcExp}catch{$('calc-main').textContent='Error';calcExp=''}return}
+  calcExp+=k;$('calc-main').textContent=calcExp;
+}
+const RES_C=[['Black','#111',0,1],['Brown','#7c2d12',1,10],['Red','#dc2626',2,100],['Orange','#ea580c',3,1e3],['Yellow','#eab308',4,1e4],['Green','#16a34a',5,1e5],['Blue','#2563eb',6,1e6],['Violet','#7c3aed',7,1e7],['Grey','#64748b',8,1e8],['White','#f8fafc',9,1e9]];
+function initResistor(){
+  const opts=RES_C.map((c,i)=>`<option value="${i}">${c[0]} (${c[2]})</option>`).join('');
+  $('r-b1').innerHTML=opts;$('r-b2').innerHTML=opts;$('r-b3').innerHTML=RES_C.map((c,i)=>`<option value="${i}">${c[0]} (×10^${c[2]})</option>`).join('');
+  $('r-b1').value=1;$('r-b2').value=0;$('r-b3').value=2;calcResistor();
+}
+function calcResistor(){
+  const a=+$('r-b1').value,b=+$('r-b2').value,m=+$('r-b3').value,tol=$('r-b4').value;
+  $('rb1').style.background=RES_C[a][1];$('rb2').style.background=RES_C[b][1];$('rb3').style.background=RES_C[m][1];
+  $('rb4').style.background=tol==='±5%'?'#eab308':tol==='±10%'?'#cbd5e1':tol==='±1%'?'#7c2d12':'#dc2626';
+  const ohm=(a*10+b)*RES_C[m][3];
+  const txt=ohm>=1e6?(ohm/1e6).toFixed(2)+' MΩ':ohm>=1e3?(ohm/1e3).toFixed(2)+' kΩ':ohm+' Ω';
+  $('res-out').textContent=`${txt} ${tol}`;
+}
+let billItems=lsGet('pg_bill',[{n:'Ceiling Fan',w:75,h:10},{n:'LED Bulb',w:12,h:8}]);
+function addBillItem(){
+  const n=$('b-name').value.trim()||'Device',w=+$('b-watt').value||0,h=+$('b-hrs').value||0;
+  if(!w||!h)return;billItems.push({n,w,h});lsSet('pg_bill',billItems);$('b-name').value='';renderBill();
+}
+function delBillItem(i){billItems.splice(i,1);lsSet('pg_bill',billItems);renderBill()}
+function renderBill(){
+  const rate=+$('b-rate').value||7.5;let u=0;
+  $('bill-list').innerHTML=billItems.map((x,i)=>{const kwh=(x.w*x.h*30)/1000;u+=kwh;return `<div class="bill-item"><span><strong>${x.n}</strong> (${x.w}W × ${x.h}h)</span><span>${kwh.toFixed(1)} u <button type="button" class="sec-btn" style="padding:2px 6px;" onclick="delBillItem(${i})">✕</button></span></div>`}).join('');
+  $('bill-total').innerHTML=`Monthly Energy: <strong>${u.toFixed(2)} kWh (Units)</strong><br>Estimated Bill: <strong style="color:var(--accent)">₹${(u*rate).toFixed(2)}</strong>`;
+}
+function calcAgeLive(){
+  const v=$('dob-input').value;if(!v)return;
+  const dob=new Date(v+'T00:00:00'),now=new Date();if(dob>now)return;
+  let y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
+  if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  const diff=Math.floor((now-dob)/1000),days=Math.floor(diff/86400);
+  $('age-big').textContent=`${y} Years, ${m} Months, ${d} Days`;
+  $('age-sub').textContent=`Live Seconds Alive: ${diff.toLocaleString('en-IN')} s`;
+  $('age-days').textContent=days.toLocaleString('en-IN');$('age-hrs').textContent=Math.floor(diff/3600).toLocaleString('en-IN');
+  $('age-wday').textContent=dob.toLocaleDateString('en-IN',{weekday:'long'});
+  const z=[[120,'Capricorn ♑'],[219,'Aquarius ♒'],[321,'Pisces ♓'],[420,'Aries ♈'],[521,'Taurus ♉'],[621,'Gemini ♊'],[723,'Cancer ♋'],[823,'Leo ♌'],[923,'Virgo ♍'],[1023,'Libra ♎'],[1122,'Scorpio ♏'],[1222,'Sagittarius ♐'],[1232,'Capricorn ♑']];
+  const md=(dob.getMonth()+1)*100+dob.getDate();$('age-zod').textContent=z.find(x=>md<x[0])[1];
+  let nb=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());if(nb<=now)nb.setFullYear(nb.getFullYear()+1);
+  const nd=Math.ceil((nb-now)/86400000);$('bday-cd').textContent=`${nd} Days until turning ${y+1}! 🎂`;
+  $('age-events').innerHTML=`<li><span class="event-yr">10,000 Days:</span> ${new Date(dob.getTime()+10000*864e5).toDateString()}</li><li><span class="event-yr">1 Billion Secs:</span> ${new Date(dob.getTime()+1e12).toDateString()}</li>`;
+}
+let tmSec=300,tmInt=null,tmRingInt=null;
+function fmtTm(s){return [Math.floor(s/3600),Math.floor((s%3600)/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function setCustomTimer(){pauseTimer();tmSec=(+$('tm-h').value||0)*3600+(+$('tm-m').value||0)*60+(+$('tm-s').value||0);$('tm-disp').textContent=fmtTm(tmSec)}
+function testTimerTone(){const t=$('tm-tone').value;if(t==='train')playTrainHorn('long');else if(t==='chime')playSfx('spark');else playSfx('electric')}
+function startTimer(){
+  if(tmInt||tmSec<=0)return;
+  tmInt=setInterval(()=>{tmSec--;$('tm-disp').textContent=fmtTm(tmSec);if(tmSec<=0){pauseTimer();$('tm-disp').classList.add('ringing');$('tm-stop-ring').classList.remove('hidden');testTimerTone();tmRingInt=setInterval(testTimerTone,2200)}},1000);
+}
+function pauseTimer(){clearInterval(tmInt);tmInt=null}
+function resetTimer(){stopTimerRing();setCustomTimer()}
+function stopTimerRing(){clearInterval(tmRingInt);tmRingInt=null;$('tm-disp').classList.remove('ringing');$('tm-stop-ring').classList.add('hidden')}
+
+let todos=lsGet('pg_todos',[{t:'Revise Electrical Machines & Transformers',d:false},{t:'Practice Mathematics & Arduino IoT',d:false}]);
+function addTodo(){const t=$('todo-inp').value.trim();if(!t)return;todos.unshift({t,d:false});lsSet('pg_todos',todos);$('todo-inp').value='';renderTodos()}
+function toggleTodo(i){todos[i].d=!todos[i].d;lsSet('pg_todos',todos);renderTodos()}
+function delTodo(i){todos.splice(i,1);lsSet('pg_todos',todos);renderTodos()}
+function renderTodos(){
+  $('todo-list').innerHTML=todos.map((x,i)=>`<div class="todo-item ${x.d?'done':''}"><span class="todo-txt" style="cursor:pointer;flex:1;" onclick="toggleTodo(${i})">${x.d?'✅':'⬜'} ${x.t}</span><button type="button" class="sec-btn" style="padding:3px 7px;" onclick="delTodo(${i})">✕</button></div>`).join('');
+}
+
+/* ===== STUDY VAULT & GUESTBOOK ===== */
+const FORMULAS=[
+  ['Ohm’s Law','V = I × R   |   P = V × I = I²R'],
+  ['3-Phase AC Power','P = √3 × V_L × I_L × cos(φ)'],
+  ['Transformer EMF Equation','E = 4.44 × f × N × Φ_m'],
+  ['DC Generator EMF','E_g = (Φ Z N P) / (60 A)'],
+  ['Inductive & Capacitive Reactance','X_L = 2πfL   |   X_C = 1 / (2πfC)'],
+  ['Euler’s Identity','e^(iπ) + 1 = 0'],
+  ['Gaussian Integral','∫(-∞ to ∞) e^(-x²) dx = √π']
+];
+const SYMS=[['Ω','Ohm'],['μ','Micro'],['π','Pi'],['θ','Theta'],['φ','Phi'],['Δ','Delta'],['Σ','Sigma'],['∫','Integral'],['√','Root'],['∞','Infinity'],['±','PlusMinus'],['≈','Approx']];
+const CHEMS=[[1,'H','Hydrogen'],[2,'He','Helium'],[6,'C','Carbon'],[7,'N','Nitrogen'],[8,'O','Oxygen'],[11,'Na','Sodium'],[13,'Al','Aluminium'],[14,'Si','Silicon'],[26,'Fe','Iron'],[29,'Cu','Copper'],[30,'Zn','Zinc'],[47,'Ag','Silver'],[74,'W','Tungsten'],[79,'Au','Gold']];
+function initStudy(){
+  $('formula-list').innerHTML=FORMULAS.map(([t,e])=>`<div class="formula-card"><div class="formula-title">${t}</div><div class="formula-eq">${e}</div></div>`).join('');
+  $('sym-grid').innerHTML=SYMS.map(([c,n])=>`<button type="button" class="sym-card" data-sfx="math" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c}');showToast('Copied ${c}')"><span class="sym-char">${c}</span><span class="sym-name">${n}</span></button>`).join('');
+  renderChem();
+}
+function renderChem(){
+  const q=($('chem-search').value||'').toLowerCase();
+  $('chem-list').innerHTML=CHEMS.filter(x=>String(x[0]).includes(q)||x[1].toLowerCase().includes(q)||x[2].toLowerCase().includes(q)).map(x=>`<div class="chem-card"><div class="chem-top"><span>#${x[0]}</span><span>Element</span></div><div class="chem-sym">${x[1]}</div><div class="chem-name">${x[2]}</div></div>`).join('');
+}
+let gbook=lsGet('pg_gbook',[{n:'Prince Gupta',m:'Welcome to my Super-App Hub! Explore games, railway cab & labs ⚡',t:'Pinned'}]);
+function addGuestbook(e){
+  e.preventDefault();const n=$('gb-name').value.trim(),m=$('gb-msg').value.trim();
+  gbook.unshift({n,m,t:new Date().toLocaleDateString('en-IN')});lsSet('pg_gbook',gbook);e.target.reset();renderGuestbook();showToast('📝 Posted to Guestbook!');
+}
+function renderGuestbook(){$('gb-list').innerHTML=gbook.map(x=>`<div class="gb-card"><div class="gb-top"><span class="gb-name">${x.n}</span><span class="gb-time">${x.t}</span></div><div class="gb-msg">${x.m}</div></div>`).join('')}
+
+/* ===== AI CHATBOT & HACKER TERMINAL ===== */
+function toggleBot(){$('bot-panel').classList.toggle('open')}
+function botAsk(t){$('bot-inp').value=t;sendBot({preventDefault(){}})}
+function sendBot(e){
+  e.preventDefault();const inp=$('bot-inp'),q=inp.value.trim();if(!q)return;inp.value='';
+  const box=$('bot-msgs');box.innerHTML+=`<div class="b-msg usr">${q}</div>`;
+  const l=q.toLowerCase();let rep='Try saying "open games", "open train", "play horn", "ohm law", or "who is Prince"!';
+  if(l.includes('who')||l.includes('prince'))rep='Prince Gupta is a Diploma Electrical Engineering student at Behala Govt Polytechnic who loves Indian Railways, Math, Cricket & AI!';
+  else if(l.includes('train')||l.includes('rail')){openPage('rail');rep='🚆 Opened Railway Cab Simulator! Try the WAP-7 horn!'}
+  else if(l.includes('cricket')){openPage('games');rep='🏏 Opened Hand Cricket in Retro Arcade Pro!'}
+  else if(l.includes('snake')){openPage('games');switchSubTab('games','g-snake');snakeStart();rep='🐍 Snake game started!'}
+  else if(l.includes('horn')){playTrainHorn('long');rep='📯 Blasting realistic WAP-7 Air Horn!'}
+  else if(l.includes('ohm'))rep='⚡ Ohm’s Law: V = I × R, and Power P = V × I = I²R.';
+  else if(l.includes('lab')||l.includes('gate')){openPage('lab');rep='⚡ Opened Electronics & CRO Lab!'}
+  setTimeout(()=>{box.innerHTML+=`<div class="b-msg ai">${rep}</div>`;box.scrollTop=box.scrollHeight},220);
+}
+let matInt=null;
+function toggleTerminal(open){
+  $('term-overlay').classList.toggle('open',open);
+  if(open){$('term-inp').focus();startMatrix()}else clearInterval(matInt);
+}
+function startMatrix(){
+  clearInterval(matInt);const cv=$('matrix-bg'),ctx=cv.getContext('2d');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  const cols=Math.floor(cv.width/16),drops=Array(cols).fill(1);
+  matInt=setInterval(()=>{
+    ctx.fillStyle='rgba(2,6,2,.08)';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#22c55e';ctx.font='14px monospace';
+    drops.forEach((y,i)=>{ctx.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*16,y*16);if(y*16>cv.height&&Math.random()>.975)drops[i]=0;drops[i]++});
+  },55);
+}
+function runTermCmd(e){
+  e.preventDefault();const inp=$('term-inp'),cmd=inp.value.trim(),l=cmd.toLowerCase(),out=$('term-out');inp.value='';
+  let r='';
+  if(l==='help')r='Commands: whoami | horn | cricket | goto <home|games|lab|rail|tools|study> | clear | exit';
+  else if(l==='whoami')r='prince_gupta :: Electrical Engineering | Railways | Math | AI/IoT';
+  else if(l==='horn'){playTrainHorn('crossing');r='[AUDIO] Playing Indian Railways Crossing Horn...'}
+  else if(l==='cricket'){toggleTerminal(false);openPage('games');r='Launching Cricket...'}
+  else if(l.startsWith('goto ')){const p=l.slice(5).trim();toggleTerminal(false);openPage(p);r='Navigating to '+p}
+  else if(l==='clear'){out.textContent='';return}
+  else if(l==='exit'){toggleTerminal(false);return}
+  else r='Command not found: '+cmd+' (type help)';
+  out.textContent+=`\n$ ${cmd}\n${r}`;out.scrollTop=out.scrollHeight;
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')toggleTerminal(false)});
+
+/* ===== MASTER ANIMATION LOOP (PROFILE CANVASES, CRO & RAILWAY CAB) ===== */
+let masterT=0;
+function masterLoop(){
+  masterT+=0.025;
+  // 1. Active profile page canvas
+  if(activeScenes[currentPage]&&$('canvas-'+currentPage)){
+    const cv=$('canvas-'+currentPage);drawSceneFrame(cv.getContext('2d'),cv.width,cv.height,activeScenes[currentPage],masterT);
+  }
+  // 2. CRO Oscilloscope
+  if(currentPage==='lab'&&$('l-cro').classList.contains('active')){
+    const cv=$('cro-canvas'),ctx=cv.getContext('2d'),f=+$('cro-freq').value,a=+$('cro-amp').value;
+    ctx.fillStyle='#030b08';ctx.fillRect(0,0,400,190);
+    ctx.strokeStyle='rgba(34,197,94,.18)';ctx.lineWidth=1;
+    for(let x=0;x<400;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,190);ctx.stroke()}
+    for(let y=0;y<190;y+=38){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(400,y);ctx.stroke()}
+    ctx.strokeStyle='#22c55e';ctx.lineWidth=2.5;ctx.beginPath();
+    const ph=croHold?0:masterT*4;
+    for(let x=0;x<=400;x+=2){
+      const th=(x/400)*f*6.28318-ph;
+      const v=croWave==='sine'?Math.sin(th):croWave==='square'?(Math.sin(th)>=0?1:-1):croWave==='triangle'?(2/Math.PI)*Math.asin(Math.sin(th)):((th/Math.PI)%2+2)%2-1;
+      const y=95-v*a;x?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.stroke();
+  }
+  // 3. Railway Cab Simulator
+  if(currentPage==='rail'&&$('r-cab').classList.contains('active')){
+    const target=cabSig==='RED'?0:cabNotchVal*(cabLocoType==='WAP-7'?14:11);
+    cabSpeed+=(target-cabSpeed)*0.03;
+    $('cab-spd').textContent=Math.round(cabSpeed)+' km/h';
+    if(cabSpeed>6){cabTrackPhase+=cabSpeed*0.008;if(cabTrackPhase>=6){cabTrackPhase=0;playRailClack()}}
+    const cv=$('cab-canvas'),ctx=cv.getContext('2d');
+    ctx.fillStyle='#070e1c';ctx.fillRect(0,0,400,195);
+    ctx.fillStyle='#1e293b';ctx.fillRect(0,105,400,90);
+    // Perspective rails & sleepers
+    ctx.strokeStyle='#94a3b8';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(190,105);ctx.lineTo(70,195);ctx.moveTo(210,105);ctx.lineTo(330,195);ctx.stroke();
+    for(let i=0;i<7;i++){
+      const z=((i/7)+(masterT*cabSpeed*0.012)%1)%1,y=105+z*z*90,hw=14+z*z*125;
+      ctx.strokeStyle='#475569';ctx.lineWidth=2+z*3;ctx.beginPath();ctx.moveTo(200-hw,y);ctx.lineTo(200+hw,y);ctx.stroke();
+    }
+    // Signal lamp
+    const sc=cabSig==='GREEN'?'#22c55e':cabSig==='YELLOW'?'#facc15':'#ef4444';
+    ctx.fillStyle='#334155';ctx.fillRect(326,42,16,44);ctx.fillStyle=sc;ctx.shadowColor=sc;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(334,56,6,0,6.28);ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='#38bdf8';ctx.font='bold 12px monospace';ctx.fillText(`${cabLocoType} CAB • ${Math.round(cabSpeed)} KM/H`,12,20);
+  }
+  requestAnimationFrame(masterLoop);
+}
+
+/* ===== INIT EVERYTHING ===== */
+buildHomeGrids();renderLikes();syncPlayerInputs();initWeather();updateClock();tickTyping();
+initHc();g2Init();tttReset();resetTypingTest();initPiano();initNeon();renderGate();
+initLocoSpecs();renderQuiz();initCalc();initResistor();renderBill();calcAgeLive();renderTodos();initStudy();renderGuestbook();
+$('sfx-btn').textContent=sfxEnabled?'🔊':'🔇';
+setInterval(updateClock,1000);
+setInterval(()=>{if(currentPage==='tools'&&$('t-age').classList.contains('active'))calcAgeLive()},1000);
+setInterval(()=>{newsI=(newsI+1)%NEWS.length;$('news-text').textContent=NEWS[newsI];$('news-idx').textContent=`${newsI+1}/${NEWS.length}`},4500);
+$('news-text').textContent=NEWS[0];
+masterLoop();
+</script>
 </body>
 </html>
