@@ -6371,5 +6371,1734 @@ if (urlRoom.length >= 4) {
   });
 })();
 </script>
+  <style id="v16-master-fix">
+  html,body{width:100%!important;overflow-x:hidden!important}
+  .wrapper,
+  body.app-mode .wrapper{
+    padding:0 0 76px 0!important;
+    margin:0!important;
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-height:100vh!important;
+  }
+  .shell,
+  body.app-mode .shell{
+    width:100%!important;
+    max-width:100%!important;
+    min-height:100vh!important;
+    margin:0!important;
+    border:none!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    padding:0 0 76px 0!important;
+    background:var(--bg)!important;
+  }
+  .top-bar{
+    position:sticky!important;
+    top:0!important;
+    z-index:430!important;
+    width:100%!important;
+    margin:0!important;
+    padding:10px clamp(12px,2.4vw,28px)!important;
+    background:var(--card)!important;
+    border-bottom:1px solid var(--border)!important;
+  }
+  .subbar{
+    top:52px!important;
+    width:100%!important;
+    padding:9px clamp(12px,2.4vw,28px)!important;
+  }
+  .clock-bar,
+  .global-search{
+    margin:10px clamp(12px,2.4vw,28px) 10px!important;
+  }
+  .page-view.active{
+    width:100%!important;
+    max-width:100%!important;
+    padding:6px clamp(12px,2.4vw,28px) 16px!important;
+  }
+  body.app-mode .page-view.active{
+    padding:0!important;
+  }
+  body.app-mode .page-view.active > .card-box{
+    width:100%!important;
+    max-width:100%!important;
+    border:none!important;
+    border-radius:0!important;
+    padding:16px clamp(12px,2.8vw,34px) 26px!important;
+    background:var(--bg)!important;
+  }
+  body.app-mode .page-head,
+  body.app-mode .sub-tabs,
+  body.app-mode .status-bar,
+  body.app-mode .sub-panel.active,
+  body.app-mode .card-box > *{
+    max-width:100%!important;
+  }
+  .footer{
+    margin:18px clamp(12px,2.4vw,28px) 0!important;
+  }
+  @media (min-width:768px){
+    .zone-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:12px!important}
+    .nav-grid{grid-template-columns:repeat(6,1fr)!important;gap:10px!important}
+    .hub-pager{max-width:680px!important;margin:18px auto 0!important}
+  }
+  @media (min-width:1024px){
+    .zone-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:13px!important}
+  }
+
+  .v16-calc-wrap{width:100%;max-width:560px;margin:0 auto}
+  .v16-calc-wrap.expanded{max-width:860px}
+  .v16-calc-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .v16-calc-bar-left{display:flex;gap:6px;flex-wrap:wrap}
+  .v16-chip{padding:6px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--card);color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer}
+  .v16-chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .v16-calc-hist{display:none;max-height:140px;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:7px;margin-bottom:8px}
+  .v16-calc-hist.open{display:block}
+  .v16-hist-row{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:7px;font-size:12px;cursor:pointer;font-family:'JetBrains Mono',monospace}
+  .v16-hist-row:hover{background:var(--box)}
+  .v16-sci-panel{display:none;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+  .v16-calc-wrap.expanded .v16-sci-panel{display:grid}
+  .v16-skey{padding:10px 4px;border-radius:9px;border:1px solid var(--border-strong);background:var(--box);color:var(--accent-text);font-size:12.5px;font-weight:700;cursor:pointer}
+  .v16-skey:active{transform:scale(.95)}
+  .v16-basic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .v16-bkey{padding:14px 6px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);color:var(--text);font-size:16px;font-weight:700;cursor:pointer}
+  .v16-bkey.op{background:var(--accent-soft);color:var(--accent-text)}
+  .v16-bkey.eq{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .v16-bkey.clr{color:var(--err)}
+  @media (min-width:768px){
+    .v16-calc-wrap.expanded .v16-calc-body{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:start}
+    .v16-calc-wrap.expanded .v16-sci-panel{margin-bottom:0}
+  }
+
+  .v16-dob-row{display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;align-items:end;margin-bottom:10px}
+  @media (max-width:460px){.v16-dob-row{grid-template-columns:1fr 1fr}.v16-dob-row button{grid-column:span 2}}
+  .v16-age-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+  @media (max-width:420px){.v16-age-stats{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:900px){.v16-age-stats{grid-template-columns:repeat(6,1fr)}}
+
+  .v16-mode-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .v16-mode-btn{padding:11px 10px;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--card);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+  .v16-mode-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .v16-ready-box{background:rgba(22,163,74,.14);border:1.5px solid #16a34a;border-radius:12px;padding:14px;text-align:center;margin-bottom:10px}
+  .v16-start-big{width:100%;max-width:340px;padding:13px 16px;border-radius:10px;border:none;background:#16a34a;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:9px}
+  .v16-start-big:active{transform:scale(.97)}
+  .v16-bot-stage{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px;margin-top:10px}
+</style>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+  onSnapshot, runTransaction, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAAPPswz9jJmgMHOLN3ys9A8YZycvZ64zk",
+  authDomain: "prince-hub-b0990.firebaseapp.com",
+  projectId: "prince-hub-b0990",
+  storageBucket: "prince-hub-b0990.firebasestorage.app",
+  messagingSenderId: "482894366568",
+  appId: "1:482894366568:web:2b7e315aecbf5dd144b8dd"
+};
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $id = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const isBn = () => !!($id('lang-bn') && $id('lang-bn').checked);
+const toast = m => { if (typeof window.showToast === 'function') window.showToast(m); };
+const pad2 = n => String(n).padStart(2, '0');
+let curUser = null;
+
+/* ===== 1. FIX STRICT SINGLE-LANGUAGE TITLE (STOPS "Cloud Arenaক্লাউড অ্যারেনা") ===== */
+function getCleanHeadingText(el) {
+  if (!el) return '';
+  const pick = el.querySelector(isBn() ? '.bn' : '.en');
+  if (pick) return pick.textContent.trim();
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll(isBn() ? '.en' : '.bn').forEach(x => x.remove());
+  return clone.textContent.trim();
+}
+function fixSubbarTitle(pageId) {
+  const pid = pageId || (typeof window.currentPage === 'string' ? window.currentPage : 'home');
+  const h2 = document.querySelector(`#view-${pid} .page-head h2`);
+  if ($id('app-sub-title')) $id('app-sub-title').textContent = h2 ? getCleanHeadingText(h2) : pid;
+  if ($id('app-back-btn')) $id('app-back-btn').textContent = isBn() ? '← ফিরে যান' : '← Back';
+  if ($id('app-sub-lb')) $id('app-sub-lb').textContent = isBn() ? 'লিডারবোর্ড' : 'Leaderboard';
+}
+if (typeof window.openPage === 'function') {
+  const _origOpen = window.openPage;
+  window.openPage = function(id) {
+    _origOpen(id);
+    fixSubbarTitle(id);
+    if (id === 'compass') { enhanceCompassControls(); window.drawCompassDial?.(compDegSmooth); }
+    if (id === 'level') { autoEnableLevel(); }
+    if (id === 'cloud') { mountV16ArenaUI(); }
+    if (id === 'tools') { mountV16Calc(); mountV16AgeTime(); window.calcAgeLive?.(false); }
+  };
+}
+if (typeof window.updateLanguage === 'function') {
+  const _origLang = window.updateLanguage;
+  window.updateLanguage = function() {
+    _origLang();
+    fixSubbarTitle();
+    mountV16ArenaUI();
+    window.calcAgeLive?.(true);
+  };
+}
+fixSubbarTitle();
+
+/* ===== 2. FIREBASE REAL-TIME LIKE COUNTER (site_stats/likes) ===== */
+let fbLikes = 0;
+let myLiked = false;
+try {
+  fbLikes = JSON.parse(localStorage.getItem('pg_global_likes') || '0') || 0;
+  myLiked = JSON.parse(localStorage.getItem('pg_my_liked') || 'false') === true;
+} catch {}
+let likeLock = false;
+
+function paintLikes() {
+  if ($id('like-count')) $id('like-count').textContent = fbLikes;
+  if ($id('total-likes')) $id('total-likes').textContent = fbLikes;
+  $id('like-btn')?.classList.toggle('liked', myLiked);
+}
+paintLikes();
+
+const likeDocRef = doc(db, 'site_stats', 'likes');
+onSnapshot(likeDocRef, snap => {
+  if (snap.exists()) {
+    const c = Number(snap.data().count);
+    if (isFinite(c) && c >= 0) {
+      fbLikes = c;
+      try { localStorage.setItem('pg_global_likes', JSON.stringify(fbLikes)); } catch {}
+      paintLikes();
+    }
+  }
+}, () => {});
+
+window.addLike = async function() {
+  if (likeLock) return;
+  likeLock = true;
+  const want = !myLiked;
+  const delta = want ? 1 : -1;
+  myLiked = want;
+  fbLikes = Math.max(0, fbLikes + delta);
+  try {
+    localStorage.setItem('pg_my_liked', JSON.stringify(myLiked));
+    localStorage.setItem('pg_global_likes', JSON.stringify(fbLikes));
+  } catch {}
+  paintLikes();
+  toast(want ? (isBn() ? 'লাইক সেভ হয়েছে' : 'Thanks for liking!') : (isBn() ? 'লাইক সরানো হয়েছে' : 'Like removed'));
+
+  try {
+    await runTransaction(db, async tx => {
+      const snap = await tx.get(likeDocRef);
+      const cur = snap.exists() ? (Number(snap.data().count) || 0) : 0;
+      const next = Math.max(0, cur + delta);
+      tx.set(likeDocRef, { count: next, updatedAt: serverTimestamp() }, { merge: true });
+    });
+  } catch {
+    try {
+      const ep = want ? '/up' : '/down';
+      const r = await fetch('https://api.counterapi.dev/v1/princegupta999-my-website/likes' + ep);
+      if (r.ok) {
+        const d = await r.json();
+        if (typeof d.count === 'number') {
+          fbLikes = Math.max(0, d.count);
+          try { localStorage.setItem('pg_global_likes', JSON.stringify(fbLikes)); } catch {}
+          paintLikes();
+        }
+      }
+    } catch {}
+  } finally {
+    likeLock = false;
+  }
+};
+
+/* ===== 3. EXACT AGE CALCULATOR WITH BIRTH TIME (HH:MM:SS) + LIVE BODY STATS ===== */
+function mountV16AgeTime() {
+  const dob = $id('dob-input');
+  if (!dob || $id('dob-time')) return;
+  const oldRow = dob.closest('.btn-row');
+  if (!oldRow) return;
+  const oldLbl = oldRow.previousElementSibling;
+  if (oldLbl && oldLbl.classList.contains('tool-label')) oldLbl.style.display = 'none';
+
+  const savedTime = (() => { try { return localStorage.getItem('pg_dob_time') || '00:00:00'; } catch { return '00:00:00'; } })();
+  const wrap = document.createElement('div');
+  wrap.className = 'v16-dob-row';
+  wrap.innerHTML = `
+    <div><label class="tool-label"><span class="en">Birth Date</span><span class="bn">জন্মতারিখ</span></label></div>
+    <div><label class="tool-label"><span class="en">Birth Time (Exact)</span><span class="bn">জন্মসময় (সঠিক)</span></label>
+      <input type="time" id="dob-time" class="field-input" step="1" value="${esc(savedTime)}">
+    </div>
+    <button type="button" class="primary-btn" style="height:40px;padding:0 16px" onclick="calcAgeLive(true)"><span class="en">Calculate</span><span class="bn">হিসাব</span></button>
+  `;
+  oldRow.replaceWith(wrap);
+  wrap.children[0].appendChild(dob);
+  const tInp = $id('dob-time');
+  tInp.addEventListener('change', () => {
+    try { localStorage.setItem('pg_dob_time', tInp.value || '00:00:00'); } catch {}
+    window.calcAgeLive(true);
+  });
+}
+
+const WORLD_EVENTS = [
+  [1969, 'Apollo 11 landed the first humans on the Moon', 'অ্যাপোলো ১১ প্রথম মানুষকে চাঁদে নামিয়েছিল'],
+  [1983, 'India won its first Cricket World Cup', 'ভারত প্রথম ক্রিকেট বিশ্বকাপ জিতেছিল'],
+  [1989, 'World Wide Web was invented by Tim Berners-Lee', 'World Wide Web আবিষ্কৃত হয়েছিল'],
+  [1998, 'Google was founded in California', 'Google প্রতিষ্ঠিত হয়েছিল'],
+  [2001, 'Wikipedia launched online', 'উইকিপিডিয়া চালু হয়েছিল'],
+  [2004, 'Facebook launched globally', 'Facebook চালু হয়েছিল'],
+  [2005, 'YouTube launched its first video', 'YouTube চালু হয়েছিল'],
+  [2007, 'First iPhone unveiled & India won T20 World Cup', 'প্রথম iPhone লঞ্চ ও ভারত T20 বিশ্বকাপ জিতেছিল'],
+  [2008, 'ISRO Chandrayaan-1 discovered water on the Moon', 'ISRO-র চন্দ্রযান-১ চাঁদে জলের সন্ধান দিয়েছিল'],
+  [2009, 'WhatsApp released for mobile messaging', 'WhatsApp চালু হয়েছিল'],
+  [2010, 'Instagram launched worldwide', 'Instagram লঞ্চ হয়েছিল'],
+  [2011, 'India won the ODI Cricket World Cup', 'ভারত ODI ক্রিকেট বিশ্বকাপ জিতেছিল'],
+  [2014, 'ISRO Mangalyaan reached Mars orbit', 'ISRO-র মঙ্গলযান মঙ্গলের কক্ষপথে পৌঁছেছিল'],
+  [2016, 'UPI & 4G revolution transformed digital India', 'ভারতে UPI ও 4G ডিজিটাল বিপ্লব শুরু হয়েছিল'],
+  [2019, 'First real Black Hole image was captured', 'প্রথমবার ব্ল্যাক হোলের আসল ছবি তোলা হয়েছিল'],
+  [2020, 'Global shift to online study & digital work', 'অনলাইন পড়াশোনা ও ডিজিটাল কাজের যুগ শুরু'],
+  [2022, 'James Webb Telescope deep-space images & AI boom', 'জেমস ওয়েব টেলিস্কোপ ও আধুনিক AI-এর যুগ'],
+  [2023, 'ISRO Chandrayaan-3 landed near lunar south pole', 'ISRO-র চন্দ্রযান-৩ চাঁদের দক্ষিণ মেরুতে অবতরণ করেছিল'],
+  [2024, 'India won the ICC T20 World Cup unbeaten', 'ভারত অপরাজিত থেকে ICC T20 বিশ্বকাপ জিতেছিল'],
+  [2025, 'Rapid global growth in AI, 5G & solar power', 'AI, 5G ও সোলার এনার্জিতে বিশ্বজুড়ে অগ্রগতি'],
+  [2026, 'Next-gen space missions & smart web era', 'নতুন মহাকাশ মিশন ও স্মার্ট ওয়েব অ্যাপের যুগ']
+];
+
+let lastV16AgeSig = '';
+window.calcAgeLive = function(force = false) {
+  mountV16AgeTime();
+  const dVal = $id('dob-input')?.value;
+  if (!dVal) return;
+  let tVal = ($id('dob-time')?.value || '00:00:00').trim();
+  if (tVal.length === 5) tVal += ':00';
+  const dob = new Date(`${dVal}T${tVal}`);
+  const now = new Date();
+  if (isNaN(dob.getTime()) || dob > now) return;
+  const bn = isBn();
+
+  /* Exact Calendar Years, Months, Days, Hours, Minutes, Seconds */
+  let years = now.getFullYear() - dob.getFullYear();
+  let months = now.getMonth() - dob.getMonth();
+  let days = now.getDate() - dob.getDate();
+  let hrs = now.getHours() - dob.getHours();
+  let mins = now.getMinutes() - dob.getMinutes();
+  let secs = now.getSeconds() - dob.getSeconds();
+
+  if (secs < 0) { secs += 60; mins--; }
+  if (mins < 0) { mins += 60; hrs--; }
+  if (hrs < 0) { hrs += 24; days--; }
+  if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if (months < 0) { years--; months += 12; }
+
+  const totalSec = Math.max(0, Math.floor((now - dob) / 1000));
+  const totalMin = Math.floor(totalSec / 60);
+  const totalHrs = Math.floor(totalSec / 3600);
+  const totalDays = Math.floor(totalSec / 86400);
+  const totalWeeks = Math.floor(totalDays / 7);
+  const totalMonths = years * 12 + months;
+
+  if ($id('age-big')) {
+    $id('age-big').textContent = bn
+      ? `${years} বছর, ${months} মাস, ${days} দিন`
+      : `${years} Years, ${months} Months, ${days} Days`;
+  }
+  if ($id('age-sub')) {
+    $id('age-sub').textContent = bn
+      ? `সঠিক সময়: ${pad2(hrs)} ঘণ্টা ${pad2(mins)} মিনিট ${pad2(secs)} সেকেন্ড (জন্মসময় ${tVal} থেকে)`
+      : `Exact Time: ${pad2(hrs)}h ${pad2(mins)}m ${pad2(secs)}s (since ${tVal})`;
+  }
+  if ($id('age-days')) $id('age-days').textContent = totalDays.toLocaleString('en-IN');
+  if ($id('age-hrs')) $id('age-hrs').textContent = totalHrs.toLocaleString('en-IN');
+  if ($id('age-wday')) $id('age-wday').textContent = dob.toLocaleDateString(bn ? 'bn-IN' : 'en-IN', { weekday: 'long' });
+
+  const z = [[120,'Capricorn'],[219,'Aquarius'],[321,'Pisces'],[420,'Aries'],[521,'Taurus'],[621,'Gemini'],[723,'Cancer'],[823,'Leo'],[923,'Virgo'],[1023,'Libra'],[1122,'Scorpio'],[1222,'Sagittarius'],[1232,'Capricorn']];
+  if ($id('age-zod')) $id('age-zod').textContent = z.find(x => ((dob.getMonth() + 1) * 100 + dob.getDate()) < x[0])[1];
+
+  /* Next Birthday Exact Countdown */
+  let nb = new Date(now.getFullYear(), dob.getMonth(), dob.getDate(), dob.getHours(), dob.getMinutes(), dob.getSeconds());
+  if (nb <= now) nb.setFullYear(nb.getFullYear() + 1);
+  const nbS = Math.max(0, Math.floor((nb - now) / 1000));
+  if ($id('bday-cd')) {
+    $id('bday-cd').textContent = bn
+      ? `${Math.floor(nbS / 86400)} দিন ${pad2(Math.floor((nbS % 86400) / 3600))} ঘ. ${pad2(Math.floor((nbS % 3600) / 60))} মি. ${pad2(nbS % 60)} সে. (${years + 1}তম জন্মদিন)`
+      : `${Math.floor(nbS / 86400)}d ${pad2(Math.floor((nbS % 86400) / 3600))}h ${pad2(Math.floor((nbS % 3600) / 60))}m ${pad2(nbS % 60)}s until turning ${years + 1}`;
+  }
+
+  /* Live Biological & Exact Counters (Updates every second!) */
+  const heartbeats = Math.floor(totalSec * 1.2);     /* 72 bpm = 1.2/sec */
+  const breaths = Math.floor(totalSec * (16 / 60));  /* 16 breaths/min */
+  const blinks = Math.floor(totalSec * (15 / 60));   /* 15 blinks/min */
+  const sleepHrs = Math.floor(totalDays * 8);
+  const sunKm = Math.floor((totalSec / 31557600) * 940000000);
+  const statsEl = $id('age-life-stats');
+  if (statsEl) {
+    statsEl.className = 'v16-age-stats';
+    statsEl.innerHTML = `
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'মোট সেকেন্ড' : 'Total Seconds'}</span><span class="age-tile-val mono">${totalSec.toLocaleString('en-IN')}</span></div>
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'মোট মিনিট' : 'Total Minutes'}</span><span class="age-tile-val mono">${totalMin.toLocaleString('en-IN')}</span></div>
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'মোট সপ্তাহ' : 'Total Weeks'}</span><span class="age-tile-val mono">${totalWeeks.toLocaleString('en-IN')}</span></div>
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'মোট মাস' : 'Total Months'}</span><span class="age-tile-val mono">${totalMonths.toLocaleString('en-IN')}</span></div>
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'মোট হার্টবিট' : 'Heartbeats'}</span><span class="age-tile-val mono">${heartbeats.toLocaleString('en-IN')}</span></div>
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'মোট শ্বাস নিয়েছ' : 'Breaths Taken'}</span><span class="age-tile-val mono">${breaths.toLocaleString('en-IN')}</span></div>
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'চোখের পলক' : 'Eye Blinks'}</span><span class="age-tile-val mono">${(blinks / 1e6).toFixed(2)}M</span></div>
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'ঘুমের ঘণ্টা (~)' : 'Hours Slept'}</span><span class="age-tile-val mono">${sleepHrs.toLocaleString('en-IN')}h</span></div>
+      <div class="age-tile"><span class="age-tile-lbl">${bn ? 'সূর্যের চারপাশে' : 'Around Sun'}</span><span class="age-tile-val mono">${(sunKm / 1e9).toFixed(2)}B km</span></div>`;
+  }
+
+  const sig = `${dVal}|${tVal}|${bn ? 'bn' : 'en'}`;
+  if (!force && sig === lastV16AgeSig) return;
+  lastV16AgeSig = sig;
+  const byr = dob.getFullYear();
+  const ms = [
+    [bn ? '৫,০০০ দিন' : '5,000 Days', new Date(dob.getTime() + 5000 * 864e5)],
+    [bn ? '১০,০০০ দিন' : '10,000 Days', new Date(dob.getTime() + 10000 * 864e5)],
+    [bn ? '৫০ কোটি সেকেন্ড' : '500M Seconds', new Date(dob.getTime() + 5e11)],
+    [bn ? '১০০ কোটি সেকেন্ড' : '1 Billion Secs', new Date(dob.getTime() + 1e12)]
+  ];
+  if ($id('age-events')) {
+    $id('age-events').innerHTML = ms.map(([lbl, dt]) => `<li><span class="otd-badge">${lbl}</span>${dt.toLocaleDateString(bn ? 'bn-IN' : 'en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}<span class="age-pill">${dt <= now ? (bn ? 'সম্পন্ন' : 'Passed') : (bn ? 'আসছে' : 'Upcoming')}</span></li>`).join('');
+  }
+  if ($id('since-title')) $id('since-title').textContent = bn ? `তোমার জন্মের পর থেকে বিশ্বে যা ঘটেছে (${byr} – 2026)` : `Major World Events Since You Were Born (${byr} – 2026)`;
+  if ($id('since-list')) {
+    $id('since-list').innerHTML = WORLD_EVENTS.filter(([yr]) => yr >= byr).reverse().map(([yr, en, bnt]) =>
+      `<li><span class="otd-badge">${yr}</span>${esc(bn ? bnt : en)}<span class="age-pill">${yr === byr ? (bn ? 'জন্মসাল' : 'Birth Year') : (bn ? `বয়স ${yr - byr}` : `Age ${yr - byr}`)}</span></li>`
+    ).join('');
+  }
+  if (typeof window.loadOnThisDay === 'function') window.loadOnThisDay(dob.getMonth() + 1, dob.getDate());
+};
+
+/* ===== 4. FULL EXPANDABLE SCIENTIFIC CALCULATOR (DEG/RAD + 2nd INV + HISTORY) ===== */
+let scExp = '', scAns = 0, scDeg = true, scInv = false, scExpanded = false, scHist = [];
+try { scHist = JSON.parse(localStorage.getItem('pg_calc_hist') || '[]') || []; } catch {}
+
+function factorial(n) {
+  if (n < 0 || !Number.isInteger(n) || n > 170) throw new Error('Domain');
+  let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
+}
+
+function evalProScientific(raw) {
+  let s = String(raw || '').trim()
+    .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+    .replace(/π/g, 'pi').replace(/ANS/g, `(${scAns})`)
+    .replace(/mod/g, '%');
+  /* Convert factorials like 5! or (3+2)! */
+  s = s.replace(/(\d+(?:\.\d+)?|\([^()]+\))!/g, 'fact($1)');
+  /* Convert percentage */
+  s = s.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+  /* Implicit multiplication */
+  s = s.replace(/(\d|\)|pi|e)(asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|log|ln|sqrt|cbrt|abs|exp|fact|\()/g, '$1*$2');
+  s = s.replace(/(\))(\d|pi|e)/g, '$1*$2');
+  const op = (s.match(/\(/g) || []).length, cl = (s.match(/\)/g) || []).length;
+  if (op > cl) s += ')'.repeat(op - cl);
+  const js = s.replace(/\^/g, '**');
+  const chk = js.replace(/\b(asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|log|ln|sqrt|cbrt|abs|exp|fact|pi|e)\b/g, '');
+  if (/[^0-9+\-*/()%.,\s]/.test(chk)) throw new Error('Syntax');
+  const d = scDeg ? Math.PI / 180 : 1, inv = scDeg ? 180 / Math.PI : 1;
+  const fn = new Function(
+    'sin','cos','tan','asin','acos','atan','sinh','cosh','tanh','log','ln','sqrt','cbrt','abs','exp','fact','pi','e',
+    'return (' + js + ');'
+  );
+  const val = fn(
+    v => Math.sin(v * d), v => Math.cos(v * d), v => Math.tan(v * d),
+    v => Math.asin(v) * inv, v => Math.acos(v) * inv, v => Math.atan(v) * inv,
+    Math.sinh, Math.cosh, Math.tanh, Math.log10, Math.log, Math.sqrt, Math.cbrt,
+    Math.abs, Math.exp, factorial, Math.PI, Math.E
+  );
+  if (typeof val !== 'number' || !isFinite(val)) throw new Error('Math Error');
+  return Math.round(val * 1e10) / 1e10;
+}
+
+function renderSciKeys() {
+  const panel = $id('v16-sci-panel'); if (!panel) return;
+  const keys = scInv ? [
+    ['asin(', 'sin⁻¹'], ['acos(', 'cos⁻¹'], ['atan(', 'tan⁻¹'], ['sinh(', 'sinh'], ['cosh(', 'cosh'],
+    ['tanh(', 'tanh'], ['10^(', '10ˣ'], ['exp(', 'eˣ'], ['sqrt(', '√x'], ['cbrt(', '∛x'],
+    ['^(1/', 'ʸ√x'], ['1/(', '1/x'], ['abs(', '|x|'], ['!', 'n!'], ['mod', 'mod'],
+    ['(', '('], [')', ')'], ['π', 'π'], ['e', 'e'], ['ANS', 'ANS']
+  ] : [
+    ['sin(', 'sin'], ['cos(', 'cos'], ['tan(', 'tan'], ['log(', 'log'], ['ln(', 'ln'],
+    ['^2', 'x²'], ['^3', 'x³'], ['^', 'xʸ'], ['sqrt(', '√x'], ['cbrt(', '∛x'],
+    ['1/(', '1/x'], ['abs(', '|x|'], ['!', 'n!'], ['exp(', 'eˣ'], ['mod', 'mod'],
+    ['(', '('], [')', ')'], ['π', 'π'], ['e', 'e'], ['ANS', 'ANS']
+  ];
+  panel.innerHTML = keys.map(([val, lbl]) =>
+    `<button type="button" class="v16-skey" data-sfx="math" onclick="V16Calc.press('${val}')">${lbl}</button>`
+  ).join('');
+}
+
+function renderCalcHistory() {
+  const h = $id('v16-calc-hist'); if (!h) return;
+  if (!scHist.length) { h.innerHTML = `<div style="font-size:11.5px;color:var(--muted);text-align:center;padding:6px">No calculations yet</div>`; return; }
+  h.innerHTML = scHist.map((x, i) =>
+    `<div class="v16-hist-row" onclick="V16Calc.useHist(${i})"><span style="color:var(--muted)">${esc(x.e)}</span><strong>= ${esc(x.r)}</strong></div>`
+  ).join('');
+}
+
+function mountV16Calc() {
+  const host = $id('t-calc');
+  if (!host || $id('v16-calc-wrap')) return;
+  host.innerHTML = `
+    <div class="v16-calc-wrap" id="v16-calc-wrap">
+      <div class="v16-calc-bar">
+        <div class="v16-calc-bar-left">
+          <button type="button" class="v16-chip on" id="v16-c-exp" onclick="V16Calc.toggleExpand()">Scientific ⤢</button>
+          <button type="button" class="v16-chip on" id="v16-c-deg" onclick="V16Calc.toggleDeg()">DEG</button>
+          <button type="button" class="v16-chip" id="v16-c-inv" onclick="V16Calc.toggleInv()">2nd</button>
+        </div>
+        <button type="button" class="v16-chip" id="v16-c-his" onclick="V16Calc.toggleHist()">History</button>
+      </div>
+      <div class="v16-calc-hist" id="v16-calc-hist"></div>
+      <div class="calc-screen"><div class="calc-sub" id="v16-c-sub"></div><div class="calc-main" id="v16-c-main">0</div></div>
+      <div class="v16-calc-body">
+        <div class="v16-sci-panel" id="v16-sci-panel"></div>
+        <div class="v16-basic-grid" id="v16-basic-grid"></div>
+      </div>
+    </div>`;
+  const basics = [
+    ['C', 'AC', 'clr'], ['DEL', '⌫', 'op'], ['%', '%', 'op'], ['÷', '÷', 'op'],
+    ['7', '7', ''], ['8', '8', ''], ['9', '9', ''], ['×', '×', 'op'],
+    ['4', '4', ''], ['5', '5', ''], ['6', '6', ''], ['−', '−', 'op'],
+    ['1', '1', ''], ['2', '2', ''], ['3', '3', ''], ['+', '+', 'op'],
+    ['00', '00', ''], ['0', '0', ''], ['.', '.', ''], ['=', '=', 'eq']
+  ];
+  $id('v16-basic-grid').innerHTML = basics.map(([v, l, c]) =>
+    `<button type="button" class="v16-bkey ${c}" data-sfx="math" onclick="V16Calc.press('${v}')">${l}</button>`
+  ).join('');
+  renderSciKeys();
+  renderCalcHistory();
+  V16Calc.toggleExpand(false);
+}
+
+window.V16Calc = {
+  toggleExpand(force) {
+    scExpanded = typeof force === 'boolean' ? force : !scExpanded;
+    $id('v16-calc-wrap')?.classList.toggle('expanded', scExpanded);
+    const b = $id('v16-c-exp');
+    if (b) { b.classList.toggle('on', scExpanded); b.textContent = scExpanded ? 'Basic Mode ⤡' : 'Scientific ⤢'; }
+  },
+  toggleDeg() {
+    scDeg = !scDeg;
+    const b = $id('v16-c-deg'); if (b) b.textContent = scDeg ? 'DEG' : 'RAD';
+  },
+  toggleInv() {
+    scInv = !scInv;
+    $id('v16-c-inv')?.classList.toggle('on', scInv);
+    if (!scExpanded) this.toggleExpand(true);
+    renderSciKeys();
+  },
+  toggleHist() {
+    $id('v16-calc-hist')?.classList.toggle('open');
+    renderCalcHistory();
+  },
+  useHist(i) {
+    if (!scHist[i]) return;
+    scExp = String(scHist[i].r);
+    $id('v16-c-main').textContent = scExp;
+    $id('v16-calc-hist')?.classList.remove('open');
+  },
+  press(k) {
+    if (k === 'C') { scExp = ''; $id('v16-c-sub').textContent = ''; $id('v16-c-main').textContent = '0'; return; }
+    if (k === 'DEL') { scExp = scExp.slice(0, -1); $id('v16-c-main').textContent = scExp || '0'; return; }
+    if (k === '=') {
+      if (!scExp) return;
+      try {
+        const res = evalProScientific(scExp);
+        $id('v16-c-sub').textContent = scExp + ' =';
+        scAns = res;
+        scHist.unshift({ e: scExp, r: res });
+        scHist = scHist.slice(0, 20);
+        try { localStorage.setItem('pg_calc_hist', JSON.stringify(scHist)); } catch {}
+        scExp = String(res);
+        $id('v16-c-main').textContent = scExp;
+        renderCalcHistory();
+      } catch {
+        $id('v16-c-main').textContent = 'Error';
+        scExp = '';
+      }
+      return;
+    }
+    scExp += k;
+    $id('v16-c-main').textContent = scExp;
+  }
+};
+
+/* ===== 5. REAL WORKING SPIRIT LEVEL (ACCELEROMETER GRAVITY + GYRO) & COMPASS (MAGNETIC + SUN + GPS BEARING) ===== */
+let lvlGravOn = false, lvlGX = 0, lvlGY = 0, lvlOffX = 0, lvlOffY = 0;
+function drawSmoothLevel() {
+  const cv = $id('lvl-canvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), w = cv.width, h = cv.height, cx = w / 2, cy = h / 2;
+  const ax = lvlGX - lvlOffX, ay = lvlGY - lvlOffY;
+  const flat = Math.abs(ax) < 1.8 && Math.abs(ay) < 1.8;
+  if ($id('lvl-x')) $id('lvl-x').textContent = ax.toFixed(1) + '°';
+  if ($id('lvl-y')) $id('lvl-y').textContent = ay.toFixed(1) + '°';
+  if ($id('lvl-st')) $id('lvl-st').textContent = flat ? 'LEVEL' : 'TILTED';
+  ctx.fillStyle = '#070b14'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(148,163,184,.3)'; ctx.lineWidth = 1.5;
+  [28, 58, 88].forEach(r => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.stroke(); });
+  ctx.beginPath(); ctx.moveTo(cx - 94, cy); ctx.lineTo(cx + 94, cy); ctx.moveTo(cx, cy - 94); ctx.lineTo(cx, cy + 94); ctx.stroke();
+  const bx = cx + Math.max(-76, Math.min(76, ax * 2.2));
+  const by = cy + Math.max(-76, Math.min(76, ay * 2.2));
+  ctx.fillStyle = flat ? '#16a34a' : '#2563eb';
+  ctx.beginPath(); ctx.arc(bx, by, 18, 0, 6.283); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(bx - 5, by - 5, 4.5, 0, 6.283); ctx.fill();
+}
+
+function autoEnableLevel() {
+  if (lvlGravOn) return;
+  lvlGravOn = true;
+  /* Accelerometer gravity works on 100% of phones (including Samsung A12 without gyro!) */
+  window.addEventListener('devicemotion', e => {
+    const g = e.accelerationIncludingGravity;
+    if (!g || (g.x == null && g.y == null)) return;
+    const gx = g.x || 0, gy = g.y || 0, gz = g.z || 9.81;
+    const rx = Math.atan2(gx, Math.sqrt(gy * gy + gz * gz)) * (180 / Math.PI);
+    const ry = Math.atan2(gy, Math.sqrt(gx * gx + gz * gz)) * (180 / Math.PI);
+    lvlGX = lvlGX * 0.72 + Math.max(-45, Math.min(45, -rx)) * 0.28;
+    lvlGY = lvlGY * 0.72 + Math.max(-45, Math.min(45, ry)) * 0.28;
+    if (window.currentPage === 'level') drawSmoothLevel();
+  }, true);
+  window.addEventListener('deviceorientation', e => {
+    if (e.gamma == null && e.beta == null) return;
+    if (Math.abs(lvlGX) < 0.01 && Math.abs(lvlGY) < 0.01) {
+      lvlGX = Math.max(-45, Math.min(45, e.gamma || 0));
+      lvlGY = Math.max(-45, Math.min(45, e.beta || 0));
+      if (window.currentPage === 'level') drawSmoothLevel();
+    }
+  }, true);
+}
+window.enableLevelSensor = function() {
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+    DeviceMotionEvent.requestPermission().then(r => { if (r === 'granted') autoEnableLevel(); }).catch(autoEnableLevel);
+  } else autoEnableLevel();
+  if ($id('lvl-note')) $id('lvl-note').textContent = isBn() ? 'অ্যাক্সিলোমিটার সেন্সর চালু হয়েছে — ফোন কাত করে দেখুন।' : 'Accelerometer sensor active — tilt phone to test level.';
+  toast(isBn() ? 'লেভেল সেন্সর চালু' : 'Level sensor active');
+};
+window.calibrateLevel = function() { lvlOffX = lvlGX; lvlOffY = lvlGY; drawSmoothLevel(); toast('Zero calibrated'); };
+
+/* REAL MULTI-MODE COMPASS: MAGNETIC + GPS TRUE BEARING + SOLAR AZIMUTH + MANUAL DRAG */
+let compDegTarget = 0, compDegSmooth = 0, compOffset = 0, compLoopRaf = null, compMode = 'idle';
+let compAbsFound = false, compAnySensor = false, compGpsId = null, compPrevPos = null, compSunAz = null, compDrag = false;
+
+function solarAzimuthDeg(lat = 22.4038, lon = 88.1446, date = new Date()) {
+  const rad = Math.PI / 180;
+  const start = new Date(date.getFullYear(), 0, 0);
+  const doy = Math.floor((date - start) / 86400000);
+  const utcHrs = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
+  const gamma = (2 * Math.PI / 365) * (doy - 1 + (utcHrs - 12) / 24);
+  const eqtime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+  const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma);
+  const tst = ((utcHrs * 60 + eqtime + 4 * lon) % 1440 + 1440) % 1440;
+  const ha = (tst / 4 - 180) * rad;
+  const latR = lat * rad;
+  const cosZen = Math.sin(latR) * Math.sin(decl) + Math.cos(latR) * Math.cos(decl) * Math.cos(ha);
+  const zen = Math.acos(Math.max(-1, Math.min(1, cosZen)));
+  const cosAz = (Math.sin(decl) - Math.sin(latR) * Math.cos(zen)) / Math.max(0.0001, Math.cos(latR) * Math.sin(zen));
+  let az = Math.acos(Math.max(-1, Math.min(1, cosAz))) / rad;
+  if (ha > 0) az = (360 - az) % 360;
+  return az;
+}
+
+function bearingBetween(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180, p1 = lat1 * r, p2 = lat2 * r, dL = (lon2 - lon1) * r;
+  const y = Math.sin(dL) * Math.cos(p2);
+  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dL);
+  return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+}
+
+function drawV16Compass(deg) {
+  const cv = $id('cmp2-canvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.4;
+  ctx.fillStyle = '#070b14'; ctx.fillRect(0, 0, w, h);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-deg * Math.PI / 180);
+  ctx.strokeStyle = 'rgba(148,163,184,.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.stroke();
+  for (let a = 0; a < 360; a += 5) {
+    const rad = a * Math.PI / 180, maj = a % 30 === 0, mid = a % 15 === 0, len = maj ? 13 : mid ? 8 : 4;
+    ctx.strokeStyle = a === 0 ? '#ef4444' : maj ? '#e2e8f0' : '#475569'; ctx.lineWidth = a === 0 ? 3 : maj ? 1.8 : 1;
+    ctx.beginPath(); ctx.moveTo(Math.sin(rad) * (r - len), -Math.cos(rad) * (r - len)); ctx.lineTo(Math.sin(rad) * r, -Math.cos(rad) * r); ctx.stroke();
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 16px Inter,sans-serif';
+  [['N', 0, -r + 27, '#ef4444'], ['E', r - 27, 0, '#60a5fa'], ['S', 0, r - 27, '#f8fafc'], ['W', -r + 27, 0, '#60a5fa']].forEach(([l, x, y, c]) => { ctx.fillStyle = c; ctx.fillText(l, x, y); });
+  if (compSunAz !== null) {
+    const sr = compSunAz * Math.PI / 180, sx = Math.sin(sr) * (r - 12), sy = -Math.cos(sr) * (r - 12);
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(sx, sy, 7, 0, 6.283); ctx.fill();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 8px sans-serif'; ctx.fillText('☀', sx, sy + 1);
+  }
+  ctx.restore();
+  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(cx, cy - r - 11); ctx.lineTo(cx - 7, cy - r - 2); ctx.lineTo(cx + 7, cy - r - 2); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(cx, cy - 34); ctx.lineTo(cx - 7, cy); ctx.lineTo(cx + 7, cy); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(cx, cy + 34); ctx.lineTo(cx - 7, cy); ctx.lineTo(cx + 7, cy); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(cx, cy, 16, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.font = '700 11px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(Math.round(deg) + '°', cx, cy);
+}
+window.drawCompassDial = drawV16Compass;
+
+function runCompLoop() {
+  if (window.currentPage !== 'compass') { compLoopRaf = null; return; }
+  const diff = ((compDegTarget - compDegSmooth + 540) % 360) - 180;
+  compDegSmooth = (compDegSmooth + diff * 0.22 + 360) % 360;
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  if ($id('cp-deg')) $id('cp-deg').textContent = Math.round(compDegSmooth) + '°';
+  if ($id('cp-dir')) $id('cp-dir').textContent = dirs[Math.round(compDegSmooth / 45) % 8];
+  drawV16Compass(compDegSmooth);
+  compLoopRaf = requestAnimationFrame(runCompLoop);
+}
+
+function enhanceCompassControls() {
+  const cv = $id('cmp2-canvas');
+  if (cv && !cv.dataset.dragBound) {
+    cv.dataset.dragBound = '1';
+    const setFromPtr = e => {
+      const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+      const dx = (t.clientX - r.left) - r.width / 2, dy = (t.clientY - r.top) - r.height / 2;
+      const ang = ((Math.atan2(dx, -dy) * 180 / Math.PI) + 360) % 360;
+      compDegTarget = ang;
+      if ($id('cp-st')) $id('cp-st').textContent = 'Manual';
+      if (!compLoopRaf) runCompLoop();
+    };
+    cv.addEventListener('pointerdown', e => { compDrag = true; setFromPtr(e); });
+    cv.addEventListener('pointermove', e => { if (compDrag) setFromPtr(e); });
+    window.addEventListener('pointerup', () => { compDrag = false; });
+  }
+  const btnRow = document.querySelector('#view-compass .btn-row');
+  if (btnRow && !$id('v16-sun-btn')) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'v16-sun-btn'; b.className = 'sec-btn';
+    b.textContent = 'Sun Compass';
+    b.onclick = () => {
+      compSunAz = solarAzimuthDeg(22.4038, 88.1446, new Date());
+      compDegTarget = compSunAz;
+      if ($id('cp-st')) $id('cp-st').textContent = 'Sun Mode';
+      if ($id('comp-note')) {
+        $id('comp-note').textContent = isBn()
+          ? `সূর্য এখন ${Math.round(compSunAz)}° দিকে আছে। ফোনের ওপরের তীরটা সূর্যের দিকে ধরলেই N/S/E/W একদম সঠিক উত্তর-দক্ষিণ দেখাবে!`
+          : `Sun is currently at ${Math.round(compSunAz)}°. Point the top red arrow of your phone toward the Sun — N/S/E/W on the dial will point to True Directions!`;
+      }
+      if (!compLoopRaf) runCompLoop();
+    };
+    btnRow.insertBefore(b, btnRow.firstChild);
+  }
+}
+
+window.startCompass = function() {
+  enhanceCompassControls();
+  compAnySensor = false; compAbsFound = false;
+  if (!compLoopRaf) runCompLoop();
+  const bind = () => {
+    if (!window._v16CompEvt) {
+      window._v16CompEvt = true;
+      window.addEventListener('deviceorientationabsolute', e => {
+        if (e.alpha == null) return;
+        compAbsFound = true; compAnySensor = true;
+        compDegTarget = (((360 - e.alpha) % 360) + compOffset + 360) % 360;
+        if ($id('cp-st')) $id('cp-st').textContent = 'Magnetic';
+      }, true);
+      window.addEventListener('deviceorientation', e => {
+        if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
+          compAbsFound = true; compAnySensor = true;
+          compDegTarget = (e.webkitCompassHeading + compOffset + 360) % 360;
+          if ($id('cp-st')) $id('cp-st').textContent = 'Magnetic';
+          return;
+        }
+        if (compAbsFound || e.alpha == null) return;
+        compAnySensor = true;
+        compDegTarget = (((360 - e.alpha) % 360) + compOffset + 360) % 360;
+        if ($id('cp-st')) $id('cp-st').textContent = e.absolute ? 'Magnetic' : 'Sensor';
+      }, true);
+    }
+    setTimeout(() => {
+      if (!compAnySensor) {
+        if ($id('cp-st')) $id('cp-st').textContent = 'Sun / GPS';
+        compSunAz = solarAzimuthDeg(22.4038, 88.1446, new Date());
+        compDegTarget = compSunAz;
+        if ($id('comp-note')) {
+          $id('comp-note').textContent = isBn()
+            ? `এই ফোনে হার্ডওয়্যার ম্যাগনেটিক সেন্সর নেই — তাই Sun Compass (${Math.round(compSunAz)}°) চালু করা হয়েছে! সূর্যের দিকে ফোন ধরুন অথবা হাঁটার সময় GPS Heading চাপুন।`
+            : `No hardware magnetometer on this phone — switched to Sun Compass (${Math.round(compSunAz)}°). Point top of phone at Sun for True North, or tap GPS Heading while walking.`;
+        }
+      }
+    }, 1800);
+  };
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') bind(); }).catch(bind);
+  } else bind();
+};
+
+window.startCompassGps = function() {
+  if (!navigator.geolocation) return toast('GPS not supported');
+  if (compGpsId !== null) navigator.geolocation.clearWatch(compGpsId);
+  if (!compLoopRaf) runCompLoop();
+  if ($id('cp-st')) $id('cp-st').textContent = 'GPS...';
+  compGpsId = navigator.geolocation.watchPosition(p => {
+    const la = p.coords.latitude, lo = p.coords.longitude;
+    compSunAz = solarAzimuthDeg(la, lo, new Date());
+    if (typeof p.coords.heading === 'number' && !isNaN(p.coords.heading) && (p.coords.speed || 0) > 0.4) {
+      compDegTarget = p.coords.heading;
+      if ($id('cp-st')) $id('cp-st').textContent = 'GPS Live';
+    } else if (compPrevPos) {
+      const d = Math.hypot(la - compPrevPos.la, lo - compPrevPos.lo);
+      if (d > 0.00004) {
+        compDegTarget = bearingBetween(compPrevPos.la, compPrevPos.lo, la, lo);
+        if ($id('cp-st')) $id('cp-st').textContent = 'GPS Track';
+      }
+    }
+    compPrevPos = { la, lo };
+  }, () => toast('Allow GPS permission'), { enableHighAccuracy: true, maximumAge: 1000 });
+};
+window.calibrateNorthHere = function() { compOffset = (compOffset - compDegSmooth + 360) % 360; toast('North calibrated'); };
+window.resetCompassCal = function() { compOffset = 0; toast('Calibration reset'); };
+
+/* ===== 6. FIXED 1v1 MULTIPLAYER (READY -> START GAME BUTTON) + PLAY VS COMPUTER (ALL 7 GAMES) ===== */
+let arenaMode = 'friend'; /* 'friend' | 'cpu' */
+let cpuGame = 'cricket';
+let cpuState = null;
+let cpuTimer = null, cpuLoop = null;
+let mpCode = '', mpData = null, mpUnsub = null;
+
+const ARENA_GAMES = [
+  { id: 'cricket', en: 'Hand Cricket', bn: 'Hand Cricket', pre: 'CRK' },
+  { id: 'snake',   en: 'Snake Duel',   bn: 'Snake Duel',   pre: 'SNK' },
+  { id: 'ttt',     en: 'Tic-Tac-Toe',  bn: 'Tic-Tac-Toe',  pre: 'TTT' },
+  { id: 'c4',      en: 'Connect 4',    bn: 'Connect 4',    pre: 'C4R' },
+  { id: 'sps',     en: 'Stone-Paper-Scissor', bn: 'Stone-Paper-Scissor', pre: 'SPS' },
+  { id: 'rx',      en: 'Reaction Duel',bn: 'Reaction Duel',pre: 'RXN' },
+  { id: 'quiz',    en: 'Quiz Battle',  bn: 'Quiz Battle',  pre: 'QIZ' }
+];
+const BOT_QUIZ = [
+  { q: 'SI unit of Electrical Resistance?', o: ['Volt', 'Ampere', 'Ohm', 'Watt'], a: 2 },
+  { q: 'Horsepower of Indian Railways WAP-7?', o: ['3500 HP', '5000 HP', '6350 HP', '9000 HP'], a: 2 },
+  { q: 'Standard OHE traction voltage in India?', o: ['11 kV DC', '25 kV AC', '440 V AC', '1500 V DC'], a: 1 },
+  { q: 'Value of e^(iπ) + 1 equals:', o: ['1', '0', '-1', 'π'], a: 1 },
+  { q: 'Derivative of sin(x) is:', o: ['-cos(x)', 'cos(x)', 'tan(x)', '-sin(x)'], a: 1 },
+  { q: 'SI unit of Magnetic Flux is:', o: ['Tesla', 'Weber', 'Henry', 'Farad'], a: 1 }
+];
+
+function stopCpuLoops() {
+  clearInterval(cpuLoop); clearInterval(cpuTimer); clearTimeout(cpuTimer);
+  cpuLoop = null; cpuTimer = null;
+}
+
+function mountV16ArenaUI() {
+  const panel = $id('cpanel-pvp');
+  if (!panel) return;
+  const bn = isBn();
+  let modeBar = $id('v16-mode-bar');
+  if (!modeBar) {
+    modeBar = document.createElement('div');
+    modeBar.id = 'v16-mode-bar';
+    modeBar.className = 'v16-mode-bar';
+    panel.prepend(modeBar);
+  }
+  modeBar.innerHTML = `
+    <button type="button" class="v16-mode-btn ${arenaMode === 'friend' ? 'active' : ''}" onclick="V16Arena.setMode('friend')">${bn ? 'বন্ধুর সাথে 1v1 (রুম কোড)' : 'Play vs Friend (Room Code)'}</button>
+    <button type="button" class="v16-mode-btn ${arenaMode === 'cpu' ? 'active' : ''}" onclick="V16Arena.setMode('cpu')">${bn ? 'কম্পিউটারের সাথে খেলুন (vs CPU)' : 'Play vs Computer (vs CPU)'}</button>
+  `;
+
+  let cpuWrap = $id('v16-cpu-wrap');
+  if (!cpuWrap) {
+    cpuWrap = document.createElement('div');
+    cpuWrap.id = 'v16-cpu-wrap';
+    modeBar.after(cpuWrap);
+  }
+  const lobby = $id('pvp-lobby');
+  const stage = $id('pvp-stage');
+  if (arenaMode === 'cpu') {
+    if (lobby) lobby.style.display = 'none';
+    if (stage) stage.style.display = 'none';
+    cpuWrap.style.display = 'block';
+    renderCpuLobby();
+  } else {
+    cpuWrap.style.display = 'none';
+    if (lobby && !mpCode) lobby.style.display = 'block';
+    if (stage && mpCode) stage.style.display = 'block';
+  }
+}
+
+function renderCpuLobby() {
+  const wrap = $id('v16-cpu-wrap'); if (!wrap) return;
+  const bn = isBn();
+  wrap.innerHTML = `
+    <div class="panel-card">
+      <div class="panel-title"><span>${bn ? 'যেকোনো গেম সিলেক্ট করে কম্পিউটারের সাথে খেলুন' : 'Choose Any Game — Instant Match vs Computer'}</span></div>
+      <div class="game-pick-grid">
+        ${ARENA_GAMES.map(g => `<button type="button" class="gpick ${cpuGame === g.id ? 'active' : ''}" onclick="V16Arena.pickCpu('${g.id}')"><span>${bn ? g.bn : g.en}</span><small>vs CPU</small></button>`).join('')}
+      </div>
+      <button type="button" class="primary-btn" onclick="V16Arena.startCpu()">${bn ? '▶ গেম শুরু করুন (vs Computer)' : '▶ Start Match vs Computer'}</button>
+    </div>
+    <div id="v16-cpu-stage" class="v16-bot-stage" style="display:none"></div>
+  `;
+}
+
+function renderCpuBoard() {
+  const stg = $id('v16-cpu-stage'); if (!stg || !cpuState) return;
+  stg.style.display = 'block';
+  const s = cpuState, bn = isBn();
+
+  if (cpuGame === 'cricket') {
+    stg.innerHTML = `
+      <div class="stat-strip">
+        <div class="stat-pill"><span class="stat-label">${bn ? 'তুমি' : 'You'}</span><span class="stat-val">${s.uRuns}</span></div>
+        <div class="stat-pill"><span class="stat-label">${bn ? 'টার্গেট' : 'Target'}</span><span class="stat-val">${s.target || '--'}</span></div>
+        <div class="stat-pill"><span class="stat-label">CPU</span><span class="stat-val">${s.cRuns}</span></div>
+      </div>
+      <div class="game-status">${esc(s.msg)}</div>
+      <div class="hc-grid" style="max-width:400px;margin:0 auto 10px">${[1,2,3,4,5,6].map(n =>
+        `<button type="button" class="hc-btn" ${s.over ? 'disabled style="opacity:.45"' : ''} onclick="V16Arena.cpuHc(${n})">${n}</button>`
+      ).join('')}</div>
+      ${s.over ? `<button type="button" class="primary-btn" onclick="V16Arena.startCpu()">${bn ? 'আবার খেলুন' : 'Play Again'}</button>` : ''}`;
+  } else if (cpuGame === 'ttt') {
+    stg.innerHTML = `
+      <div class="game-status">${esc(s.msg)}</div>
+      <div class="ttt-board">${s.board.map((v, i) => `<button type="button" class="ttt-cell ${v.toLowerCase()} ${s.wl.includes(i) ? 'win' : ''}" onclick="V16Arena.cpuTtt(${i})">${v}</button>`).join('')}</div>
+      ${s.over ? `<button type="button" class="primary-btn" onclick="V16Arena.startCpu()">${bn ? 'আবার খেলুন' : 'Play Again'}</button>` : ''}`;
+  } else if (cpuGame === 'c4') {
+    let h = '<div class="c4-board">';
+    for (let i = 0; i < 42; i++) h += `<div class="c4-cell ${s.board[i] === 1 ? 'p1' : s.board[i] === 2 ? 'p2' : ''} ${s.wl.includes(i) ? 'win' : ''}" onclick="V16Arena.cpuC4(${i % 7})"></div>`;
+    stg.innerHTML = `<div class="game-status">${esc(s.msg)}</div>${h}</div>${s.over ? `<button type="button" class="primary-btn" onclick="V16Arena.startCpu()">${bn ? 'আবার খেলুন' : 'Play Again'}</button>` : ''}`;
+  } else if (cpuGame === 'sps') {
+    stg.innerHTML = `
+      <div class="stat-strip">
+        <div class="stat-pill"><span class="stat-label">You</span><span class="stat-val">${s.uW}</span></div>
+        <div class="stat-pill"><span class="stat-label">Best of 5</span><span class="stat-val">R${s.rnd}</span></div>
+        <div class="stat-pill"><span class="stat-label">CPU</span><span class="stat-val">${s.cW}</span></div>
+      </div>
+      <div class="game-status">${esc(s.msg)}</div>
+      <div class="sps-row" style="max-width:440px;margin:0 auto 10px">
+        <button type="button" class="sps-btn" ${s.over ? 'disabled style="opacity:.45"' : ''} onclick="V16Arena.cpuSps('stone')"><span>✊</span>Stone</button>
+        <button type="button" class="sps-btn" ${s.over ? 'disabled style="opacity:.45"' : ''} onclick="V16Arena.cpuSps('paper')"><span>✋</span>Paper</button>
+        <button type="button" class="sps-btn" ${s.over ? 'disabled style="opacity:.45"' : ''} onclick="V16Arena.cpuSps('scissors')"><span>✌️</span>Scissors</button>
+      </div>
+      ${s.over ? `<button type="button" class="primary-btn" onclick="V16Arena.startCpu()">${bn ? 'আবার খেলুন' : 'Play Again'}</button>` : ''}`;
+  } else if (cpuGame === 'rx') {
+    stg.innerHTML = `
+      <div class="stat-strip">
+        <div class="stat-pill"><span class="stat-label">You</span><span class="stat-val">${s.uW}</span></div>
+        <div class="stat-pill"><span class="stat-label">Round</span><span class="stat-val">${s.rnd}/3</span></div>
+        <div class="stat-pill"><span class="stat-label">CPU</span><span class="stat-val">${s.cW}</span></div>
+      </div>
+      <div class="game-status">${esc(s.msg)}</div>
+      ${s.over
+        ? `<button type="button" class="primary-btn" onclick="V16Arena.startCpu()">Play Again</button>`
+        : `<div id="v16-cpu-rx" class="rx-pad ${s.phase === 'wait' ? 'wait' : s.phase === 'go' ? 'go' : ''}" onclick="V16Arena.cpuRxTap()"><div class="rx-big">${s.phase === 'wait' ? 'WAIT...' : s.phase === 'go' ? 'TAP NOW!' : 'Start Round'}</div><div class="rx-small">${s.sub}</div></div>`
+      }`;
+  } else if (cpuGame === 'quiz') {
+    const q = BOT_QUIZ[s.idx];
+    stg.innerHTML = `
+      <div class="stat-strip">
+        <div class="stat-pill"><span class="stat-label">You</span><span class="stat-val">${s.uSc}/6</span></div>
+        <div class="stat-pill"><span class="stat-label">Question</span><span class="stat-val">${Math.min(6, s.idx + 1)}/6</span></div>
+        <div class="stat-pill"><span class="stat-label">CPU</span><span class="stat-val">${s.cSc}/6</span></div>
+      </div>
+      <div class="game-status">${esc(s.msg)}</div>
+      ${s.over
+        ? `<button type="button" class="primary-btn" onclick="V16Arena.startCpu()">Play Again</button>`
+        : `<div class="quiz-q">${esc(q.q)}</div><div class="quiz-opts">${q.o.map((opt, i) => `<button type="button" class="quiz-opt" onclick="V16Arena.cpuQuiz(${i})">${esc(opt)}</button>`).join('')}</div>`
+      }`;
+  } else if (cpuGame === 'snake') {
+    stg.innerHTML = `
+      <div class="stat-strip">
+        <div class="stat-pill"><span class="stat-label">You</span><span class="stat-val" id="v16-cs-u">${s.uSc}</span></div>
+        <div class="stat-pill"><span class="stat-label">Time</span><span class="stat-val" id="v16-cs-t">${s.tm}s</span></div>
+        <div class="stat-pill"><span class="stat-label">CPU Bot</span><span class="stat-val" id="v16-cs-c">${s.cSc}</span></div>
+      </div>
+      <div class="game-status" id="v16-cs-m">${esc(s.msg)}</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <canvas id="v16-cs-cv" class="canvas-box" width="300" height="300" style="max-width:340px"></canvas>
+        <div class="dpad"><div></div><button type="button" onclick="V16Arena.cpuSnkDir(0,-1)">▲</button><div></div><button type="button" onclick="V16Arena.cpuSnkDir(-1,0)">◄</button><div></div><button type="button" onclick="V16Arena.cpuSnkDir(1,0)">►</button><div></div><button type="button" onclick="V16Arena.cpuSnkDir(0,1)">▼</button><div></div></div>
+      </div>
+      ${s.over ? `<button type="button" class="primary-btn" style="margin-top:8px" onclick="V16Arena.startCpu()">Play Again</button>` : ''}`;
+  }
+}
+
+/* ENHANCE ONLINE 1v1 JOIN FLOW: status='ready' + EXPLICIT "▶ START GAME" BUTTON */
+function patchOnlineReadyStart() {
+  if (!window.PGCloud || window.PGCloud._v16Patched) return;
+  window.PGCloud._v16Patched = true;
+
+  const origJoin = window.PGCloud.joinRoom.bind(window.PGCloud);
+  const origLeave = window.PGCloud.leaveRoom.bind(window.PGCloud);
+
+  window.PGCloud.joinRoom = async function(codeArg) {
+    const code = (codeArg || $id('pvp-join-code')?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!curUser) return origJoin(codeArg);
+    if (code.length < 4) return toast('Enter a valid room code');
+    const ref = doc(db, 'rooms', code);
+    try {
+      const snap = await getDoc(ref);
+      if (!snap.exists()) return toast('Room not found');
+      const r = snap.data();
+      if (r.hostUid !== curUser.uid && r.guestUid !== curUser.uid) {
+        if (r.status !== 'waiting') return toast('Room is already full');
+        await updateDoc(ref, {
+          guestUid: curUser.uid,
+          guestName: curUser.displayName || curUser.email.split('@')[0],
+          status: 'ready',
+          updatedAtMs: Date.now()
+        });
+      }
+      await origJoin(code);
+      watchReadyBanner(code);
+    } catch {
+      await origJoin(code);
+    }
+  };
+
+  const origCreate = window.PGCloud.createRoom.bind(window.PGCloud);
+  window.PGCloud.createRoom = async function() {
+    await origCreate();
+    const code = ($id('room-code-box')?.textContent || '').trim();
+    if (code && code !== '------') watchReadyBanner(code);
+  };
+
+  window.PGCloud.leaveRoom = async function() {
+    if (mpUnsub) { mpUnsub(); mpUnsub = null; }
+    mpCode = ''; mpData = null;
+    $id('v16-ready-box')?.remove();
+    await origLeave();
+  };
+}
+
+function watchReadyBanner(code) {
+  if (mpUnsub) { mpUnsub(); mpUnsub = null; }
+  mpCode = code;
+  mpUnsub = onSnapshot(doc(db, 'rooms', code), snap => {
+    $id('v16-ready-box')?.remove();
+    if (!snap.exists()) return;
+    mpData = snap.data();
+    const stage = $id('pvp-stage');
+    const msgEl = $id('pvp-msg');
+    if (!stage || !msgEl) return;
+
+    if (mpData.status === 'ready') {
+      const bn = isBn();
+      const box = document.createElement('div');
+      box.id = 'v16-ready-box';
+      box.className = 'v16-ready-box';
+      box.innerHTML = `
+        <div style="font-size:14px;font-weight:700;color:var(--text)">${esc(mpData.hostName)} vs ${esc(mpData.guestName)} — ${bn ? 'দুজনেই কানেক্টেড!' : 'Both Players Connected!'}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px">${bn ? 'নিচের Start Game বাটনে চাপলেই ম্যাচ শুরু হবে।' : 'Tap Start Game below to begin the live match.'}</div>
+        <button type="button" class="v16-start-big" onclick="V16Arena.launchOnlineMatch('${esc(code)}')">▶ ${bn ? 'গেম শুরু করুন (Start Game)' : 'START GAME'}</button>
+      `;
+      msgEl.after(box);
+      if ($id('pvp-board')) $id('pvp-board').innerHTML = '';
+      if ($id('room-invite-panel')) $id('room-invite-panel').style.display = 'none';
+    }
+  });
+}
+
+window.V16Arena = {
+  setMode(m) {
+    stopCpuLoops();
+    arenaMode = m;
+    mountV16ArenaUI();
+  },
+  pickCpu(g) {
+    stopCpuLoops();
+    cpuGame = g;
+    renderCpuLobby();
+  },
+  async launchOnlineMatch(code) {
+    try {
+      const ref = doc(db, 'rooms', code);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) return;
+      const d = snap.data();
+      const upd = { status: 'playing', updatedAtMs: Date.now() };
+      if (d.game === 'snake') {
+        const now = Date.now();
+        upd['state.startAt'] = now;
+        upd['state.endAt'] = now + 60000;
+      }
+      await updateDoc(ref, upd);
+      toast(isBn() ? 'ম্যাচ শুরু হয়ে গেছে!' : 'Match Started!');
+    } catch { toast('Could not start match'); }
+  },
+  startCpu() {
+    stopCpuLoops();
+    if (cpuGame === 'cricket') {
+      cpuState = { inn: 1, uRuns: 0, cRuns: 0, target: 0, over: false, msg: 'Innings 1: You are Batting! Tap 1–6.' };
+      renderCpuBoard();
+    } else if (cpuGame === 'ttt') {
+      cpuState = { board: Array(9).fill(''), wl: [], over: false, msg: 'Your Turn (X vs Computer O)' };
+      renderCpuBoard();
+    } else if (cpuGame === 'c4') {
+      cpuState = { board: Array(42).fill(0), wl: [], over: false, msg: 'Your Turn (Blue) vs Computer (Gold)' };
+      renderCpuBoard();
+    } else if (cpuGame === 'sps') {
+      cpuState = { rnd: 1, uW: 0, cW: 0, over: false, msg: 'Best of 5: Pick Stone, Paper, or Scissors!' };
+      renderCpuBoard();
+    } else if (cpuGame === 'rx') {
+      cpuState = { rnd: 1, uW: 0, cW: 0, phase: 'idle', t0: 0, over: false, msg: 'Tap the box below to start Round 1', sub: 'Wait for GREEN, beat the CPU!' };
+      renderCpuBoard();
+    } else if (cpuGame === 'quiz') {
+      cpuState = { idx: 0, uSc: 0, cSc: 0, over: false, msg: '6-Question Race vs Computer Bot!' };
+      renderCpuBoard();
+    } else if (cpuGame === 'snake') {
+      cpuState = { uSc: 0, cSc: 0, tm: 45, over: false, msg: '45s Snake Race vs AI Bot — Eat apples!', body: [{x:7,y:7},{x:6,y:7},{x:5,y:7}], dir: {x:1,y:0}, food: {x:11,y:7} };
+      renderCpuBoard();
+      cpuLoop = setInterval(() => {
+        const s = cpuState; if (!s || s.over) return;
+        const hd = { x: s.body[0].x + s.dir.x, y: s.body[0].y + s.dir.y };
+        if (hd.x < 0 || hd.x >= 15 || hd.y < 0 || hd.y >= 15 || s.body.some(b => b.x === hd.x && b.y === hd.y)) {
+          s.over = true; stopCpuLoops();
+          s.msg = `Crashed! Final: You ${s.uSc} vs CPU ${s.cSc} — ${s.uSc > s.cSc ? 'You Win!' : s.uSc < s.cSc ? 'CPU Wins!' : 'Draw!'}`;
+          renderCpuBoard(); return;
+        }
+        s.body.unshift(hd);
+        if (hd.x === s.food.x && hd.y === s.food.y) {
+          s.uSc++; s.food = { x: Math.floor(Math.random() * 15), y: Math.floor(Math.random() * 15) };
+          if ($id('v16-cs-u')) $id('v16-cs-u').textContent = s.uSc;
+        } else s.body.pop();
+        const cv = $id('v16-cs-cv');
+        if (cv) {
+          const c = cv.getContext('2d'); c.fillStyle = '#070b14'; c.fillRect(0, 0, 300, 300);
+          c.fillStyle = '#e11d48'; c.fillRect(s.food.x * 20 + 2, s.food.y * 20 + 2, 16, 16);
+          s.body.forEach((b, i) => { c.fillStyle = i ? '#3b82f6' : '#22c55e'; c.fillRect(b.x * 20 + 1, b.y * 20 + 1, 18, 18); });
+        }
+      }, 145);
+      cpuTimer = setInterval(() => {
+        const s = cpuState; if (!s || s.over) return;
+        s.tm--;
+        if (Math.random() < 0.28) s.cSc++;
+        if ($id('v16-cs-t')) $id('v16-cs-t').textContent = s.tm + 's';
+        if ($id('v16-cs-c')) $id('v16-cs-c').textContent = s.cSc;
+        if (s.tm <= 0) {
+          s.over = true; stopCpuLoops();
+          s.msg = `Time Up! You ${s.uSc} vs CPU ${s.cSc} — ${s.uSc > s.cSc ? 'You Win!' : s.uSc < s.cSc ? 'CPU Wins!' : 'Draw!'}`;
+          renderCpuBoard();
+        }
+      }, 1000);
+    }
+  },
+  cpuSnkDir(x, y) { if (!cpuState?.dir || (cpuState.dir.x === -x && cpuState.dir.y === -y)) return; cpuState.dir = { x, y }; },
+  cpuHc(n) {
+    const s = cpuState; if (!s || s.over) return;
+    const c = Math.floor(Math.random() * 6) + 1;
+    if (s.inn === 1) {
+      if (n === c) { s.inn = 2; s.target = s.uRuns + 1; s.msg = `OUT! Both picked ${n}. CPU needs ${s.target}. Now bowl!`; }
+      else { s.uRuns += n; s.msg = `You hit ${n}, CPU bowled ${c}.`; }
+    } else {
+      if (n === c) { s.over = true; s.msg = `BOWLED on ${n}! You beat CPU (${s.uRuns} - ${s.cRuns})!`; }
+      else {
+        s.cRuns += c;
+        if (s.cRuns >= s.target) { s.over = true; s.msg = `CPU chased ${s.target} and won!`; }
+        else s.msg = `You bowled ${n}, CPU hit ${c}. CPU needs ${s.target - s.cRuns}.`;
+      }
+    }
+    renderCpuBoard();
+  },
+  cpuTtt(i) {
+    const s = cpuState; if (!s || s.over || s.board[i]) return;
+    const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const check = p => lines.find(([a,b,c]) => s.board[a] === p && s.board[b] === p && s.board[c] === p);
+    s.board[i] = 'X';
+    let w = check('X');
+    if (w) { s.over = true; s.wl = w; s.msg = 'You Win!'; renderCpuBoard(); return; }
+    if (!s.board.includes('')) { s.over = true; s.msg = 'Draw Match!'; renderCpuBoard(); return; }
+    const emp = s.board.map((v, idx) => v ? -1 : idx).filter(x => x >= 0);
+    const tryM = p => emp.find(idx => { s.board[idx] = p; const ok = !!check(p); s.board[idx] = ''; return ok; });
+    const pick = tryM('O') ?? tryM('X') ?? (emp.includes(4) ? 4 : emp[Math.floor(Math.random() * emp.length)]);
+    s.board[pick] = 'O';
+    w = check('O');
+    if (w) { s.over = true; s.wl = w; s.msg = 'CPU Wins!'; }
+    else if (!s.board.includes('')) { s.over = true; s.msg = 'Draw Match!'; }
+    else s.msg = 'Your Turn (X)';
+    renderCpuBoard();
+  },
+  cpuC4(col) {
+    const s = cpuState; if (!s || s.over) return;
+    const drop = c => { for (let r = 5; r >= 0; r--) if (!s.board[r * 7 + c]) return r; return -1; };
+    const win = p => {
+      const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) if (s.board[r * 7 + c] === p) {
+        for (const [dr, dc] of dirs) {
+          const ln = [r * 7 + c];
+          for (let k = 1; k < 4; k++) { const nr = r + dr * k, nc = c + dc * k; if (nr >= 0 && nr < 6 && nc >= 0 && nc < 7 && s.board[nr * 7 + nc] === p) ln.push(nr * 7 + nc); else break; }
+          if (ln.length === 4) return ln;
+        }
+      }
+      return null;
+    };
+    const r = drop(col); if (r < 0) return;
+    s.board[r * 7 + col] = 1;
+    let w = win(1); if (w) { s.over = true; s.wl = w; s.msg = 'You Connected 4 & Won!'; renderCpuBoard(); return; }
+    const valid = [3,2,4,1,5,0,6].filter(c => drop(c) >= 0);
+    if (!valid.length) { s.over = true; s.msg = 'Draw!'; renderCpuBoard(); return; }
+    const tryC = p => valid.find(c => { const rr = drop(c); s.board[rr * 7 + c] = p; const ok = !!win(p); s.board[rr * 7 + c] = 0; return ok; });
+    const cp = tryC(2) ?? tryC(1) ?? valid[Math.floor(Math.random() * Math.min(3, valid.length))];
+    s.board[drop(cp) * 7 + cp] = 2;
+    w = win(2);
+    if (w) { s.over = true; s.wl = w; s.msg = 'CPU Connected 4!'; }
+    else if (![0,1,2,3,4,5,6].some(c => drop(c) >= 0)) { s.over = true; s.msg = 'Draw!'; }
+    else s.msg = 'Your Turn (Blue)';
+    renderCpuBoard();
+  },
+  cpuSps(u) {
+    const s = cpuState; if (!s || s.over) return;
+    const opts = ['stone', 'paper', 'scissors'], c = opts[Math.floor(Math.random() * 3)];
+    if (u === c) s.msg = `Both picked ${u.toUpperCase()} — Draw!`;
+    else if ((u === 'stone' && c === 'scissors') || (u === 'paper' && c === 'stone') || (u === 'scissors' && c === 'paper')) { s.uW++; s.msg = `You (${u}) beat CPU (${c})!`; }
+    else { s.cW++; s.msg = `CPU (${c}) beat You (${u})!`; }
+    s.rnd++;
+    if (s.uW >= 3) { s.over = true; s.msg = 'You Won the Best-of-5 Series!'; }
+    else if (s.cW >= 3) { s.over = true; s.msg = 'CPU Won the Series!'; }
+    renderCpuBoard();
+  },
+  cpuRxTap() {
+    const s = cpuState; if (!s || s.over) return;
+    if (s.phase === 'idle') {
+      s.phase = 'wait'; s.sub = 'Wait for GREEN...'; renderCpuBoard();
+      cpuTimer = setTimeout(() => { s.phase = 'go'; s.t0 = performance.now(); s.sub = 'GO!'; renderCpuBoard(); }, 1300 + Math.random() * 2200);
+    } else if (s.phase === 'wait') {
+      clearTimeout(cpuTimer); s.phase = 'idle'; s.cW++; s.msg = 'Too early! Point to CPU.'; s.sub = 'Tap for next round';
+      if (s.cW >= 2) { s.over = true; s.msg = 'CPU Won Reaction Duel!'; }
+      renderCpuBoard();
+    } else {
+      const uMs = Math.round(performance.now() - s.t0), cMs = 215 + Math.floor(Math.random() * 145);
+      s.phase = 'idle'; s.rnd++;
+      if (uMs <= cMs) { s.uW++; s.msg = `You: ${uMs}ms vs CPU: ${cMs}ms — You Win Round!`; }
+      else { s.cW++; s.msg = `You: ${uMs}ms vs CPU: ${cMs}ms — CPU Faster!`; }
+      s.sub = 'Tap to start next round';
+      if (s.uW >= 2) { s.over = true; s.msg = `You Won Reaction Duel! (${uMs}ms)`; }
+      else if (s.cW >= 2) { s.over = true; s.msg = `CPU Won Reaction Duel!`; }
+      renderCpuBoard();
+    }
+  },
+  cpuQuiz(opt) {
+    const s = cpuState; if (!s || s.over) return;
+    const ok = BOT_QUIZ[s.idx].a === opt;
+    const botOk = Math.random() < 0.72;
+    if (ok) s.uSc++;
+    if (botOk) s.cSc++;
+    s.idx++;
+    if (s.idx >= BOT_QUIZ.length) {
+      s.over = true;
+      s.msg = `Final Score: You ${s.uSc}/6 vs CPU ${s.cSc}/6 — ${s.uSc > s.cSc ? 'You Win!' : s.uSc < s.cSc ? 'CPU Wins!' : 'Draw!'}`;
+    } else {
+      s.msg = (ok ? 'Correct!' : 'Wrong!') + (botOk ? ' CPU also got it right.' : ' CPU missed!');
+    }
+    renderCpuBoard();
+  }
+};
+
+onAuthStateChanged(auth, u => { curUser = u; });
+mountV16Calc();
+mountV16AgeTime();
+window.calcAgeLive(true);
+patchOnlineReadyStart();
+mountV16ArenaUI();
+autoEnableLevel();
+</script>
+  <style id="v17-auth-live-chat">
+  .v17-online-bar{
+    margin:14px clamp(12px,2.4vw,28px) 0;
+    background:var(--card);
+    border:1px solid var(--border-strong);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .v17-online-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 13px;
+    cursor:pointer;
+    user-select:none;
+    font-size:12.5px;
+    font-weight:700;
+  }
+  .v17-online-left{display:flex;align-items:center;gap:8px;min-width:0}
+  .v17-pulse{
+    width:9px;height:9px;border-radius:50%;background:#16a34a;flex-shrink:0;
+    box-shadow:0 0 0 0 rgba(22,163,74,.7);
+    animation:v17Pulse 1.8s infinite;
+  }
+  @keyframes v17Pulse{
+    0%{box-shadow:0 0 0 0 rgba(22,163,74,.65)}
+    70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}
+    100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}
+  }
+  .v17-online-preview{
+    font-size:11.5px;font-weight:500;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .v17-online-drawer{
+    display:none;
+    border-top:1px solid var(--border);
+    padding:9px 11px;
+    background:var(--box);
+    max-height:220px;
+    overflow-y:auto;
+  }
+  .v17-online-drawer.open{display:flex;flex-direction:column;gap:6px}
+  .v17-pw-box{
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid var(--border);
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+  .v17-kick-banner{
+    position:fixed;top:12px;left:50%;transform:translateX(-50%);
+    z-index:2200;width:min(92vw,420px);
+    background:#991b1b;color:#fff;border:1px solid rgba(255,255,255,.28);
+    border-radius:12px;padding:12px 14px;font-size:12.5px;font-weight:600;
+    box-shadow:0 14px 36px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .v17-kick-banner button{
+    background:rgba(255,255,255,.2);border:none;color:#fff;
+    padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;flex-shrink:0;
+  }
+</style>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, signOut, updateProfile,
+  sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc,
+  collection, onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAAPPswz9jJmgMHOLN3ys9A8YZycvZ64zk",
+  authDomain: "prince-hub-b0990.firebaseapp.com",
+  projectId: "prince-hub-b0990",
+  storageBucket: "prince-hub-b0990.firebasestorage.app",
+  messagingSenderId: "482894366568",
+  appId: "1:482894366568:web:2b7e315aecbf5dd144b8dd"
+};
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $id = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const isBn = () => !!($id('lang-bn') && $id('lang-bn').checked);
+const toast = m => { if (typeof window.showToast === 'function') window.showToast(m); };
+
+let v17User = null;
+let claimingSession = false;
+let unsubSession = null;
+let v17ChatDocs = [];
+let v17OnlineAll = [];
+let v17Heartbeat = null;
+let v17DrawerOpen = false;
+
+const sidKey = uid => 'pg_v17_sid_' + uid;
+const makeSid = () => Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+const getGuestId = () => {
+  try {
+    let g = sessionStorage.getItem('pg_v17_guest_id');
+    if (!g) { g = 'guest_' + makeSid(); sessionStorage.setItem('pg_v17_guest_id', g); }
+    return g;
+  } catch { return 'guest_' + makeSid(); }
+};
+
+function showKickNotice(msg) {
+  $id('v17-kick-banner')?.remove();
+  const d = document.createElement('div');
+  d.id = 'v17-kick-banner';
+  d.className = 'v17-kick-banner';
+  d.innerHTML = `<span>${esc(msg)}</span><button type="button" onclick="this.parentElement.remove()">OK</button>`;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 9000);
+}
+
+/* ===== 1. SINGLE-DEVICE ACTIVE SESSION (SECOND LOGIN AUTO SIGNS OUT FIRST) ===== */
+async function claimNewSession(user, dispName) {
+  const newSid = makeSid();
+  try { localStorage.setItem(sidKey(user.uid), newSid); } catch {}
+  try {
+    await setDoc(doc(db, 'users', user.uid), {
+      uid: user.uid,
+      name: dispName || user.displayName || user.email.split('@')[0],
+      email: user.email,
+      activeSessionId: newSid,
+      sessionUpdatedAtMs: Date.now(),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  } catch {}
+  return newSid;
+}
+
+function watchSingleSession(user) {
+  if (unsubSession) { unsubSession(); unsubSession = null; }
+  if (!user) return;
+  const uid = user.uid;
+
+  (async () => {
+    if (claimingSession) return;
+    let mySid = '';
+    try { mySid = localStorage.getItem(sidKey(uid)) || ''; } catch {}
+    if (!mySid) {
+      claimingSession = true;
+      await claimNewSession(user);
+      claimingSession = false;
+    }
+
+    unsubSession = onSnapshot(doc(db, 'users', uid), async snap => {
+      if (claimingSession || !snap.exists()) return;
+      if (snap.metadata && snap.metadata.hasPendingWrites) return;
+      const remoteSid = snap.data()?.activeSessionId || '';
+      let localSid = '';
+      try { localSid = localStorage.getItem(sidKey(uid)) || ''; } catch {}
+      if (remoteSid && localSid && remoteSid !== localSid) {
+        if (unsubSession) { unsubSession(); unsubSession = null; }
+        try { localStorage.removeItem(sidKey(uid)); } catch {}
+        await deleteDoc(doc(db, 'presence', uid)).catch(() => {});
+        await signOut(auth).catch(() => {});
+        showKickNotice(
+          isBn()
+            ? 'এই অ্যাকাউন্ট অন্য একটি ডিভাইসে লগইন হয়েছে — তাই এখান থেকে অটো সাইন আউট করা হলো।'
+            : 'Signed out automatically because this account signed in on another device.'
+        );
+      }
+    }, () => {});
+  })();
+}
+
+/* ===== 2. FORGOT PASSWORD + DIRECT CHANGE PASSWORD + AUTH OVERRIDE ===== */
+function injectChangePasswordBox() {
+  const prof = $id('auth-profile');
+  if (!prof || $id('v17-pw-box')) return;
+  const box = document.createElement('div');
+  box.id = 'v17-pw-box';
+  box.className = 'v17-pw-box';
+  box.innerHTML = `
+    <label class="tool-label" style="margin:0"><span class="en">Change Password Directly</span><span class="bn">সরাসরি পাসওয়ার্ড বদলান</span></label>
+    <input type="password" id="v17-old-pw" class="field-input" placeholder="Current password">
+    <input type="password" id="v17-new-pw" class="field-input" minlength="6" placeholder="New password (6+ chars)">
+    <button type="button" class="sec-btn" id="v17-chpw-btn" onclick="V17Sec.changePassword()">Update Password</button>
+    <div id="v17-chpw-msg" style="font-size:11.5px;min-height:14px"></div>
+  `;
+  prof.appendChild(box);
+}
+
+window.V17Sec = {
+  async changePassword() {
+    const u = auth.currentUser;
+    const oldPw = ($id('v17-old-pw')?.value || '').trim();
+    const newPw = ($id('v17-new-pw')?.value || '').trim();
+    const msg = $id('v17-chpw-msg');
+    if (!u || !u.email) return;
+    if (!oldPw || newPw.length < 6) {
+      msg.style.color = 'var(--err)';
+      msg.textContent = isBn() ? 'পুরোনো পাসওয়ার্ড এবং কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড দিন।' : 'Enter current password and a 6+ char new password.';
+      return;
+    }
+    try {
+      const cred = EmailAuthProvider.credential(u.email, oldPw);
+      await reauthenticateWithCredential(u, cred);
+      await updatePassword(u, newPw);
+      $id('v17-old-pw').value = '';
+      $id('v17-new-pw').value = '';
+      msg.style.color = 'var(--ok)';
+      msg.textContent = isBn() ? 'পাসওয়ার্ড সফলভাবে বদলে গেছে!' : 'Password updated successfully!';
+      toast(isBn() ? 'পাসওয়ার্ড বদলে গেছে' : 'Password updated');
+    } catch (err) {
+      msg.style.color = 'var(--err)';
+      const c = String(err?.code || '');
+      msg.textContent = /invalid-credential|wrong-password/i.test(c)
+        ? (isBn() ? 'পুরোনো পাসওয়ার্ড ভুল হয়েছে।' : 'Current password is incorrect.')
+        : (c.replace('auth/', '') || 'Failed to update password');
+    }
+  },
+  toggleOnlineDrawer() {
+    v17DrawerOpen = !v17DrawerOpen;
+    $id('v17-online-drawer')?.classList.toggle('open', v17DrawerOpen);
+    const arrow = $id('v17-online-arrow');
+    if (arrow) arrow.textContent = v17DrawerOpen ? '▲' : '▼';
+  }
+};
+
+function patchAuthAndChat() {
+  if (!window.PGCloud) return;
+
+  window.PGCloud.submitAuth = async function(e) {
+    e.preventDefault();
+    const email = ($id('auth-email')?.value || '').trim().toLowerCase();
+    const pass = $id('auth-pass')?.value || '';
+    const name = ($id('auth-name')?.value || '').trim();
+    const isSignUp = $id('auth-tab-up')?.classList.contains('active-btn');
+    const errEl = $id('auth-err');
+    const btn = $id('auth-submit');
+    if (errEl) { errEl.style.color = 'var(--err)'; errEl.textContent = ''; }
+    if (btn) btn.disabled = true;
+
+    claimingSession = true;
+    try {
+      let cred;
+      if (isSignUp) {
+        cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const disp = name || email.split('@')[0];
+        await updateProfile(cred.user, { displayName: disp });
+        await claimNewSession(cred.user, disp);
+        toast(isBn() ? 'অ্যাকাউন্ট তৈরি হয়েছে' : 'Account created');
+      } else {
+        cred = await signInWithEmailAndPassword(auth, email, pass);
+        await claimNewSession(cred.user, cred.user.displayName || email.split('@')[0]);
+        toast(isBn() ? 'লগইন সফল (আগের ডিভাইস অটো সাইন আউট হয়েছে)' : 'Signed in (other active device signed out)');
+      }
+      claimingSession = false;
+      watchSingleSession(cred.user);
+      window.PGCloud.closeAuthModal();
+    } catch (err) {
+      claimingSession = false;
+      const c = String(err?.code || err?.message || '');
+      if (errEl) {
+        if (/invalid-credential|wrong-password|user-not-found/i.test(c)) {
+          errEl.textContent = isBn()
+            ? 'Email বা Password ভুল, অথবা এখনো Sign Up করা হয়নি।'
+            : 'Wrong email/password, or account does not exist yet.';
+        } else if (/email-already-in-use/i.test(c)) {
+          errEl.textContent = isBn() ? 'এই Email আগেই রেজিস্টার করা আছে — Sign In করুন।' : 'Email already registered — switch to Sign In.';
+        } else {
+          errEl.textContent = c.replace('auth/', '');
+        }
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  window.PGCloud.resetPassword = async function() {
+    const email = ($id('auth-email')?.value || '').trim().toLowerCase();
+    const errEl = $id('auth-err');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (errEl) {
+        errEl.style.color = 'var(--err)';
+        errEl.textContent = isBn() ? 'আগে সঠিক Email অ্যাড্রেস লিখুন, তারপর Forgot Password চাপুন।' : 'Enter a valid email address above first.';
+      }
+      return;
+    }
+    if (errEl) { errEl.style.color = 'var(--muted)'; errEl.textContent = isBn() ? 'রিসেট ইমেইল পাঠানো হচ্ছে...' : 'Sending reset email...'; }
+    try {
+      auth.languageCode = isBn() ? 'bn' : 'en';
+      await sendPasswordResetEmail(auth, email);
+      if (errEl) {
+        errEl.style.color = 'var(--ok)';
+        errEl.innerHTML = isBn()
+          ? 'রিসেট লিংক পাঠানো হয়েছে! <strong>Gmail-এর Spam / Junk ফোল্ডার</strong> অবশ্যই চেক করুন (noreply@prince-hub-b0990.firebaseapp.com থেকে আসবে)।'
+          : 'Reset link sent! Check your Gmail Inbox and <strong>Spam / Junk folder</strong> (from noreply@prince-hub-b0990.firebaseapp.com).';
+      }
+      toast(isBn() ? 'Gmail-এর Inbox ও Spam চেক করুন' : 'Check Gmail Inbox & Spam');
+    } catch (err) {
+      const c = String(err?.code || err?.message || '');
+      if (errEl) {
+        errEl.style.color = 'var(--err)';
+        if (/user-not-found/i.test(c)) {
+          errEl.textContent = isBn() ? 'এই ইমেইলে কোনো অ্যাকাউন্ট নেই — আগে Sign Up করুন।' : 'No account found for this email — Sign Up first.';
+        } else if (/too-many-requests/i.test(c)) {
+          errEl.textContent = isBn() ? 'অনেকবার চেষ্টা হয়েছে — কয়েক মিনিট পর চেষ্টা করুন।' : 'Too many attempts — wait a few minutes.';
+        } else {
+          errEl.textContent = c.replace('auth/', '');
+        }
+      }
+    }
+  };
+
+  /* ===== 3. STRICT CHAT OWNERSHIP: ONLY OWN MESSAGES CAN BE DELETED ===== */
+  window.PGCloud.deleteChat = async function(id) {
+    const u = auth.currentUser;
+    if (!u) return toast(isBn() ? 'আগে Sign In করুন' : 'Sign in first');
+    try {
+      const ref = doc(db, 'guestbook', id);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) return;
+      if (snap.data()?.uid !== u.uid) {
+        return toast(isBn() ? 'তুমি শুধু নিজের মেসেজই ডিলিট করতে পারবে!' : 'You can only delete your own messages!');
+      }
+      await deleteDoc(ref);
+      toast(isBn() ? 'নিজের মেসেজ ডিলিট হয়েছে' : 'Message deleted');
+    } catch {
+      toast(isBn() ? 'ডিলিট করা যায়নি (শুধু নিজের মেসেজ ডিলিট করা যায়)' : 'Cannot delete this message');
+    }
+  };
+
+  window.PGCloud.sendChat = async function(e) {
+    e.preventDefault();
+    const u = auth.currentUser;
+    if (!u) { window.PGCloud.openAuthModal('in'); return toast(isBn() ? 'মেসেজ পাঠাতে Sign In করুন' : 'Sign in to chat'); }
+    const inp = $id('chat-inp'), text = (inp?.value || '').trim();
+    if (!text) return;
+    inp.value = '';
+    try {
+      await addDoc(collection(db, 'guestbook'), {
+        uid: u.uid,
+        name: u.displayName || u.email.split('@')[0],
+        text,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+    } catch { toast(isBn() ? 'মেসেজ পাঠানো যায়নি' : 'Could not send message'); }
+  };
+}
+
+function renderStrictChat() {
+  const box = $id('chat-list');
+  if (!box) return;
+  const bn = isBn();
+  const uid = auth.currentUser?.uid || '';
+  if (!v17ChatDocs.length) {
+    box.innerHTML = `<div class="game-status" style="margin:auto">${bn ? 'কোনো মেসেজ নেই।' : 'No messages yet.'}</div>`;
+    return;
+  }
+  box.innerHTML = v17ChatDocs.map(m => {
+    const isMine = Boolean(uid && m.uid && m.uid === uid);
+    const tm = m.createdAtMs ? new Date(m.createdAtMs).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '';
+    const delBtn = isMine
+      ? `<button type="button" class="del-btn" title="${bn ? 'নিজের মেসেজ মুছুন' : 'Delete my message'}" onclick="PGCloud.deleteChat('${esc(m.id)}')">✕</button>`
+      : '';
+    return `<div class="chat-msg ${isMine ? 'mine' : ''}">
+      <div class="chat-top"><span class="chat-nm">${esc(m.name || m.n || 'User')}${isMine ? (bn ? ' (আপনি)' : ' (You)') : ''}</span><span>${esc(tm)} ${delBtn}</span></div>
+      <div>${esc(m.text || m.msg || m.m || '')}</div>
+    </div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+onSnapshot(collection(db, 'guestbook'), snap => {
+  v17ChatDocs = snap.docs
+    .map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0))
+    .slice(-60);
+  requestAnimationFrame(renderStrictChat);
+}, () => {});
+
+/* ===== 4. LIVE ONLINE PLAYERS BAR (ALWAYS VISIBLE AT BOTTOM + CLOUD ARENA) ===== */
+function mountBottomOnlineBar() {
+  if ($id('v17-online-bar')) return;
+  const footer = $id('site-footer');
+  if (!footer || !footer.parentElement) return;
+  const bar = document.createElement('div');
+  bar.id = 'v17-online-bar';
+  bar.className = 'v17-online-bar';
+  bar.innerHTML = `
+    <div class="v17-online-head" onclick="V17Sec.toggleOnlineDrawer()">
+      <div class="v17-online-left">
+        <span class="v17-pulse"></span>
+        <span id="v17-online-lbl">0 Online Now</span>
+        <span class="v17-online-preview" id="v17-online-prev"></span>
+      </div>
+      <span id="v17-online-arrow" style="color:var(--muted);font-size:11px">▼</span>
+    </div>
+    <div class="v17-online-drawer" id="v17-online-drawer"></div>
+  `;
+  footer.parentElement.insertBefore(bar, footer);
+}
+
+function renderAllOnlineLists() {
+  mountBottomOnlineBar();
+  const bn = isBn();
+  const now = Date.now();
+  const uid = auth.currentUser?.uid || '';
+  const active = v17OnlineAll
+    .filter(p => p && p.lastSeenMs && (now - p.lastSeenMs) < 85000)
+    .sort((a, b) => (a.isGuest === b.isGuest ? b.lastSeenMs - a.lastSeenMs : (a.isGuest ? 1 : -1)));
+
+  const cnt = active.length;
+  const lbl = $id('v17-online-lbl');
+  const prev = $id('v17-online-prev');
+  const drawer = $id('v17-online-drawer');
+  if (lbl) lbl.textContent = bn ? `${cnt} জন অনলাইন` : `${cnt} Online Now`;
+  if (prev) {
+    const names = active.slice(0, 3).map(p => p.name || (bn ? 'ভিজিটর' : 'Visitor')).join(', ');
+    prev.textContent = names ? `· ${names}${cnt > 3 ? ` +${cnt - 3}` : ''}` : '';
+  }
+
+  const rowsHtml = active.length
+    ? active.map(p => {
+        const me = (uid && p.uid === uid) || (!uid && p.uid === getGuestId());
+        return `<div class="online-row">
+          <div>
+            <div style="font-weight:700"><span class="live-dot"></span>${esc(p.name || 'Visitor')}${me ? (bn ? ' (আপনি)' : ' (You)') : ''}</div>
+            <div style="font-size:10.5px;color:var(--muted)">${esc(p.status || 'Online')}</div>
+          </div>
+          <span style="font-size:10.5px;font-weight:700;color:var(--ok)">${bn ? 'লাইভ' : 'LIVE'}</span>
+        </div>`;
+      }).join('')
+    : `<div class="game-status" style="margin:0">${bn ? 'এই মুহূর্তে কেউ অনলাইন নেই।' : 'No active players right now.'}</div>`;
+
+  if (drawer) drawer.innerHTML = rowsHtml;
+  if ($id('pvp-online-cnt')) $id('pvp-online-cnt').textContent = String(cnt);
+  if ($id('pvp-online-list')) $id('pvp-online-list').innerHTML = rowsHtml;
+}
+
+async function pingLivePresence() {
+  const u = auth.currentUser;
+  const pg = typeof window.currentPage === 'string' ? window.currentPage : 'home';
+  const docId = u ? u.uid : getGuestId();
+  const name = u ? (u.displayName || u.email.split('@')[0]) : 'Guest Player';
+  try {
+    await setDoc(doc(db, 'presence', docId), {
+      uid: docId,
+      name,
+      isGuest: !u,
+      page: pg,
+      status: pg.startsWith('home') ? 'Browsing Hub' : `Using ${pg}`,
+      lastSeenMs: Date.now(),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  } catch {}
+}
+
+onSnapshot(collection(db, 'presence'), snap => {
+  v17OnlineAll = snap.docs.map(d => d.data());
+  renderAllOnlineLists();
+}, () => { renderAllOnlineLists(); });
+
+setInterval(renderAllOnlineLists, 15000);
+
+onAuthStateChanged(auth, user => {
+  v17User = user;
+  injectChangePasswordBox();
+  patchAuthAndChat();
+  renderStrictChat();
+  if (user) {
+    deleteDoc(doc(db, 'presence', getGuestId())).catch(() => {});
+    watchSingleSession(user);
+  } else {
+    if (unsubSession) { unsubSession(); unsubSession = null; }
+  }
+  pingLivePresence();
+  clearInterval(v17Heartbeat);
+  v17Heartbeat = setInterval(pingLivePresence, 20000);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) pingLivePresence();
+});
+window.addEventListener('pagehide', () => {
+  const id = auth.currentUser ? auth.currentUser.uid : getGuestId();
+  setDoc(doc(db, 'presence', id), { lastSeenMs: 0 }, { merge: true }).catch(() => {});
+});
+
+if (typeof window.updateLanguage === 'function') {
+  const _prevLang = window.updateLanguage;
+  window.updateLanguage = function() {
+    _prevLang();
+    renderStrictChat();
+    renderAllOnlineLists();
+  };
+}
+
+mountBottomOnlineBar();
+patchAuthAndChat();
+pingLivePresence();
+</script>
 </body>
 </html>
