@@ -6620,5 +6620,1106 @@ renderWaHist();renderPassportSheet();drawSpeedo(0);drawCompassDial(0);calcLedCir
   }
 })();
 </script>
+<!-- ==================== V9 CLOUD ARENA DROP-IN (AUTH + 12-GAME LEADERBOARD + 1v1 + LIVE CHAT + HOST ADMIN) ==================== -->
+<style id="v9-cloud-css">
+  .v9-auth-pill{
+    display:inline-flex;align-items:center;gap:5px;padding:0 9px;height:31px;
+    border-radius:9px;background:var(--btn);border:1px solid var(--border);
+    color:var(--text);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+  }
+  .v9-auth-pill.logged{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .v9-host-badge{
+    display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;
+    padding:1px 5px;border-radius:5px;background:var(--accent);color:#fff;margin-left:4px;vertical-align:middle;
+  }
+  .v9-modal-bg{
+    position:fixed;inset:0;background:rgba(2,6,23,.76);backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);z-index:1350;display:none;align-items:center;
+    justify-content:center;padding:16px;
+  }
+  .v9-modal-bg.open{display:flex;animation:fadeSlide .18s ease}
+  .v9-modal{
+    width:100%;max-width:380px;background:var(--card);color:var(--text);
+    border:1px solid var(--border-strong);border-radius:16px;padding:18px;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .v9-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .v9-modal-head h3{font-size:16px;font-weight:700;color:var(--text)}
+  .v9-status-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--border);border-radius:11px;
+    padding:9px 11px;margin-bottom:10px;font-size:12px;
+  }
+  .v9-period-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
+  .v9-pill{
+    padding:7px 4px;border-radius:8px;border:1px solid var(--border);
+    background:var(--btn);color:var(--text);font-size:11.5px;font-weight:600;cursor:pointer;text-align:center;
+  }
+  .v9-pill.active{background:var(--accent);color:#fff;border-color:transparent}
+  .v9-lb-wrap{display:flex;flex-direction:column;gap:6px;max-height:330px;overflow-y:auto}
+  .v9-lb-row{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 11px;
+  }
+  .v9-lb-row.me{border-color:var(--accent);background:var(--accent-soft)}
+  .v9-rank-num{min-width:28px;font-size:13px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+  .v9-lb-main{flex:1;min-width:0}
+  .v9-lb-nm{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v9-lb-meta{font-size:10.5px;color:var(--muted)}
+  .v9-lb-val{font-size:12.5px;font-weight:700;color:var(--text);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+  .v9-del-btn{
+    padding:3px 7px;border-radius:6px;border:1px solid rgba(225,29,72,.35);
+    background:rgba(225,29,72,.12);color:#f43f5e;font-size:10.5px;font-weight:600;cursor:pointer;
+  }
+  .v9-chat-box{
+    height:285px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;
+    background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:9px;
+  }
+  .v9-msg{
+    max-width:86%;padding:8px 10px;border-radius:11px;font-size:12.5px;line-height:1.45;
+    background:var(--box);border:1px solid var(--border);align-self:flex-start;word-break:break-word;
+  }
+  .v9-msg.mine{align-self:flex-end;background:var(--accent-soft);border-color:var(--accent)}
+  .v9-msg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--muted);margin-bottom:3px}
+  .v9-msg-nm{font-weight:700;color:var(--text)}
+  .v9-chat-form{display:flex;gap:7px}
+  .v9-chat-form input{flex:1}
+  .v9-room-code{
+    font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;letter-spacing:3px;
+    color:var(--accent);text-align:center;padding:8px;background:var(--card);
+    border:1px dashed var(--accent);border-radius:10px;margin:8px 0;
+  }
+  .v9-open-rooms{display:flex;flex-direction:column;gap:6px;margin-top:9px;max-height:170px;overflow-y:auto}
+  .v9-room-item{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;
+  }
+  .v9-admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .v9-note{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:6px}
+</style>
+
+<!-- AUTH MODAL (SIGN IN / SIGN UP / PROFILE) -->
+<div class="v9-modal-bg" id="v9-auth-modal" onclick="if(event.target===this)PGCloud.closeAuthModal()">
+  <div class="v9-modal">
+    <div class="v9-modal-head">
+      <h3 id="v9-auth-title">Cloud Account</h3>
+      <button type="button" class="sec-btn" style="padding:4px 9px" onclick="PGCloud.closeAuthModal()">✕</button>
+    </div>
+
+    <!-- LOGGED OUT VIEW -->
+    <div id="v9-auth-forms">
+      <div class="btn-row" style="margin-bottom:11px">
+        <button type="button" class="sec-btn active-btn" id="v9-tab-in" onclick="PGCloud.switchAuthTab('in')">Sign In</button>
+        <button type="button" class="sec-btn" id="v9-tab-up" onclick="PGCloud.switchAuthTab('up')">Sign Up</button>
+      </div>
+      <form onsubmit="PGCloud.submitAuth(event)" style="display:flex;flex-direction:column;gap:8px">
+        <div id="v9-name-wrap" style="display:none">
+          <label class="tool-label">Display Name</label>
+          <input type="text" id="v9-auth-name" class="field-input" maxlength="24" placeholder="Your player name">
+        </div>
+        <div>
+          <label class="tool-label">Email Address</label>
+          <input type="email" id="v9-auth-email" class="field-input" required placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="tool-label">Password (min 6 chars)</label>
+          <input type="password" id="v9-auth-pass" class="field-input" required minlength="6" placeholder="••••••••">
+        </div>
+        <button type="submit" id="v9-auth-submit" class="primary-btn">Sign In</button>
+        <div id="v9-auth-err" style="font-size:11.5px;color:#f43f5e;min-height:16px"></div>
+      </form>
+    </div>
+
+    <!-- LOGGED IN VIEW -->
+    <div id="v9-auth-profile" style="display:none">
+      <div class="result-box" style="margin-top:0;margin-bottom:10px">
+        <div style="font-size:14px;font-weight:700" id="v9-prof-name">Player</div>
+        <div style="font-size:11.5px;color:var(--muted)" id="v9-prof-email">---</div>
+      </div>
+      <label class="tool-label">Update Display Name</label>
+      <div class="btn-row" style="margin-bottom:10px">
+        <input type="text" id="v9-edit-name" class="field-input" maxlength="24" style="flex:2">
+        <button type="button" class="sec-btn" onclick="PGCloud.saveDisplayName()">Save</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="primary-btn" onclick="PGCloud.closeAuthModal();PGCloud.openCloud('lb')">Open Cloud Arena</button>
+        <button type="button" class="sec-btn" style="color:#f43f5e" onclick="PGCloud.logout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOUD ARENA PAGE TEMPLATE (INJECTED AUTOMATICALLY INTO .shell) -->
+<template id="v9-cloud-tpl">
+  <section class="page-view" id="view-cloud">
+    <div class="card-box">
+      <div class="page-head">
+        <span class="page-head-icon"><span class="v8-ico-wrap"><svg class="v8-svg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span></span>
+        <div>
+          <h2>Cloud Arena</h2>
+          <div class="page-sub">12-Game Live Rank · 1v1 Multiplayer · Global Chat</div>
+        </div>
+      </div>
+
+      <div class="v9-status-bar">
+        <div id="v9-cloud-user-info">Guest Mode — Sign in to save scores &amp; play 1v1</div>
+        <button type="button" class="sec-btn" style="padding:5px 10px;font-size:11.5px" id="v9-cloud-auth-btn" onclick="PGCloud.openAuthModal('in')">Sign In / Up</button>
+      </div>
+
+      <div class="sub-tabs" id="v9-cloud-tabs">
+        <button type="button" class="sub-tab active" id="v9-ctab-lb" onclick="PGCloud.switchCloudTab('lb',this)">Live Leaderboard</button>
+        <button type="button" class="sub-tab" id="v9-ctab-pvp" onclick="PGCloud.switchCloudTab('pvp',this)">1v1 Live Match</button>
+        <button type="button" class="sub-tab" id="v9-ctab-chat" onclick="PGCloud.switchCloudTab('chat',this)">Live Chat</button>
+        <button type="button" class="sub-tab hidden" id="v9-ctab-admin" onclick="PGCloud.switchCloudTab('admin',this)">Host Admin</button>
+      </div>
+
+      <!-- TAB 1: 12-GAME REAL-TIME GLOBAL LEADERBOARD -->
+      <div class="sub-panel active" id="v9-panel-lb">
+        <div class="v9-period-row" id="v9-lb-periods">
+          <button type="button" class="v9-pill active" onclick="PGCloud.setLbPeriod('daily',this)">Daily</button>
+          <button type="button" class="v9-pill" onclick="PGCloud.setLbPeriod('weekly',this)">Weekly</button>
+          <button type="button" class="v9-pill" onclick="PGCloud.setLbPeriod('monthly',this)">Monthly</button>
+          <button type="button" class="v9-pill" onclick="PGCloud.setLbPeriod('all',this)">All-Time</button>
+        </div>
+        <div style="margin-bottom:9px">
+          <label class="tool-label">Select Game (All 12 Games Synced Live)</label>
+          <select id="v9-lb-game" class="field-select" onchange="PGCloud.setLbGame(this.value)">
+            <option value="cricket">1. Hand Cricket (Highest Runs)</option>
+            <option value="snake">2. Snake (Highest Score)</option>
+            <option value="2048">3. 2048 Puzzle (Highest Score)</option>
+            <option value="aim">4. Aim Challenge (30s Hits)</option>
+            <option value="rx">5. Reaction Speed (Fastest ms)</option>
+            <option value="typing">6. Typing Speed (Highest WPM)</option>
+            <option value="quiz">7. Quiz Arena (Best Score / 12)</option>
+            <option value="stroop">8. Color Reflex / Stroop (Pts)</option>
+            <option value="simon">9. Neon Simon Memory (Level)</option>
+            <option value="flappy">10. Flappy Bolt (Highest Score)</option>
+            <option value="pianotiles">11. Piano Tiles (Highest Tiles)</option>
+            <option value="brick">12. Brick Breaker (Highest Score)</option>
+          </select>
+        </div>
+        <div class="v9-lb-wrap" id="v9-lb-list">
+          <div class="game-status">Loading live leaderboard...</div>
+        </div>
+        <div class="v9-note">Play any of the 12 games while signed in — your best score automatically syncs to Daily, Weekly, Monthly &amp; All-Time rankings.</div>
+      </div>
+
+      <!-- TAB 2: 1v1 LIVE MULTIPLAYER -->
+      <div class="sub-panel" id="v9-panel-pvp">
+        <!-- LOBBY -->
+        <div id="v9-pvp-lobby">
+          <label class="tool-label">Create a 1v1 Room (Invite a Friend)</label>
+          <div class="btn-row" style="margin-bottom:10px">
+            <button type="button" class="primary-btn" onclick="PGCloud.createRoom('cricket')">Hand Cricket</button>
+            <button type="button" class="primary-btn" onclick="PGCloud.createRoom('ttt')">Tic-Tac-Toe</button>
+            <button type="button" class="primary-btn" onclick="PGCloud.createRoom('c4')">Connect 4</button>
+          </div>
+          <label class="tool-label">Or Join Friend's Room Code</label>
+          <div class="btn-row" style="margin-bottom:10px">
+            <input type="text" id="v9-join-code" class="field-input" maxlength="6" placeholder="Enter 6-letter code" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;flex:2">
+            <button type="button" class="sec-btn" onclick="PGCloud.joinRoom()">Join Room</button>
+          </div>
+          <label class="tool-label">Live Open Rooms (Tap to Join)</label>
+          <div class="v9-open-rooms" id="v9-open-rooms">
+            <div class="game-status" style="margin-bottom:0">No waiting rooms right now. Create one above.</div>
+          </div>
+        </div>
+
+        <!-- ACTIVE ROOM STAGE -->
+        <div id="v9-pvp-stage" style="display:none">
+          <div class="v9-status-bar">
+            <div><strong id="v9-room-title">Room</strong> <span id="v9-room-players" style="color:var(--muted);font-size:11px"></span></div>
+            <div style="display:flex;gap:5px">
+              <button type="button" class="sec-btn" style="padding:4px 8px;font-size:11px" onclick="PGCloud.copyRoomCode()">Copy Code</button>
+              <button type="button" class="sec-btn" style="padding:4px 8px;font-size:11px;color:#f43f5e" onclick="PGCloud.leaveRoom()">Leave</button>
+            </div>
+          </div>
+          <div id="v9-room-code-box" class="v9-room-code">------</div>
+          <div class="game-status" id="v9-pvp-msg">Waiting for opponent...</div>
+          <div id="v9-pvp-board"></div>
+          <button type="button" class="primary-btn hidden" id="v9-pvp-rematch" style="margin-top:9px" onclick="PGCloud.rematchRoom()">Play Rematch</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: LIVE GLOBAL CHAT -->
+      <div class="sub-panel" id="v9-panel-chat">
+        <div class="v9-chat-box" id="v9-chat-list">
+          <div class="game-status" style="margin:auto">Connecting to live chat...</div>
+        </div>
+        <form class="v9-chat-form" onsubmit="PGCloud.sendChat(event)">
+          <input type="text" id="v9-chat-inp" class="field-input" maxlength="240" placeholder="Write a live message..." autocomplete="off">
+          <button type="submit" class="primary-btn" style="width:auto;padding:0 15px">Send</button>
+        </form>
+      </div>
+
+      <!-- TAB 4: HOST / ADMIN PANEL (ONLY FOR princegupta6364@gmail.com) -->
+      <div class="sub-panel" id="v9-panel-admin">
+        <div class="v9-status-bar">
+          <div><strong>Host Control Center</strong><span class="v9-host-badge">ADMIN</span></div>
+          <span style="font-size:11px;color:var(--muted)">princegupta6364@gmail.com</span>
+        </div>
+        <div class="v9-admin-grid">
+          <div class="stat-pill"><span class="stat-label">Cloud Scores</span><span class="stat-val" id="v9-adm-scores">--</span></div>
+          <div class="stat-pill"><span class="stat-label">Live Messages</span><span class="stat-val" id="v9-adm-msgs">--</span></div>
+        </div>
+        <div class="btn-row" style="margin-bottom:10px">
+          <button type="button" class="sec-btn" onclick="PGCloud.clearFinishedRooms()">Clean Old 1v1 Rooms</button>
+          <button type="button" class="sec-btn" style="color:#f43f5e" onclick="PGCloud.clearGameLb()">Reset Selected Game Rank</button>
+        </div>
+        <label class="tool-label">Contact Form Inquiries (Cloud Inbox)</label>
+        <div class="v9-lb-wrap" id="v9-adm-inquiries" style="max-height:220px">
+          <div class="game-status">No cloud inquiries yet.</div>
+        </div>
+      </div>
+    </div>
+    <div class="quick-pager">
+      <a href="#home2" class="pager-btn" onclick="openPage('home2');return false;">← Games</a>
+      <a href="#home" class="pager-btn" onclick="openPage('home');return false;">Profile Home</a>
+    </div>
+  </section>
+</template>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, signOut, updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc,
+  collection, query, where, onSnapshot, getDocs, runTransaction, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* 1. FIREBASE INIT (PRINCE-HUB-B0990) */
+const firebaseConfig = {
+  apiKey: "AIzaSyAAPPswz9jJmgMHOLN3ys9A8YZycvZ64zk",
+  authDomain: "prince-hub-b0990.firebaseapp.com",
+  projectId: "prince-hub-b0990",
+  storageBucket: "prince-hub-b0990.firebasestorage.app",
+  messagingSenderId: "482894366568",
+  appId: "1:482894366568:web:2b7e315aecbf5dd144b8dd"
+};
+const ADMIN_EMAIL = "princegupta6364@gmail.com";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* HELPERS */
+const $id = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const toast = m => { if (typeof window.showToast === 'function') window.showToast(m); };
+
+function getPeriodKeys(d = new Date()) {
+  const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+  const dayKey = `${y}-${m}-${day}`;
+  const monthKey = `${y}-${m}`;
+  const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = tmp.getUTCDay() || 7;
+  tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+  const weekKey = `${tmp.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+  return { dayKey, weekKey, monthKey };
+}
+
+const GAME_META = {
+  cricket: { name: 'Hand Cricket', unit: 'Runs', asc: false },
+  snake: { name: 'Snake', unit: 'Pts', asc: false },
+  '2048': { name: '2048', unit: 'Pts', asc: false },
+  aim: { name: 'Aim Challenge', unit: 'Hits', asc: false },
+  rx: { name: 'Reaction Speed', unit: 'ms', asc: true },
+  typing: { name: 'Typing WPM', unit: 'WPM', asc: false },
+  quiz: { name: 'Quiz Arena', unit: '/12', asc: false },
+  stroop: { name: 'Color Reflex', unit: 'Pts', asc: false },
+  simon: { name: 'Neon Simon', unit: 'Lvl', asc: false },
+  flappy: { name: 'Flappy Bolt', unit: 'Pts', asc: false },
+  pianotiles: { name: 'Piano Tiles', unit: 'Tiles', asc: false },
+  brick: { name: 'Brick Breaker', unit: 'Pts', asc: false }
+};
+
+/* STATE */
+let curUser = null;
+let isAdmin = false;
+let authMode = 'in';
+let lbPeriod = 'daily';
+let lbGame = 'cricket';
+let unsubLb = null;
+let unsubChat = null;
+let unsubRooms = null;
+let unsubActiveRoom = null;
+let unsubInq = null;
+let activeRoomCode = '';
+let activeRoomData = null;
+let cachedLbDocs = [];
+const debounceMap = {};
+
+/* 2. INJECT CLOUD ARENA VIEW, TOP-BAR AUTH PILL & PAGE 2 CARD (ZERO DELETION) */
+(function mountCloudUI() {
+  const shell = document.querySelector('.shell');
+  const footer = shell && shell.querySelector('.footer');
+  const tpl = $id('v9-cloud-tpl');
+  if (tpl && shell && footer && !$id('view-cloud')) {
+    shell.insertBefore(tpl.content.cloneNode(true), footer);
+  }
+
+  const topCtrl = document.querySelector('.top-controls');
+  if (topCtrl && !$id('v9-top-auth')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'v9-top-auth';
+    btn.className = 'v9-auth-pill';
+    btn.textContent = 'Sign In';
+    btn.onclick = () => PGCloud.openAuthModal('in');
+    topCtrl.insertBefore(btn, topCtrl.firstChild);
+  }
+
+  const g2 = $id('home2-youth-grid');
+  if (g2 && !$id('v9-cloud-card')) {
+    const a = document.createElement('a');
+    a.id = 'v9-cloud-card';
+    a.href = '#cloud';
+    a.className = 'zone-card wide';
+    a.setAttribute('data-sfx', 'space');
+    a.onclick = e => { e.preventDefault(); PGCloud.openCloud('lb'); };
+    a.innerHTML = `<span class="zone-icon"><span class="v8-ico-wrap"><svg class="v8-svg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span></span><div><span class="zone-title">Cloud Arena — 1v1, Live Rank &amp; Chat</span><span class="zone-desc">Sign In · 12-Game Daily/Weekly/Monthly Leaderboard · Real-Time 1v1 &amp; Chat</span></div>`;
+    g2.insertBefore(a, g2.firstChild);
+  }
+
+  const qlb = $id('q-lb');
+  if (qlb && !$id('v9-qlb-jump')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'v9-qlb-jump';
+    b.className = 'primary-btn';
+    b.style.marginBottom = '9px';
+    b.textContent = 'Open Live Cloud Leaderboard (12 Games · Daily/Weekly/Monthly)';
+    b.onclick = () => PGCloud.openCloud('lb');
+    qlb.insertBefore(b, qlb.firstChild);
+  }
+
+  if (typeof window.ALL_SEARCH !== 'undefined' && Array.isArray(window.ALL_SEARCH)) {
+    window.ALL_SEARCH.push(
+      { id: 'cloud', t: 'Cloud Arena (1v1 & Live Rank)', d: '12-Game Global Rank, 1v1 & Chat', k: 'cloud leaderboard 1v1 multiplayer live chat sign in login admin rank daily weekly monthly' }
+    );
+  }
+})();
+
+/* 3. AUTHENTICATION & HOST ADMIN DETECTION */
+function updateAuthUI() {
+  const topBtn = $id('v9-top-auth');
+  const info = $id('v9-cloud-user-info');
+  const cBtn = $id('v9-cloud-auth-btn');
+  const admTab = $id('v9-ctab-admin');
+
+  if (curUser) {
+    const name = curUser.displayName || curUser.email.split('@')[0];
+    const badge = isAdmin ? '<span class="v9-host-badge">HOST</span>' : '';
+    if (topBtn) {
+      topBtn.classList.add('logged');
+      topBtn.innerHTML = esc(name.split(' ')[0].slice(0, 10)) + (isAdmin ? '<span class="v9-host-badge">HOST</span>' : '');
+    }
+    if (info) info.innerHTML = `Signed in as <strong>${esc(name)}</strong>${badge}`;
+    if (cBtn) cBtn.textContent = 'Account';
+    if (admTab) admTab.classList.toggle('hidden', !isAdmin);
+
+    /* Sync player name to existing game inputs */
+    try { localStorage.setItem('pg_player', JSON.stringify(name)); } catch {}
+    ['player-name-games', 'player-name-quiz', 'gb-name'].forEach(id => {
+      const el = $id(id); if (el) el.value = name;
+    });
+    if ($id('v9-prof-name')) $id('v9-prof-name').innerHTML = esc(name) + badge;
+    if ($id('v9-prof-email')) $id('v9-prof-email').textContent = curUser.email;
+    if ($id('v9-edit-name')) $id('v9-edit-name').value = name;
+    if ($id('v9-auth-forms')) $id('v9-auth-forms').style.display = 'none';
+    if ($id('v9-auth-profile')) $id('v9-auth-profile').style.display = 'block';
+    if (isAdmin) startAdminInquiriesListener();
+  } else {
+    if (topBtn) { topBtn.classList.remove('logged'); topBtn.textContent = 'Sign In'; }
+    if (info) info.textContent = 'Guest Mode — Sign in to save scores, chat & play 1v1';
+    if (cBtn) cBtn.textContent = 'Sign In / Up';
+    if (admTab) admTab.classList.add('hidden', true);
+    if ($id('v9-auth-forms')) $id('v9-auth-forms').style.display = 'block';
+    if ($id('v9-auth-profile')) $id('v9-auth-profile').style.display = 'none';
+    if (unsubInq) { unsubInq(); unsubInq = null; }
+  }
+  renderLbFromCache();
+}
+
+onAuthStateChanged(auth, async user => {
+  curUser = user;
+  isAdmin = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+  updateAuthUI();
+  if (user) {
+    try {
+      await setDoc(doc(db, 'users', user.uid), {
+        uid: user.uid,
+        name: user.displayName || user.email.split('@')[0],
+        email: user.email,
+        role: isAdmin ? 'admin' : 'user',
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } catch {}
+  }
+});
+
+/* 4. CLOUD SCORE UPLOADER FOR ALL 12 GAMES */
+async function uploadCloudScore(game, rawScore, label) {
+  const score = Number(rawScore);
+  if (!GAME_META[game] || !isFinite(score) || score <= 0) return;
+  if (!curUser) return;
+
+  const { dayKey, weekKey, monthKey } = getPeriodKeys();
+  const docId = `${game}_${dayKey}_${curUser.uid}`;
+  const ref = doc(db, 'leaderboards', docId);
+  const name = curUser.displayName || curUser.email.split('@')[0];
+  const asc = GAME_META[game].asc;
+
+  try {
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      const old = Number(snap.data().score);
+      if (isFinite(old) && (asc ? score >= old : score <= old)) return;
+    }
+    await setDoc(ref, {
+      uid: curUser.uid,
+      name,
+      email: curUser.email,
+      isAdmin,
+      game,
+      score,
+      label: label || `${score} ${GAME_META[game].unit}`,
+      dayKey,
+      weekKey,
+      monthKey,
+      updatedAtMs: Date.now(),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    toast(`Cloud Rank Saved: ${GAME_META[game].name} (${label || score})`);
+  } catch (e) {
+    console.warn('Cloud score sync error:', e?.message || e);
+  }
+}
+
+function scheduleCloudScore(game, score, label, delayMs = 0) {
+  if (!curUser) return;
+  clearTimeout(debounceMap[game]);
+  if (delayMs > 0) {
+    debounceMap[game] = setTimeout(() => uploadCloudScore(game, score, label), delayMs);
+  } else {
+    uploadCloudScore(game, score, label);
+  }
+}
+
+/* HOOK EXISTING 12 GAMES WITHOUT TOUCHING EXISTING CODE */
+if (typeof window.submitScore === 'function') {
+  const _origSubmit = window.submitScore;
+  window.submitScore = function(game, score, label) {
+    _origSubmit(game, score, label);
+    const delay = game === '2048' ? 1400 : 0;
+    scheduleCloudScore(game, score, label, delay);
+  };
+}
+if (typeof window.hcPlay === 'function') {
+  const _origHc = window.hcPlay;
+  window.hcPlay = function(n) {
+    const wasWon = ($id('hc-status')?.textContent || '').includes('WON!');
+    _origHc(n);
+    const st = $id('hc-status')?.textContent || '';
+    if (!wasWon && st.includes('chased') && st.includes('WON!')) {
+      const runs = parseInt($id('hc-you')?.textContent, 10) || 0;
+      if (runs > 0) scheduleCloudScore('cricket', runs, `${runs} Runs`);
+    }
+  };
+}
+if (typeof window.rxClick === 'function') {
+  const _origRx = window.rxClick;
+  window.rxClick = function() {
+    const prev = $id('rx-last')?.textContent || '';
+    _origRx();
+    const title = $id('rx-title')?.textContent || '';
+    const cur = $id('rx-last')?.textContent || '';
+    if (title.includes('ms!') && cur !== prev) {
+      const ms = parseInt(cur, 10);
+      if (ms >= 80 && ms <= 5000) scheduleCloudScore('rx', ms, `${ms} ms`);
+    }
+  };
+}
+if (typeof window.showToast === 'function') {
+  const _origToast = window.showToast;
+  window.showToast = function(msg) {
+    _origToast(msg);
+    const s = String(msg || '');
+    let m;
+    if ((m = s.match(/Color Reflex Score:\s*(\d+)/i))) {
+      scheduleCloudScore('stroop', +m[1], `${m[1]} Pts`);
+    } else if ((m = s.match(/Reached Level\s*(\d+)/i))) {
+      const lvl = Math.max(0, +m[1] - 1);
+      if (lvl > 0) scheduleCloudScore('simon', lvl, `Lvl ${lvl}`);
+    } else if ((m = s.match(/Flappy Bolt Score:\s*(\d+)/i))) {
+      scheduleCloudScore('flappy', +m[1], `${m[1]} Pts`);
+    } else if ((m = s.match(/Piano Tiles Score:\s*(\d+)/i))) {
+      scheduleCloudScore('pianotiles', +m[1], `${m[1]} Tiles`);
+    } else if (/Sentence completed|Time up/i.test(s) && $id('g-type')?.classList.contains('active')) {
+      const wpm = parseInt($id('tp-wpm')?.textContent, 10) || 0;
+      if (wpm > 0) scheduleCloudScore('typing', wpm, `${wpm} WPM`);
+    } else if ((m = s.match(/(?:Game Over!|All Bricks Cleared!)\s*Score:\s*(\d+)/i)) && $id('a3-brick')?.classList.contains('active')) {
+      scheduleCloudScore('brick', +m[1], `${m[1]} Pts`);
+    }
+  };
+}
+
+/* ALSO SYNC CONTACT FORM INQUIRIES TO CLOUD INBOX FOR HOST ADMIN */
+if (typeof window.sendInquiry === 'function') {
+  const _origInq = window.sendInquiry;
+  window.sendInquiry = function(e) {
+    const name = ($id('sender-name')?.value || '').trim();
+    const message = ($id('sender-msg')?.value || '').trim();
+    _origInq(e);
+    if (name && message) {
+      addDoc(collection(db, 'inquiries'), {
+        name, message,
+        uid: curUser ? curUser.uid : 'guest',
+        email: curUser ? curUser.email : '',
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      }).catch(() => {});
+    }
+  };
+}
+
+/* 5. REAL-TIME LEADERBOARD LISTENER (DAILY / WEEKLY / MONTHLY / ALL-TIME) */
+function subscribeLeaderboard() {
+  if (unsubLb) { unsubLb(); unsubLb = null; }
+  const q = query(collection(db, 'leaderboards'), where('game', '==', lbGame));
+  unsubLb = onSnapshot(q, snap => {
+    cachedLbDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if ($id('v9-adm-scores')) $id('v9-adm-scores').textContent = cachedLbDocs.length;
+    renderLbFromCache();
+  }, err => {
+    const box = $id('v9-lb-list');
+    if (box) box.innerHTML = `<div class="game-status">Could not load leaderboard (${esc(err.code || 'check rules')}).</div>`;
+  });
+}
+
+function renderLbFromCache() {
+  const box = $id('v9-lb-list');
+  if (!box) return;
+  const { dayKey, weekKey, monthKey } = getPeriodKeys();
+  const meta = GAME_META[lbGame] || { asc: false, unit: 'Pts' };
+
+  const filtered = cachedLbDocs.filter(d => {
+    if (lbPeriod === 'daily') return d.dayKey === dayKey;
+    if (lbPeriod === 'weekly') return d.weekKey === weekKey;
+    if (lbPeriod === 'monthly') return d.monthKey === monthKey;
+    return true;
+  });
+
+  const bestByUser = new Map();
+  for (const row of filtered) {
+    const key = row.uid || row.id;
+    const prev = bestByUser.get(key);
+    if (!prev || (meta.asc ? row.score < prev.score : row.score > prev.score)) {
+      bestByUser.set(key, row);
+    }
+  }
+  const ranked = [...bestByUser.values()].sort((a, b) => meta.asc ? a.score - b.score : b.score - a.score).slice(0, 50);
+
+  if (!ranked.length) {
+    box.innerHTML = `<div class="game-status">No ${esc(lbPeriod)} scores yet for ${esc(meta.name)}. Be the first to set a record!</div>`;
+    return;
+  }
+
+  box.innerHTML = ranked.map((r, i) => {
+    const mine = curUser && r.uid === curUser.uid;
+    const badge = r.isAdmin ? '<span class="v9-host-badge">HOST</span>' : '';
+    const delBtn = isAdmin ? `<button type="button" class="v9-del-btn" onclick="PGCloud.deleteScore('${esc(r.id)}')">Del</button>` : '';
+    const dt = r.updatedAtMs ? new Date(r.updatedAtMs).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) : '';
+    return `<div class="v9-lb-row ${mine ? 'me' : ''}">
+      <span class="v9-rank-num">#${i + 1}</span>
+      <div class="v9-lb-main">
+        <div class="v9-lb-nm">${esc(r.name || 'Player')}${badge}</div>
+        <div class="v9-lb-meta">${esc(dt)}</div>
+      </div>
+      <div class="v9-lb-val">${esc(r.label || (r.score + ' ' + meta.unit))}</div>
+      ${delBtn}
+    </div>`;
+  }).join('');
+}
+
+/* 6. REAL-TIME LIVE GLOBAL CHAT (USES guestbook COLLECTION FOR RULE COMPATIBILITY) */
+function subscribeLiveChat() {
+  if (unsubChat) return;
+  unsubChat = onSnapshot(collection(db, 'guestbook'), snap => {
+    const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0))
+      .slice(-60);
+    if ($id('v9-adm-msgs')) $id('v9-adm-msgs').textContent = snap.size;
+    const box = $id('v9-chat-list');
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = '<div class="game-status" style="margin:auto">No messages yet. Say hello!</div>';
+      return;
+    }
+    box.innerHTML = list.map(m => {
+      const mine = curUser && m.uid === curUser.uid;
+      const badge = m.isAdmin ? '<span class="v9-host-badge">HOST</span>' : '';
+      const tm = m.createdAtMs ? new Date(m.createdAtMs).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '';
+      const del = (isAdmin || mine) ? `<button type="button" class="v9-del-btn" onclick="PGCloud.deleteChat('${esc(m.id)}')">✕</button>` : '';
+      return `<div class="v9-msg ${mine ? 'mine' : ''}">
+        <div class="v9-msg-top"><span class="v9-msg-nm">${esc(m.name || m.n || 'User')}${badge}</span><span>${esc(tm)} ${del}</span></div>
+        <div>${esc(m.text || m.msg || m.m || '')}</div>
+      </div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }, err => {
+    const box = $id('v9-chat-list');
+    if (box) box.innerHTML = `<div class="game-status">Sign in to view/send live chat (${esc(err.code || '')}).</div>`;
+  });
+}
+
+/* 7. REAL-TIME 1v1 MULTIPLAYER (HAND CRICKET, TIC-TAC-TOE, CONNECT 4) */
+function initialRoomState(game) {
+  if (game === 'ttt') return { board: Array(9).fill(''), turn: 'H', winner: '', winLine: [] };
+  if (game === 'c4') return { board: Array(42).fill(0), turn: 'H', winner: '', winLine: [] };
+  return { inn: 1, bat: 'H', hRuns: 0, gRuns: 0, target: 0, hPick: 0, gPick: 0, lastH: 0, lastG: 0, log: 'Innings 1: Host bats first! Both pick 1-6.', winner: '' };
+}
+
+function subscribeOpenRooms() {
+  if (unsubRooms) return;
+  const q = query(collection(db, 'rooms'), where('status', '==', 'waiting'));
+  unsubRooms = onSnapshot(q, snap => {
+    const box = $id('v9-open-rooms');
+    if (!box) return;
+    const now = Date.now();
+    const rooms = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(r => !r.createdAtMs || (now - r.createdAtMs) < 3600000)
+      .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    if (!rooms.length) {
+      box.innerHTML = '<div class="game-status" style="margin-bottom:0">No waiting rooms right now. Create one above.</div>';
+      return;
+    }
+    const gLabel = { cricket: 'Hand Cricket', ttt: 'Tic-Tac-Toe', c4: 'Connect 4' };
+    box.innerHTML = rooms.map(r => `<div class="v9-room-item">
+      <div><strong>${esc(gLabel[r.game] || r.game)}</strong> · <span style="color:var(--muted)">${esc(r.hostName)} (${esc(r.code)})</span></div>
+      <button type="button" class="sec-btn" style="padding:4px 10px;font-size:11px" onclick="PGCloud.joinRoom('${esc(r.code)}')">Join</button>
+    </div>`).join('');
+  }, () => {});
+}
+
+function attachRoom(code) {
+  if (unsubActiveRoom) { unsubActiveRoom(); unsubActiveRoom = null; }
+  activeRoomCode = code;
+  $id('v9-pvp-lobby').style.display = 'none';
+  $id('v9-pvp-stage').style.display = 'block';
+  $id('v9-room-code-box').textContent = code;
+
+  unsubActiveRoom = onSnapshot(doc(db, 'rooms', code), snap => {
+    if (!snap.exists()) {
+      toast('Room was closed.');
+      PGCloud.leaveRoom();
+      return;
+    }
+    activeRoomData = snap.data();
+    renderActiveRoom();
+  });
+}
+
+function renderActiveRoom() {
+  const r = activeRoomData;
+  if (!r || !curUser) return;
+  const myRole = r.hostUid === curUser.uid ? 'H' : (r.guestUid === curUser.uid ? 'G' : 'S');
+  const gLabel = { cricket: '1v1 Hand Cricket', ttt: '1v1 Tic-Tac-Toe', c4: '1v1 Connect 4' };
+  $id('v9-room-title').textContent = gLabel[r.game] || r.game;
+  $id('v9-room-players').textContent = `${r.hostName} vs ${r.guestName || 'Waiting...'}`;
+  $id('v9-room-code-box').style.display = r.status === 'waiting' ? 'block' : 'none';
+
+  const msgEl = $id('v9-pvp-msg');
+  const brdEl = $id('v9-pvp-board');
+  const remBtn = $id('v9-pvp-rematch');
+
+  if (r.status === 'waiting') {
+    msgEl.textContent = `Share room code ${r.code} with your friend to start!`;
+    brdEl.innerHTML = '';
+    remBtn.classList.add('hidden');
+    return;
+  }
+
+  const st = r.state || {};
+  remBtn.classList.toggle('hidden', !st.winner);
+
+  if (r.game === 'ttt') {
+    if (st.winner === 'DRAW') msgEl.textContent = 'Match Drawn!';
+    else if (st.winner) msgEl.textContent = `${st.winner === 'H' ? r.hostName : r.guestName} Wins!`;
+    else msgEl.textContent = st.turn === myRole ? `Your Turn (${myRole === 'H' ? 'X' : 'O'})` : `Waiting for ${st.turn === 'H' ? r.hostName : r.guestName}...`;
+
+    const winLine = st.winLine || [];
+    brdEl.innerHTML = `<div class="ttt-board">${(st.board || []).map((v, i) =>
+      `<button type="button" class="ttt-cell ${v.toLowerCase()} ${winLine.includes(i) ? 'win' : ''}" onclick="PGCloud.playTtt(${i})">${v}</button>`
+    ).join('')}</div>`;
+  } else if (r.game === 'c4') {
+    if (st.winner === 'DRAW') msgEl.textContent = 'Match Drawn!';
+    else if (st.winner) msgEl.textContent = `${st.winner === 'H' ? r.hostName : r.guestName} Connected 4!`;
+    else msgEl.textContent = st.turn === myRole ? `Your Turn (${myRole === 'H' ? 'Blue' : 'Gold'})` : `Waiting for ${st.turn === 'H' ? r.hostName : r.guestName}...`;
+
+    const winLine = st.winLine || [];
+    let html = '<div class="c4-board">';
+    for (let i = 0; i < 42; i++) {
+      const v = (st.board || [])[i] || 0;
+      const col = i % 7;
+      html += `<div class="c4-cell ${v === 1 ? 'p1' : v === 2 ? 'p2' : ''} ${winLine.includes(i) ? 'win' : ''}" onclick="PGCloud.playC4(${col})"></div>`;
+    }
+    html += '</div>';
+    brdEl.innerHTML = html;
+  } else if (r.game === 'cricket') {
+    const myPicked = myRole === 'H' ? st.hPick : st.gPick;
+    const roleTxt = st.bat === myRole ? 'BATTING' : 'BOWLING';
+    if (st.winner === 'DRAW') msgEl.textContent = `Match Tied! Both scored ${st.hRuns}`;
+    else if (st.winner) msgEl.textContent = `${st.winner === 'H' ? r.hostName : r.guestName} Wins the Match! (${r.hostName}: ${st.hRuns} | ${r.guestName}: ${st.gRuns})`;
+    else msgEl.textContent = `${st.log} | You are ${roleTxt}` + (myPicked ? ` (Locked: ${myPicked} — waiting for opponent)` : '');
+
+    const lastStr = st.lastH ? `Last Ball: ${esc(r.hostName)} picked ${st.lastH}, ${esc(r.guestName)} picked ${st.lastG}` : 'Pick a number 1–6 simultaneously';
+    brdEl.innerHTML = `
+      <div class="stat-strip">
+        <div class="stat-pill"><span class="stat-label">${esc(r.hostName)}</span><span class="stat-val">${st.hRuns || 0}</span></div>
+        <div class="stat-pill"><span class="stat-label">${esc(r.guestName)}</span><span class="stat-val">${st.gRuns || 0}</span></div>
+        <div class="stat-pill"><span class="stat-label">Target</span><span class="stat-val">${st.target || '--'}</span></div>
+      </div>
+      <div style="text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:8px">${lastStr}</div>
+      <div class="hc-grid">${[1, 2, 3, 4, 5, 6].map(n =>
+        `<button type="button" class="hc-btn" ${myPicked || st.winner ? 'disabled style="opacity:.5"' : ''} onclick="PGCloud.playHc(${n})">${n}</button>`
+      ).join('')}</div>`;
+  }
+}
+
+/* 8. HOST ADMIN INQUIRIES LISTENER */
+function startAdminInquiriesListener() {
+  if (!isAdmin || unsubInq) return;
+  unsubInq = onSnapshot(collection(db, 'inquiries'), snap => {
+    const box = $id('v9-adm-inquiries');
+    if (!box) return;
+    const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    if (!rows.length) { box.innerHTML = '<div class="game-status">No cloud inquiries yet.</div>'; return; }
+    box.innerHTML = rows.map(x => `<div class="v9-lb-row">
+      <div class="v9-lb-main">
+        <div class="v9-lb-nm">${esc(x.name || 'Visitor')} <span style="font-size:10px;color:var(--muted)">${esc(x.email || '')}</span></div>
+        <div class="v9-lb-meta" style="color:var(--text);margin-top:2px">${esc(x.message || x.msg || '')}</div>
+      </div>
+      <button type="button" class="v9-del-btn" onclick="PGCloud.deleteInquiry('${esc(x.id)}')">Del</button>
+    </div>`).join('');
+  }, () => {});
+}
+
+/* 9. PUBLIC API FOR UI HANDLERS */
+window.PGCloud = {
+  openAuthModal(mode = 'in') {
+    this.switchAuthTab(mode);
+    $id('v9-auth-err').textContent = '';
+    $id('v9-auth-modal').classList.add('open');
+  },
+  closeAuthModal() { $id('v9-auth-modal').classList.remove('open'); },
+  switchAuthTab(mode) {
+    authMode = mode;
+    $id('v9-tab-in').classList.toggle('active-btn', mode === 'in');
+    $id('v9-tab-up').classList.toggle('active-btn', mode === 'up');
+    $id('v9-name-wrap').style.display = mode === 'up' ? 'block' : 'none';
+    $id('v9-auth-submit').textContent = mode === 'up' ? 'Create Account' : 'Sign In';
+    $id('v9-auth-err').textContent = '';
+  },
+  async submitAuth(e) {
+    e.preventDefault();
+    const email = $id('v9-auth-email').value.trim();
+    const pass = $id('v9-auth-pass').value;
+    const name = $id('v9-auth-name').value.trim();
+    const errEl = $id('v9-auth-err');
+    const btn = $id('v9-auth-submit');
+    errEl.textContent = '';
+    btn.disabled = true;
+    try {
+      if (authMode === 'up') {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const disp = name || email.split('@')[0];
+        await updateProfile(cred.user, { displayName: disp });
+        await setDoc(doc(db, 'users', cred.user.uid), {
+          uid: cred.user.uid, name: disp, email,
+          role: email.toLowerCase() === ADMIN_EMAIL ? 'admin' : 'user',
+          createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+        }, { merge: true });
+        toast('Account created! Welcome ' + disp);
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+        toast('Signed in successfully!');
+      }
+      this.closeAuthModal();
+    } catch (err) {
+      errEl.textContent = (err.code || err.message || 'Authentication failed').replace('auth/', '');
+    } finally {
+      btn.disabled = false;
+    }
+  },
+  async saveDisplayName() {
+    if (!curUser) return;
+    const nm = $id('v9-edit-name').value.trim();
+    if (!nm) return toast('Enter a valid name');
+    try {
+      await updateProfile(curUser, { displayName: nm });
+      await setDoc(doc(db, 'users', curUser.uid), { name: nm, updatedAt: serverTimestamp() }, { merge: true });
+      updateAuthUI();
+      toast('Display name updated!');
+    } catch { toast('Could not update name'); }
+  },
+  async logout() {
+    await signOut(auth);
+    this.closeAuthModal();
+    toast('Signed out');
+  },
+  openCloud(tab = 'lb') {
+    if (typeof window.openPage === 'function') window.openPage('cloud');
+    this.switchCloudTab(tab, $id('v9-ctab-' + tab));
+    subscribeLeaderboard();
+    subscribeLiveChat();
+    subscribeOpenRooms();
+  },
+  switchCloudTab(tab, btn) {
+    const view = $id('view-cloud');
+    if (!view) return;
+    view.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+    view.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+    if ($id('v9-panel-' + tab)) $id('v9-panel-' + tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+    if (tab === 'lb') subscribeLeaderboard();
+    if (tab === 'chat') subscribeLiveChat();
+    if (tab === 'pvp') subscribeOpenRooms();
+    if (tab === 'admin' && isAdmin) startAdminInquiriesListener();
+  },
+  setLbPeriod(p, btn) {
+    lbPeriod = p;
+    $id('v9-lb-periods').querySelectorAll('.v9-pill').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderLbFromCache();
+  },
+  setLbGame(g) {
+    lbGame = g;
+    subscribeLeaderboard();
+  },
+  async deleteScore(docId) {
+    if (!isAdmin) return;
+    try { await deleteDoc(doc(db, 'leaderboards', docId)); toast('Score removed'); } catch { toast('Delete failed'); }
+  },
+  async sendChat(e) {
+    e.preventDefault();
+    if (!curUser) { this.openAuthModal('in'); return toast('Sign in to send chat messages'); }
+    const inp = $id('v9-chat-inp');
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = '';
+    try {
+      await addDoc(collection(db, 'guestbook'), {
+        uid: curUser.uid,
+        name: curUser.displayName || curUser.email.split('@')[0],
+        isAdmin,
+        text,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+    } catch { toast('Could not send message'); }
+  },
+  async deleteChat(docId) {
+    try { await deleteDoc(doc(db, 'guestbook', docId)); toast('Message deleted'); } catch { toast('Delete failed'); }
+  },
+  async createRoom(game) {
+    if (!curUser) { this.openAuthModal('in'); return toast('Sign in to create a 1v1 room'); }
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    try {
+      await setDoc(doc(db, 'rooms', code), {
+        code, game, status: 'waiting',
+        hostUid: curUser.uid,
+        hostName: curUser.displayName || curUser.email.split('@')[0],
+        guestUid: '', guestName: '',
+        createdAtMs: Date.now(), updatedAtMs: Date.now(),
+        createdAt: serverTimestamp(),
+        state: initialRoomState(game)
+      });
+      attachRoom(code);
+      toast('Room created: ' + code);
+    } catch { toast('Could not create room'); }
+  },
+  async joinRoom(codeArg) {
+    if (!curUser) { this.openAuthModal('in'); return toast('Sign in to join a 1v1 room'); }
+    const code = (codeArg || $id('v9-join-code').value || '').trim().toUpperCase();
+    if (code.length < 4) return toast('Enter a valid 6-letter room code');
+    const ref = doc(db, 'rooms', code);
+    try {
+      const snap = await getDoc(ref);
+      if (!snap.exists()) return toast('Room not found');
+      const r = snap.data();
+      if (r.hostUid === curUser.uid || r.guestUid === curUser.uid) {
+        attachRoom(code); return;
+      }
+      if (r.status !== 'waiting') return toast('Room is already full');
+      await updateDoc(ref, {
+        guestUid: curUser.uid,
+        guestName: curUser.displayName || curUser.email.split('@')[0],
+        status: 'playing',
+        updatedAtMs: Date.now()
+      });
+      attachRoom(code);
+      toast('Joined room ' + code);
+    } catch { toast('Could not join room'); }
+  },
+  async leaveRoom() {
+    if (unsubActiveRoom) { unsubActiveRoom(); unsubActiveRoom = null; }
+    if (activeRoomCode && activeRoomData && curUser && activeRoomData.hostUid === curUser.uid && activeRoomData.status === 'waiting') {
+      deleteDoc(doc(db, 'rooms', activeRoomCode)).catch(() => {});
+    }
+    activeRoomCode = ''; activeRoomData = null;
+    $id('v9-pvp-stage').style.display = 'none';
+    $id('v9-pvp-lobby').style.display = 'block';
+  },
+  copyRoomCode() {
+    if (!activeRoomCode) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(activeRoomCode);
+    toast('Copied room code: ' + activeRoomCode);
+  },
+  async rematchRoom() {
+    if (!activeRoomCode || !activeRoomData) return;
+    await updateDoc(doc(db, 'rooms', activeRoomCode), {
+      state: initialRoomState(activeRoomData.game),
+      status: 'playing',
+      updatedAtMs: Date.now()
+    });
+  },
+  async playTtt(idx) {
+    const r = activeRoomData;
+    if (!r || !curUser || r.status !== 'playing') return;
+    const role = r.hostUid === curUser.uid ? 'H' : (r.guestUid === curUser.uid ? 'G' : '');
+    const st = { ...(r.state || {}), board: [...(r.state?.board || Array(9).fill(''))] };
+    if (!role || st.winner || st.turn !== role || st.board[idx]) return;
+    st.board[idx] = role === 'H' ? 'X' : 'O';
+    const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const w = lines.find(([a,b,c]) => st.board[a] && st.board[a] === st.board[b] && st.board[a] === st.board[c]);
+    if (w) { st.winner = role; st.winLine = w; }
+    else if (!st.board.includes('')) st.winner = 'DRAW';
+    else st.turn = role === 'H' ? 'G' : 'H';
+    await updateDoc(doc(db, 'rooms', activeRoomCode), { state: st, updatedAtMs: Date.now() });
+  },
+  async playC4(col) {
+    const r = activeRoomData;
+    if (!r || !curUser || r.status !== 'playing') return;
+    const role = r.hostUid === curUser.uid ? 'H' : (r.guestUid === curUser.uid ? 'G' : '');
+    const st = { ...(r.state || {}), board: [...(r.state?.board || Array(42).fill(0))] };
+    if (!role || st.winner || st.turn !== role) return;
+    let row = -1;
+    for (let rr = 5; rr >= 0; rr--) { if (!st.board[rr * 7 + col]) { row = rr; break; } }
+    if (row < 0) return;
+    const p = role === 'H' ? 1 : 2;
+    st.board[row * 7 + col] = p;
+    const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+    let winLine = null;
+    for (let rr = 0; rr < 6 && !winLine; rr++) {
+      for (let cc = 0; cc < 7 && !winLine; cc++) {
+        if (st.board[rr * 7 + cc] !== p) continue;
+        for (const [dr, dc] of dirs) {
+          const ln = [rr * 7 + cc];
+          for (let k = 1; k < 4; k++) {
+            const nr = rr + dr * k, nc = cc + dc * k;
+            if (nr >= 0 && nr < 6 && nc >= 0 && nc < 7 && st.board[nr * 7 + nc] === p) ln.push(nr * 7 + nc);
+            else break;
+          }
+          if (ln.length === 4) { winLine = ln; break; }
+        }
+      }
+    }
+    if (winLine) { st.winner = role; st.winLine = winLine; }
+    else if (st.board.slice(0, 7).every(Boolean)) st.winner = 'DRAW';
+    else st.turn = role === 'H' ? 'G' : 'H';
+    await updateDoc(doc(db, 'rooms', activeRoomCode), { state: st, updatedAtMs: Date.now() });
+  },
+  async playHc(pick) {
+    const r = activeRoomData;
+    if (!r || !curUser || r.status !== 'playing') return;
+    const role = r.hostUid === curUser.uid ? 'H' : (r.guestUid === curUser.uid ? 'G' : '');
+    if (!role) return;
+    const ref = doc(db, 'rooms', activeRoomCode);
+    await runTransaction(db, async tx => {
+      const snap = await tx.get(ref);
+      if (!snap.exists()) return;
+      const d = snap.data(), st = { ...(d.state || {}) };
+      if (st.winner) return;
+      if (role === 'H' && st.hPick) return;
+      if (role === 'G' && st.gPick) return;
+      if (role === 'H') st.hPick = pick; else st.gPick = pick;
+
+      if (st.hPick && st.gPick) {
+        st.lastH = st.hPick; st.lastG = st.gPick;
+        st.hPick = 0; st.gPick = 0;
+        const batPick = st.bat === 'H' ? st.lastH : st.lastG;
+        const bowlPick = st.bat === 'H' ? st.lastG : st.lastH;
+        if (batPick === bowlPick) {
+          if (st.inn === 1) {
+            st.inn = 2; st.bat = 'G'; st.target = st.hRuns + 1;
+            st.log = `OUT! Both picked ${batPick}. Target for ${d.guestName}: ${st.target}`;
+          } else {
+            st.winner = st.gRuns === st.hRuns ? 'DRAW' : 'H';
+            st.log = `BOWLED on ${batPick}! Match Finished.`;
+          }
+        } else {
+          if (st.bat === 'H') {
+            st.hRuns += batPick;
+            st.log = `${d.hostName} hit ${batPick}! Total: ${st.hRuns}`;
+          } else {
+            st.gRuns += batPick;
+            if (st.gRuns >= st.target) {
+              st.winner = 'G';
+              st.log = `${d.guestName} chased ${st.target} and WON!`;
+            } else {
+              st.log = `${d.guestName} hit ${batPick}! Need ${st.target - st.gRuns} more.`;
+            }
+          }
+        }
+      }
+      tx.update(ref, { state: st, updatedAtMs: Date.now() });
+    });
+  },
+  async deleteInquiry(docId) {
+    if (!isAdmin) return;
+    try { await deleteDoc(doc(db, 'inquiries', docId)); toast('Inquiry deleted'); } catch { toast('Delete failed'); }
+  },
+  async clearGameLb() {
+    if (!isAdmin) return;
+    if (!confirm(`Reset ALL cloud scores for ${GAME_META[lbGame].name}?`)) return;
+    const snap = await getDocs(query(collection(db, 'leaderboards'), where('game', '==', lbGame)));
+    await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+    toast(`Cleared ${snap.size} scores for ${GAME_META[lbGame].name}`);
+  },
+  async clearFinishedRooms() {
+    if (!isAdmin) return;
+    const snap = await getDocs(collection(db, 'rooms'));
+    const now = Date.now();
+    const old = snap.docs.filter(d => {
+      const r = d.data();
+      return (r.state && r.state.winner) || (r.createdAtMs && now - r.createdAtMs > 1800000);
+    });
+    await Promise.all(old.map(d => deleteDoc(d.ref)));
+    toast(`Cleaned ${old.length} old 1v1 rooms`);
+  }
+};
+
+/* HOOK openPage SO OPENING #cloud STARTS LIVE LISTENERS */
+if (typeof window.openPage === 'function') {
+  const _v8Open = window.openPage;
+  window.openPage = function(id) {
+    _v8Open(id);
+    if (id === 'cloud') {
+      subscribeLeaderboard();
+      subscribeLiveChat();
+      subscribeOpenRooms();
+    }
+  };
+}
+</script>
 </body>
 </html>
